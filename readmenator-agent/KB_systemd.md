@@ -1,0 +1,1216 @@
+# Subsystem: systemd
+
+## src/systemd/_sd-common.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdcommonhfoo` (macro, line 3)
+  - `_sd_printf_` (macro, line 37)
+  - `_sd_printf_` (macro, line 39)
+  - `_sd_sentinel_` (macro, line 44)
+  - `_sd_packed_` (macro, line 48)
+  - `_sd_pure_` (macro, line 52)
+  - `_sd_deprecated_` (macro, line 61)
+  - `_sd_deprecated_` (macro, line 63)
+  - `_SD_XSTRINGIFY` (macro, line 68)
+  - `_SD_STRINGIFY` (macro, line 69)
+  - `_SD_BEGIN_DECLARATIONS` (macro, line 74)
+  - `_SD_BEGIN_DECLARATIONS` (macro, line 78)
+  - `_SD_END_DECLARATIONS` (macro, line 85)
+  - `_SD_END_DECLARATIONS` (macro, line 89)
+  - `_SD_ARRAY_STATIC` (macro, line 96)
+  - `_SD_ARRAY_STATIC` (macro, line 98)
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (macro, line 101)
+  - `_SD_DECLARE_TRIVIAL_REF_FUNC` (macro, line 108)
+  - `_SD_DECLARE_TRIVIAL_UNREF_FUNC` (macro, line 111)
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (macro, line 114)
+  - `_SD_ENUM_FORCE_S64` (macro, line 121)
+  - `_SD_ENUM_TYPE_S64` (macro, line 127)
+  - `_SD_ENUM_TYPE_S64` (macro, line 129)
+
+## src/systemd/sd-bus-protocol.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_bus_error` (struct, line 118)
+  - `sd_bus_error_map` (struct, line 124)
+  - `foosdbusprotocolhfoo` (macro, line 3)
+  - `SD_BUS_ERROR_FAILED` (macro, line 64)
+  - `SD_BUS_ERROR_NO_MEMORY` (macro, line 66)
+  - `SD_BUS_ERROR_SERVICE_UNKNOWN` (macro, line 67)
+  - `SD_BUS_ERROR_NAME_HAS_NO_OWNER` (macro, line 68)
+  - `SD_BUS_ERROR_NO_REPLY` (macro, line 69)
+  - `SD_BUS_ERROR_IO_ERROR` (macro, line 70)
+  - `SD_BUS_ERROR_BAD_ADDRESS` (macro, line 71)
+  - `SD_BUS_ERROR_NOT_SUPPORTED` (macro, line 72)
+  - `SD_BUS_ERROR_LIMITS_EXCEEDED` (macro, line 73)
+  - `SD_BUS_ERROR_ACCESS_DENIED` (macro, line 74)
+  - `SD_BUS_ERROR_AUTH_FAILED` (macro, line 75)
+  - `SD_BUS_ERROR_NO_SERVER` (macro, line 76)
+  - `SD_BUS_ERROR_TIMEOUT` (macro, line 77)
+  - `SD_BUS_ERROR_NO_NETWORK` (macro, line 78)
+  - `SD_BUS_ERROR_ADDRESS_IN_USE` (macro, line 79)
+  - `SD_BUS_ERROR_DISCONNECTED` (macro, line 80)
+  - `SD_BUS_ERROR_INVALID_ARGS` (macro, line 81)
+  - `SD_BUS_ERROR_FILE_NOT_FOUND` (macro, line 82)
+  - `SD_BUS_ERROR_FILE_EXISTS` (macro, line 83)
+  - `SD_BUS_ERROR_UNKNOWN_METHOD` (macro, line 84)
+  - `SD_BUS_ERROR_UNKNOWN_OBJECT` (macro, line 85)
+  - `SD_BUS_ERROR_UNKNOWN_INTERFACE` (macro, line 86)
+  - `SD_BUS_ERROR_UNKNOWN_PROPERTY` (macro, line 87)
+  - `SD_BUS_ERROR_PROPERTY_READ_ONLY` (macro, line 88)
+  - `SD_BUS_ERROR_UNIX_PROCESS_ID_UNKNOWN` (macro, line 89)
+  - `SD_BUS_ERROR_INVALID_SIGNATURE` (macro, line 90)
+  - `SD_BUS_ERROR_INCONSISTENT_MESSAGE` (macro, line 91)
+  - `SD_BUS_ERROR_TIMED_OUT` (macro, line 92)
+  - `SD_BUS_ERROR_MATCH_RULE_NOT_FOUND` (macro, line 93)
+  - `SD_BUS_ERROR_MATCH_RULE_INVALID` (macro, line 94)
+  - `SD_BUS_ERROR_INTERACTIVE_AUTHORIZATION_REQUIRED` (macro, line 95)
+  - `SD_BUS_ERROR_INVALID_FILE_CONTENT` (macro, line 96)
+  - `SD_BUS_ERROR_SELINUX_SECURITY_CONTEXT_UNKNOWN` (macro, line 97)
+  - `SD_BUS_ERROR_OBJECT_PATH_IN_USE` (macro, line 98)
+  - `SD_BUS_MAXIMUM_SIGNATURE_LENGTH` (macro, line 101)
+  - `SD_BUS_MAXIMUM_NAME_LENGTH` (macro, line 104)
+  - `SD_BUS_DEFAULT` (macro, line 105)
+  - `SD_BUS_DEFAULT_USER` (macro, line 107)
+  - `SD_BUS_DEFAULT_SYSTEM` (macro, line 108)
+
+## src/systemd/sd-bus-vtable.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_bus_vtable` (struct, line 65)
+  - `foosdbusvtablehfoo` (macro, line 3)
+  - `SD_BUS_VTABLE_CAPABILITY` (macro, line 49)
+  - `SD_BUS_VTABLE_START` (macro, line 105)
+  - `SD_BUS_PARAM` (macro, line 120)
+  - `SD_BUS_METHOD_WITH_NAMES_OFFSET` (macro, line 121)
+  - `SD_BUS_METHOD_WITH_OFFSET` (macro, line 137)
+  - `SD_BUS_METHOD_WITH_NAMES` (macro, line 139)
+  - `SD_BUS_METHOD` (macro, line 141)
+  - `SD_BUS_SIGNAL_WITH_NAMES` (macro, line 143)
+  - `SD_BUS_SIGNAL` (macro, line 156)
+  - `SD_BUS_PROPERTY` (macro, line 158)
+  - `SD_BUS_WRITABLE_PROPERTY` (macro, line 173)
+  - `SD_BUS_VTABLE_END` (macro, line 188)
+  - `_SD_ECHO` (macro, line 199)
+  - `_SD_CONCAT` (macro, line 201)
+  - `_SD_VARARGS_FOREACH_SEQ` (macro, line 202)
+  - `_SD_VARARGS_FOREACH_EVEN_00` (macro, line 209)
+  - `_SD_VARARGS_FOREACH_EVEN_01` (macro, line 211)
+  - `_SD_VARARGS_FOREACH_EVEN_02` (macro, line 212)
+  - `_SD_VARARGS_FOREACH_EVEN_04` (macro, line 213)
+  - `_SD_VARARGS_FOREACH_EVEN_06` (macro, line 214)
+  - `_SD_VARARGS_FOREACH_EVEN_08` (macro, line 215)
+  - `_SD_VARARGS_FOREACH_EVEN_10` (macro, line 216)
+  - `_SD_VARARGS_FOREACH_EVEN_12` (macro, line 217)
+  - `_SD_VARARGS_FOREACH_EVEN_14` (macro, line 218)
+  - `_SD_VARARGS_FOREACH_EVEN_16` (macro, line 219)
+  - `_SD_VARARGS_FOREACH_EVEN_18` (macro, line 220)
+  - `_SD_VARARGS_FOREACH_EVEN_20` (macro, line 221)
+  - `_SD_VARARGS_FOREACH_EVEN_22` (macro, line 222)
+  - `_SD_VARARGS_FOREACH_EVEN_24` (macro, line 223)
+  - `_SD_VARARGS_FOREACH_EVEN_26` (macro, line 224)
+  - `_SD_VARARGS_FOREACH_EVEN_28` (macro, line 225)
+  - `_SD_VARARGS_FOREACH_EVEN_30` (macro, line 226)
+  - `_SD_VARARGS_FOREACH_EVEN_32` (macro, line 227)
+  - `_SD_VARARGS_FOREACH_EVEN_34` (macro, line 228)
+  - `_SD_VARARGS_FOREACH_EVEN_36` (macro, line 229)
+  - `_SD_VARARGS_FOREACH_EVEN_38` (macro, line 230)
+  - `_SD_VARARGS_FOREACH_EVEN_40` (macro, line 231)
+  - `_SD_VARARGS_FOREACH_EVEN_42` (macro, line 232)
+  - `_SD_VARARGS_FOREACH_EVEN_44` (macro, line 233)
+  - `_SD_VARARGS_FOREACH_EVEN_46` (macro, line 234)
+  - `_SD_VARARGS_FOREACH_EVEN_48` (macro, line 235)
+  - `_SD_VARARGS_FOREACH_EVEN_50` (macro, line 236)
+  - `_SD_VARARGS_FOREACH_EVEN` (macro, line 237)
+  - `_SD_VARARGS_FOREACH_ODD_00` (macro, line 267)
+  - `_SD_VARARGS_FOREACH_ODD_01` (macro, line 269)
+  - `_SD_VARARGS_FOREACH_ODD_02` (macro, line 270)
+  - `_SD_VARARGS_FOREACH_ODD_04` (macro, line 271)
+  - `_SD_VARARGS_FOREACH_ODD_06` (macro, line 272)
+  - `_SD_VARARGS_FOREACH_ODD_08` (macro, line 273)
+  - `_SD_VARARGS_FOREACH_ODD_10` (macro, line 274)
+  - `_SD_VARARGS_FOREACH_ODD_12` (macro, line 275)
+  - `_SD_VARARGS_FOREACH_ODD_14` (macro, line 276)
+  - `_SD_VARARGS_FOREACH_ODD_16` (macro, line 277)
+  - `_SD_VARARGS_FOREACH_ODD_18` (macro, line 278)
+  - `_SD_VARARGS_FOREACH_ODD_20` (macro, line 279)
+  - `_SD_VARARGS_FOREACH_ODD_22` (macro, line 280)
+  - `_SD_VARARGS_FOREACH_ODD_24` (macro, line 281)
+  - `_SD_VARARGS_FOREACH_ODD_26` (macro, line 282)
+  - `_SD_VARARGS_FOREACH_ODD_28` (macro, line 283)
+  - `_SD_VARARGS_FOREACH_ODD_30` (macro, line 284)
+  - `_SD_VARARGS_FOREACH_ODD_32` (macro, line 285)
+  - `_SD_VARARGS_FOREACH_ODD_34` (macro, line 286)
+  - `_SD_VARARGS_FOREACH_ODD_36` (macro, line 287)
+  - `_SD_VARARGS_FOREACH_ODD_38` (macro, line 288)
+  - `_SD_VARARGS_FOREACH_ODD_40` (macro, line 289)
+  - `_SD_VARARGS_FOREACH_ODD_42` (macro, line 290)
+  - `_SD_VARARGS_FOREACH_ODD_44` (macro, line 291)
+  - `_SD_VARARGS_FOREACH_ODD_46` (macro, line 292)
+  - `_SD_VARARGS_FOREACH_ODD_48` (macro, line 293)
+  - `_SD_VARARGS_FOREACH_ODD_50` (macro, line 294)
+  - `_SD_VARARGS_FOREACH_ODD` (macro, line 295)
+  - `SD_BUS_ARGS` (macro, line 325)
+  - `SD_BUS_RESULT` (macro, line 327)
+  - `SD_BUS_NO_ARGS` (macro, line 328)
+  - `SD_BUS_NO_RESULT` (macro, line 330)
+  - `SD_BUS_METHOD_WITH_ARGS` (macro, line 331)
+  - `SD_BUS_METHOD_WITH_ARGS_OFFSET` (macro, line 339)
+  - `SD_BUS_SIGNAL_WITH_ARGS` (macro, line 347)
+
+## src/systemd/sd-bus.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdbushfoo` (macro, line 3)
+  - `SD_BUS_ERROR_MAKE_CONST` (macro, line 357)
+  - `SD_BUS_ERROR_NULL` (macro, line 359)
+  - `sd_bus_error_has_names` (macro, line 376)
+  - `SD_BUS_ERROR_MAP` (macro, line 377)
+  - `SD_BUS_ERROR_MAP_END` (macro, line 383)
+  - `SD_BUS_MESSAGE_APPEND_ID128` (macro, line 392)
+  - `SD_BUS_MESSAGE_READ_ID128` (macro, line 398)
+
+## src/systemd/sd-daemon.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_notifyf` (function, line 262) `sd_notifyf(0, "STATUS=Failed to start up: %s\n"
+                   "ERRNO=%i",
+                  ...`
+  - `foosddaemonhfoo` (macro, line 3)
+  - `SD_EMERG` (macro, line 44)
+  - `SD_ALERT` (macro, line 45)
+  - `SD_CRIT` (macro, line 46)
+  - `SD_ERR` (macro, line 47)
+  - `SD_WARNING` (macro, line 48)
+  - `SD_NOTICE` (macro, line 49)
+  - `SD_INFO` (macro, line 50)
+  - `SD_DEBUG` (macro, line 51)
+  - `SD_LISTEN_FDS_START` (macro, line 54)
+
+## src/systemd/sd-device.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `_SD_ENUM_TYPE_S64` (function, line 32) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_device_action_t)`
+  - `foosddevicehfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-client-id.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpclientidhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-client.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 28)
+  - `foosddhcpclienthfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-duid.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpduidhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 25)
+  - `in6_addr` (struct, line 26)
+  - `_SD_ENUM_TYPE_S64` (function, line 34) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_dhcp_lease_server_type_t)`
+  - `foosddhcpleasehfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-option.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpoptionhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-protocol.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpprotocolhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-server-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpserverleasehfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp-server.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpserverhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp6-client.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 26)
+  - `foosddhcp6clienthfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp6-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 27)
+  - `foosddhcp6leasehfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp6-option.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcp6optionhfoo` (macro, line 3)
+
+## src/systemd/sd-dhcp6-protocol.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcp6protocolhfoo` (macro, line 3)
+
+## src/systemd/sd-dlopen.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: MIT-0
+- Language: h
+- Symbols:
+  - `foosddlopenhfoo` (macro, line 3)
+  - `_SD_PASTE_INNER` (macro, line 31)
+  - `_SD_PASTE` (macro, line 32)
+  - `_SD_UNIQ` (macro, line 37)
+  - `_SD_UNIQ` (macro, line 39)
+  - `SD_ELF_NOTE_DLOPEN_VENDOR` (macro, line 59)
+  - `SD_ELF_NOTE_DLOPEN_TYPE` (macro, line 61)
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED` (macro, line 62)
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED` (macro, line 63)
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED` (macro, line 64)
+  - `_SD_ELF_NOTE_DLOPEN` (macro, line 65)
+  - `_SD_SONAME_ARRAY1` (macro, line 82)
+  - `_SD_SONAME_ARRAY2` (macro, line 84)
+  - `_SD_SONAME_ARRAY3` (macro, line 85)
+  - `_SD_SONAME_ARRAY4` (macro, line 86)
+  - `_SD_SONAME_ARRAY5` (macro, line 87)
+  - `_SD_SONAME_ARRAY_GET` (macro, line 88)
+  - `_SD_SONAME_ARRAY` (macro, line 89)
+  - `SD_ELF_NOTE_DLOPEN` (macro, line 90)
+
+## src/systemd/sd-dns-resolver.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `foosddnsresolverhfoo` (macro, line 3)
+
+## src/systemd/sd-event.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdeventhfoo` (macro, line 3)
+  - `SD_EVENT_DEFAULT` (macro, line 40)
+  - `SD_EVENT_SIGNAL_PROCMASK` (macro, line 68)
+
+## src/systemd/sd-gpt.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdgpthfoo` (macro, line 3)
+  - `SD_GPT_ROOT_ALPHA` (macro, line 24)
+  - `SD_GPT_ROOT_ARC` (macro, line 26)
+  - `SD_GPT_ROOT_ARM` (macro, line 27)
+  - `SD_GPT_ROOT_ARM64` (macro, line 28)
+  - `SD_GPT_ROOT_IA64` (macro, line 29)
+  - `SD_GPT_ROOT_LOONGARCH64` (macro, line 30)
+  - `SD_GPT_ROOT_MIPS` (macro, line 31)
+  - `SD_GPT_ROOT_MIPS64` (macro, line 32)
+  - `SD_GPT_ROOT_MIPS_LE` (macro, line 33)
+  - `SD_GPT_ROOT_MIPS64_LE` (macro, line 34)
+  - `SD_GPT_ROOT_PARISC` (macro, line 35)
+  - `SD_GPT_ROOT_PPC` (macro, line 36)
+  - `SD_GPT_ROOT_PPC64` (macro, line 37)
+  - `SD_GPT_ROOT_PPC64_LE` (macro, line 38)
+  - `SD_GPT_ROOT_RISCV32` (macro, line 39)
+  - `SD_GPT_ROOT_RISCV64` (macro, line 40)
+  - `SD_GPT_ROOT_S390` (macro, line 41)
+  - `SD_GPT_ROOT_S390X` (macro, line 42)
+  - `SD_GPT_ROOT_TILEGX` (macro, line 43)
+  - `SD_GPT_ROOT_X86` (macro, line 44)
+  - `SD_GPT_ROOT_X86_64` (macro, line 45)
+  - `SD_GPT_USR_ALPHA` (macro, line 46)
+  - `SD_GPT_USR_ARC` (macro, line 47)
+  - `SD_GPT_USR_ARM` (macro, line 48)
+  - `SD_GPT_USR_ARM64` (macro, line 49)
+  - `SD_GPT_USR_IA64` (macro, line 50)
+  - `SD_GPT_USR_LOONGARCH64` (macro, line 51)
+  - `SD_GPT_USR_MIPS` (macro, line 52)
+  - `SD_GPT_USR_MIPS64` (macro, line 53)
+  - `SD_GPT_USR_MIPS_LE` (macro, line 54)
+  - `SD_GPT_USR_MIPS64_LE` (macro, line 55)
+  - `SD_GPT_USR_PARISC` (macro, line 56)
+  - `SD_GPT_USR_PPC` (macro, line 57)
+  - `SD_GPT_USR_PPC64` (macro, line 58)
+  - `SD_GPT_USR_PPC64_LE` (macro, line 59)
+  - `SD_GPT_USR_RISCV32` (macro, line 60)
+  - `SD_GPT_USR_RISCV64` (macro, line 61)
+  - `SD_GPT_USR_S390` (macro, line 62)
+  - `SD_GPT_USR_S390X` (macro, line 63)
+  - `SD_GPT_USR_TILEGX` (macro, line 64)
+  - `SD_GPT_USR_X86` (macro, line 65)
+  - `SD_GPT_USR_X86_64` (macro, line 66)
+  - `SD_GPT_ROOT_ALPHA_VERITY` (macro, line 70)
+  - `SD_GPT_ROOT_ARC_VERITY` (macro, line 71)
+  - `SD_GPT_ROOT_ARM_VERITY` (macro, line 72)
+  - `SD_GPT_ROOT_ARM64_VERITY` (macro, line 73)
+  - `SD_GPT_ROOT_IA64_VERITY` (macro, line 74)
+  - `SD_GPT_ROOT_LOONGARCH64_VERITY` (macro, line 75)
+  - `SD_GPT_ROOT_MIPS_VERITY` (macro, line 76)
+  - `SD_GPT_ROOT_MIPS64_VERITY` (macro, line 77)
+  - `SD_GPT_ROOT_MIPS_LE_VERITY` (macro, line 78)
+  - `SD_GPT_ROOT_MIPS64_LE_VERITY` (macro, line 79)
+  - `SD_GPT_ROOT_PARISC_VERITY` (macro, line 80)
+  - `SD_GPT_ROOT_PPC64_LE_VERITY` (macro, line 81)
+  - `SD_GPT_ROOT_PPC64_VERITY` (macro, line 82)
+  - `SD_GPT_ROOT_PPC_VERITY` (macro, line 83)
+  - `SD_GPT_ROOT_RISCV32_VERITY` (macro, line 84)
+  - `SD_GPT_ROOT_RISCV64_VERITY` (macro, line 85)
+  - `SD_GPT_ROOT_S390_VERITY` (macro, line 86)
+  - `SD_GPT_ROOT_S390X_VERITY` (macro, line 87)
+  - `SD_GPT_ROOT_TILEGX_VERITY` (macro, line 88)
+  - `SD_GPT_ROOT_X86_64_VERITY` (macro, line 89)
+  - `SD_GPT_ROOT_X86_VERITY` (macro, line 90)
+  - `SD_GPT_USR_ALPHA_VERITY` (macro, line 91)
+  - `SD_GPT_USR_ARC_VERITY` (macro, line 92)
+  - `SD_GPT_USR_ARM_VERITY` (macro, line 93)
+  - `SD_GPT_USR_ARM64_VERITY` (macro, line 94)
+  - `SD_GPT_USR_IA64_VERITY` (macro, line 95)
+  - `SD_GPT_USR_LOONGARCH64_VERITY` (macro, line 96)
+  - `SD_GPT_USR_MIPS_VERITY` (macro, line 97)
+  - `SD_GPT_USR_MIPS64_VERITY` (macro, line 98)
+  - `SD_GPT_USR_MIPS_LE_VERITY` (macro, line 99)
+  - `SD_GPT_USR_MIPS64_LE_VERITY` (macro, line 100)
+  - `SD_GPT_USR_PARISC_VERITY` (macro, line 101)
+  - `SD_GPT_USR_PPC64_LE_VERITY` (macro, line 102)
+  - `SD_GPT_USR_PPC64_VERITY` (macro, line 103)
+  - `SD_GPT_USR_PPC_VERITY` (macro, line 104)
+  - `SD_GPT_USR_RISCV32_VERITY` (macro, line 105)
+  - `SD_GPT_USR_RISCV64_VERITY` (macro, line 106)
+  - `SD_GPT_USR_S390_VERITY` (macro, line 107)
+  - `SD_GPT_USR_S390X_VERITY` (macro, line 108)
+  - `SD_GPT_USR_TILEGX_VERITY` (macro, line 109)
+  - `SD_GPT_USR_X86_64_VERITY` (macro, line 110)
+  - `SD_GPT_USR_X86_VERITY` (macro, line 111)
+  - `SD_GPT_ROOT_ALPHA_VERITY_SIG` (macro, line 114)
+  - `SD_GPT_ROOT_ARC_VERITY_SIG` (macro, line 115)
+  - `SD_GPT_ROOT_ARM_VERITY_SIG` (macro, line 116)
+  - `SD_GPT_ROOT_ARM64_VERITY_SIG` (macro, line 117)
+  - `SD_GPT_ROOT_IA64_VERITY_SIG` (macro, line 118)
+  - `SD_GPT_ROOT_LOONGARCH64_VERITY_SIG` (macro, line 119)
+  - `SD_GPT_ROOT_MIPS_VERITY_SIG` (macro, line 120)
+  - `SD_GPT_ROOT_MIPS64_VERITY_SIG` (macro, line 121)
+  - `SD_GPT_ROOT_MIPS_LE_VERITY_SIG` (macro, line 122)
+  - `SD_GPT_ROOT_MIPS64_LE_VERITY_SIG` (macro, line 123)
+  - `SD_GPT_ROOT_PARISC_VERITY_SIG` (macro, line 124)
+  - `SD_GPT_ROOT_PPC64_LE_VERITY_SIG` (macro, line 125)
+  - `SD_GPT_ROOT_PPC64_VERITY_SIG` (macro, line 126)
+  - `SD_GPT_ROOT_PPC_VERITY_SIG` (macro, line 127)
+  - `SD_GPT_ROOT_RISCV32_VERITY_SIG` (macro, line 128)
+  - `SD_GPT_ROOT_RISCV64_VERITY_SIG` (macro, line 129)
+  - `SD_GPT_ROOT_S390_VERITY_SIG` (macro, line 130)
+  - `SD_GPT_ROOT_S390X_VERITY_SIG` (macro, line 131)
+  - `SD_GPT_ROOT_TILEGX_VERITY_SIG` (macro, line 132)
+  - `SD_GPT_ROOT_X86_64_VERITY_SIG` (macro, line 133)
+  - `SD_GPT_ROOT_X86_VERITY_SIG` (macro, line 134)
+  - `SD_GPT_USR_ALPHA_VERITY_SIG` (macro, line 135)
+  - `SD_GPT_USR_ARC_VERITY_SIG` (macro, line 136)
+  - `SD_GPT_USR_ARM_VERITY_SIG` (macro, line 137)
+  - `SD_GPT_USR_ARM64_VERITY_SIG` (macro, line 138)
+  - `SD_GPT_USR_IA64_VERITY_SIG` (macro, line 139)
+  - `SD_GPT_USR_LOONGARCH64_VERITY_SIG` (macro, line 140)
+  - `SD_GPT_USR_MIPS_VERITY_SIG` (macro, line 141)
+  - `SD_GPT_USR_MIPS64_VERITY_SIG` (macro, line 142)
+  - `SD_GPT_USR_MIPS_LE_VERITY_SIG` (macro, line 143)
+  - `SD_GPT_USR_MIPS64_LE_VERITY_SIG` (macro, line 144)
+  - `SD_GPT_USR_PARISC_VERITY_SIG` (macro, line 145)
+  - `SD_GPT_USR_PPC64_LE_VERITY_SIG` (macro, line 146)
+  - `SD_GPT_USR_PPC64_VERITY_SIG` (macro, line 147)
+  - `SD_GPT_USR_PPC_VERITY_SIG` (macro, line 148)
+  - `SD_GPT_USR_RISCV32_VERITY_SIG` (macro, line 149)
+  - `SD_GPT_USR_RISCV64_VERITY_SIG` (macro, line 150)
+  - `SD_GPT_USR_S390_VERITY_SIG` (macro, line 151)
+  - `SD_GPT_USR_S390X_VERITY_SIG` (macro, line 152)
+  - `SD_GPT_USR_TILEGX_VERITY_SIG` (macro, line 153)
+  - `SD_GPT_USR_X86_64_VERITY_SIG` (macro, line 154)
+  - `SD_GPT_USR_X86_VERITY_SIG` (macro, line 155)
+  - `SD_GPT_ESP` (macro, line 156)
+  - `SD_GPT_ESP_STR` (macro, line 158)
+  - `SD_GPT_XBOOTLDR` (macro, line 159)
+  - `SD_GPT_XBOOTLDR_STR` (macro, line 160)
+  - `SD_GPT_SWAP` (macro, line 161)
+  - `SD_GPT_SWAP_STR` (macro, line 162)
+  - `SD_GPT_HOME` (macro, line 163)
+  - `SD_GPT_HOME_STR` (macro, line 164)
+  - `SD_GPT_SRV` (macro, line 165)
+  - `SD_GPT_SRV_STR` (macro, line 166)
+  - `SD_GPT_VAR` (macro, line 167)
+  - `SD_GPT_VAR_STR` (macro, line 168)
+  - `SD_GPT_TMP` (macro, line 169)
+  - `SD_GPT_TMP_STR` (macro, line 170)
+  - `SD_GPT_USER_HOME` (macro, line 171)
+  - `SD_GPT_USER_HOME_STR` (macro, line 172)
+  - `SD_GPT_LINUX_GENERIC` (macro, line 173)
+  - `SD_GPT_LINUX_GENERIC_STR` (macro, line 174)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 178)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 179)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 180)
+  - `SD_GPT_USR_NATIVE` (macro, line 181)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 182)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 183)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 186)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 187)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 188)
+  - `SD_GPT_USR_NATIVE` (macro, line 189)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 190)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 191)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 194)
+  - `SD_GPT_ROOT_SECONDARY` (macro, line 195)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 196)
+  - `SD_GPT_ROOT_SECONDARY_VERITY` (macro, line 197)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 198)
+  - `SD_GPT_ROOT_SECONDARY_VERITY_SIG` (macro, line 199)
+  - `SD_GPT_USR_NATIVE` (macro, line 200)
+  - `SD_GPT_USR_SECONDARY` (macro, line 201)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 202)
+  - `SD_GPT_USR_SECONDARY_VERITY` (macro, line 203)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 204)
+  - `SD_GPT_USR_SECONDARY_VERITY_SIG` (macro, line 205)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 207)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 208)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 209)
+  - `SD_GPT_USR_NATIVE` (macro, line 210)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 211)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 212)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 215)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 216)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 217)
+  - `SD_GPT_USR_NATIVE` (macro, line 218)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 219)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 220)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 223)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 224)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 225)
+  - `SD_GPT_USR_NATIVE` (macro, line 226)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 227)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 228)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 231)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 232)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 233)
+  - `SD_GPT_USR_NATIVE` (macro, line 234)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 235)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 236)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 238)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 239)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 240)
+  - `SD_GPT_USR_NATIVE` (macro, line 241)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 242)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 243)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 246)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 247)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 248)
+  - `SD_GPT_USR_NATIVE` (macro, line 249)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 250)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 251)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 253)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 254)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 255)
+  - `SD_GPT_USR_NATIVE` (macro, line 256)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 257)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 258)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 261)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 262)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 263)
+  - `SD_GPT_USR_NATIVE` (macro, line 264)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 265)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 266)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 269)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 270)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 271)
+  - `SD_GPT_USR_NATIVE` (macro, line 272)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 273)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 274)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 276)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 277)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 278)
+  - `SD_GPT_USR_NATIVE` (macro, line 279)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 280)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 281)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 283)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 284)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 285)
+  - `SD_GPT_USR_NATIVE` (macro, line 286)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 287)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 288)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 291)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 292)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 293)
+  - `SD_GPT_USR_NATIVE` (macro, line 294)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 295)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 296)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 298)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 299)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 300)
+  - `SD_GPT_USR_NATIVE` (macro, line 301)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 302)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 303)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 306)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 307)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 308)
+  - `SD_GPT_USR_NATIVE` (macro, line 309)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 310)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 311)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 314)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 315)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 316)
+  - `SD_GPT_USR_NATIVE` (macro, line 317)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 318)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 319)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 322)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 323)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 324)
+  - `SD_GPT_USR_NATIVE` (macro, line 325)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 326)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 327)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 330)
+  - `SD_GPT_ROOT_SECONDARY` (macro, line 331)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 332)
+  - `SD_GPT_ROOT_SECONDARY_VERITY` (macro, line 333)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 334)
+  - `SD_GPT_ROOT_SECONDARY_VERITY_SIG` (macro, line 335)
+  - `SD_GPT_USR_NATIVE` (macro, line 336)
+  - `SD_GPT_USR_SECONDARY` (macro, line 337)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 338)
+  - `SD_GPT_USR_SECONDARY_VERITY` (macro, line 339)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 340)
+  - `SD_GPT_USR_SECONDARY_VERITY_SIG` (macro, line 341)
+  - `SD_GPT_ROOT_NATIVE` (macro, line 343)
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 344)
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 345)
+  - `SD_GPT_USR_NATIVE` (macro, line 346)
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 347)
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 348)
+  - `SD_GPT_FLAG_REQUIRED_PARTITION` (macro, line 352)
+  - `SD_GPT_FLAG_NO_BLOCK_IO_PROTOCOL` (macro, line 353)
+  - `SD_GPT_FLAG_LEGACY_BIOS_BOOTABLE` (macro, line 354)
+  - `SD_GPT_FLAG_READ_ONLY` (macro, line 362)
+  - `SD_GPT_FLAG_NO_AUTO` (macro, line 363)
+  - `SD_GPT_FLAG_GROWFS` (macro, line 364)
+
+## src/systemd/sd-hwdb.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdhwdbhfoo` (macro, line 3)
+  - `SD_HWDB_FOREACH_PROPERTY` (macro, line 37)
+
+## src/systemd/sd-id128.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_id128_equal` (function, line 117) `static __inline__ int sd_id128_equal(sd_id128_t a, sd_id128_t b)`
+  - `sd_id128_is_null` (function, line 123) `static __inline__ int sd_id128_is_null(sd_id128_t a)`
+  - `sd_id128_is_allf` (function, line 127) `static __inline__ int sd_id128_is_allf(sd_id128_t a)`
+  - `sd_id128_in_setv` (function, line 134) `static __inline__ int sd_id128_in_setv(sd_id128_t a, va_list ap)`
+  - `sd_id128_in_set_sentinel` (function, line 146) `static __inline__ int sd_id128_in_set_sentinel(sd_id128_t a, ...)`
+  - `foosdid128hfoo` (macro, line 3)
+  - `SD_ID128_STRING_MAX` (macro, line 34)
+  - `SD_ID128_UUID_STRING_MAX` (macro, line 36)
+  - `SD_ID128_TO_STRING` (macro, line 41)
+  - `SD_ID128_TO_UUID_STRING` (macro, line 43)
+  - `SD_ID128_ARRAY` (macro, line 55)
+  - `SD_ID128_MAKE` (macro, line 59)
+  - `SD_ID128_FORMAT_STR` (macro, line 67)
+  - `SD_ID128_FORMAT_VAL` (macro, line 69)
+  - `SD_ID128_UUID_FORMAT_STR` (macro, line 74)
+  - `SD_ID128_CONST_STR` (macro, line 75)
+  - `SD_ID128_MAKE_STR` (macro, line 111)
+  - `SD_ID128_MAKE_UUID_STR` (macro, line 114)
+  - `SD_ID128_NULL` (macro, line 131)
+  - `SD_ID128_ALLF` (macro, line 133)
+  - `sd_id128_in_set` (macro, line 157)
+
+## src/systemd/sd-ipv4acd.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 27)
+  - `in_addr` (struct, line 28)
+  - `foosdipv4acdfoo` (macro, line 3)
+
+## src/systemd/sd-ipv4ll.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in_addr` (struct, line 27)
+  - `foosdipv4llfoo` (macro, line 3)
+
+## src/systemd/sd-journal.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdjournalhfoo` (macro, line 3)
+  - `sd_journal_print` (macro, line 46)
+  - `sd_journal_printv` (macro, line 48)
+  - `sd_journal_send` (macro, line 49)
+  - `sd_journal_sendv` (macro, line 50)
+  - `sd_journal_perror` (macro, line 51)
+  - `SD_JOURNAL_FOREACH` (macro, line 153)
+  - `SD_JOURNAL_FOREACH_BACKWARDS` (macro, line 158)
+  - `SD_JOURNAL_FOREACH_DATA` (macro, line 163)
+  - `SD_JOURNAL_FOREACH_UNIQUE` (macro, line 167)
+  - `SD_JOURNAL_FOREACH_FIELD` (macro, line 171)
+
+## src/systemd/sd-json.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_json_dispatch_field` (struct, line 300)
+  - `_SD_ENUM_TYPE_S64` (function, line 56) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_variant_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 133) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_format_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 182) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_parse_flags_t)`
+  - `sd_json_format_enabled` (function, line 342) `static __inline__ int sd_json_format_enabled(sd_json_format_flags_t flags)`
+  - `foosdjsonhfoo` (macro, line 3)
+  - `sd_json_variant_set_fieldbo` (macro, line 157)
+  - `sd_json_variant_append_arraybo` (macro, line 171)
+  - `sd_json_variant_merge_objectbo` (macro, line 177)
+  - `SD_JSON_BUILD_STRING` (macro, line 227)
+  - `SD_JSON_BUILD_INTEGER` (macro, line 229)
+  - `SD_JSON_BUILD_UNSIGNED` (macro, line 230)
+  - `SD_JSON_BUILD_REAL` (macro, line 231)
+  - `SD_JSON_BUILD_BOOLEAN` (macro, line 232)
+  - `SD_JSON_BUILD_ARRAY` (macro, line 233)
+  - `SD_JSON_BUILD_EMPTY_ARRAY` (macro, line 234)
+  - `SD_JSON_BUILD_OBJECT` (macro, line 235)
+  - `SD_JSON_BUILD_EMPTY_OBJECT` (macro, line 236)
+  - `SD_JSON_BUILD_PAIR` (macro, line 237)
+  - `SD_JSON_BUILD_PAIR_CONDITION` (macro, line 238)
+  - `SD_JSON_BUILD_NULL` (macro, line 239)
+  - `SD_JSON_BUILD_VARIANT` (macro, line 240)
+  - `SD_JSON_BUILD_VARIANT_ARRAY` (macro, line 241)
+  - `SD_JSON_BUILD_LITERAL` (macro, line 242)
+  - `SD_JSON_BUILD_STRV` (macro, line 243)
+  - `SD_JSON_BUILD_BASE64` (macro, line 244)
+  - `SD_JSON_BUILD_BASE32HEX` (macro, line 245)
+  - `SD_JSON_BUILD_HEX` (macro, line 246)
+  - `SD_JSON_BUILD_OCTESCAPE` (macro, line 247)
+  - `SD_JSON_BUILD_BYTE_ARRAY` (macro, line 248)
+  - `SD_JSON_BUILD_ID128` (macro, line 249)
+  - `SD_JSON_BUILD_UUID` (macro, line 250)
+  - `SD_JSON_BUILD_CALLBACK` (macro, line 251)
+  - `SD_JSON_BUILD_PAIR_STRING` (macro, line 252)
+  - `SD_JSON_BUILD_PAIR_INTEGER` (macro, line 254)
+  - `SD_JSON_BUILD_PAIR_UNSIGNED` (macro, line 255)
+  - `SD_JSON_BUILD_PAIR_REAL` (macro, line 256)
+  - `SD_JSON_BUILD_PAIR_BOOLEAN` (macro, line 257)
+  - `SD_JSON_BUILD_PAIR_ARRAY` (macro, line 258)
+  - `SD_JSON_BUILD_PAIR_EMPTY_ARRAY` (macro, line 259)
+  - `SD_JSON_BUILD_PAIR_OBJECT` (macro, line 260)
+  - `SD_JSON_BUILD_PAIR_EMPTY_OBJECT` (macro, line 261)
+  - `SD_JSON_BUILD_PAIR_NULL` (macro, line 262)
+  - `SD_JSON_BUILD_PAIR_VARIANT` (macro, line 263)
+  - `SD_JSON_BUILD_PAIR_VARIANT_ARRAY` (macro, line 264)
+  - `SD_JSON_BUILD_PAIR_LITERAL` (macro, line 265)
+  - `SD_JSON_BUILD_PAIR_STRV` (macro, line 266)
+  - `SD_JSON_BUILD_PAIR_BASE64` (macro, line 267)
+  - `SD_JSON_BUILD_PAIR_BASE32HEX` (macro, line 268)
+  - `SD_JSON_BUILD_PAIR_HEX` (macro, line 269)
+  - `SD_JSON_BUILD_PAIR_OCTESCAPE` (macro, line 270)
+  - `SD_JSON_BUILD_PAIR_BYTE_ARRAY` (macro, line 271)
+  - `SD_JSON_BUILD_PAIR_ID128` (macro, line 272)
+  - `SD_JSON_BUILD_PAIR_UUID` (macro, line 273)
+  - `SD_JSON_BUILD_PAIR_CALLBACK` (macro, line 274)
+  - `sd_json_buildo` (macro, line 277)
+  - `sd_json_dispatch_uint` (macro, line 332)
+  - `sd_json_dispatch_int` (macro, line 334)
+
+## src/systemd/sd-lldp-rx.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 25)
+  - `_SD_ENUM_TYPE_S64` (function, line 30) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_lldp_rx_event_t)`
+  - `foosdlldprxhfoo` (macro, line 3)
+
+## src/systemd/sd-lldp-tx.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `_SD_ENUM_TYPE_S64` (function, line 30) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_lldp_multicast_mode_t)`
+  - `foosdlldptxhfoo` (macro, line 3)
+
+## src/systemd/sd-lldp.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdlldphfoo` (macro, line 3)
+  - `SD_LLDP_SYSTEM_CAPABILITIES_ALL` (macro, line 76)
+  - `SD_LLDP_SYSTEM_CAPABILITIES_ALL_ROUTERS` (macro, line 78)
+  - `_SD_LLDP_OUI_802_1` (macro, line 89)
+  - `SD_LLDP_OUI_802_1` (macro, line 91)
+  - `SD_LLDP_OUI_802_1_SUBTYPE_VLAN_ID` (macro, line 92)
+  - `SD_LLDP_OUI_802_1_VLAN_ID` (macro, line 94)
+  - `SD_LLDP_OUI_802_3` (macro, line 96)
+  - `_SD_LLDP_OUI_IANA` (macro, line 98)
+  - `SD_LLDP_OUI_IANA` (macro, line 100)
+  - `SD_LLDP_OUI_IANA_SUBTYPE_MUD` (macro, line 101)
+  - `SD_LLDP_OUI_IANA_MUD` (macro, line 103)
+
+## src/systemd/sd-login.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdloginhfoo` (macro, line 3)
+
+## src/systemd/sd-messages.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdmessageshfoo` (macro, line 3)
+  - `SD_MESSAGE_JOURNAL_START` (macro, line 29)
+  - `SD_MESSAGE_JOURNAL_START_STR` (macro, line 31)
+  - `SD_MESSAGE_JOURNAL_STOP` (macro, line 32)
+  - `SD_MESSAGE_JOURNAL_STOP_STR` (macro, line 33)
+  - `SD_MESSAGE_JOURNAL_DROPPED` (macro, line 34)
+  - `SD_MESSAGE_JOURNAL_DROPPED_STR` (macro, line 35)
+  - `SD_MESSAGE_JOURNAL_MISSED` (macro, line 36)
+  - `SD_MESSAGE_JOURNAL_MISSED_STR` (macro, line 37)
+  - `SD_MESSAGE_JOURNAL_USAGE` (macro, line 38)
+  - `SD_MESSAGE_JOURNAL_USAGE_STR` (macro, line 39)
+  - `SD_MESSAGE_COREDUMP` (macro, line 40)
+  - `SD_MESSAGE_COREDUMP_STR` (macro, line 42)
+  - `SD_MESSAGE_TRUNCATED_CORE` (macro, line 43)
+  - `SD_MESSAGE_TRUNCATED_CORE_STR` (macro, line 44)
+  - `SD_MESSAGE_BACKTRACE` (macro, line 45)
+  - `SD_MESSAGE_BACKTRACE_STR` (macro, line 46)
+  - `SD_MESSAGE_SESSION_START` (macro, line 47)
+  - `SD_MESSAGE_SESSION_START_STR` (macro, line 49)
+  - `SD_MESSAGE_SESSION_STOP` (macro, line 50)
+  - `SD_MESSAGE_SESSION_STOP_STR` (macro, line 51)
+  - `SD_MESSAGE_SEAT_START` (macro, line 52)
+  - `SD_MESSAGE_SEAT_START_STR` (macro, line 53)
+  - `SD_MESSAGE_SEAT_STOP` (macro, line 54)
+  - `SD_MESSAGE_SEAT_STOP_STR` (macro, line 55)
+  - `SD_MESSAGE_MACHINE_START` (macro, line 56)
+  - `SD_MESSAGE_MACHINE_START_STR` (macro, line 57)
+  - `SD_MESSAGE_MACHINE_STOP` (macro, line 58)
+  - `SD_MESSAGE_MACHINE_STOP_STR` (macro, line 59)
+  - `SD_MESSAGE_TIME_CHANGE` (macro, line 60)
+  - `SD_MESSAGE_TIME_CHANGE_STR` (macro, line 62)
+  - `SD_MESSAGE_TIMEZONE_CHANGE` (macro, line 63)
+  - `SD_MESSAGE_TIMEZONE_CHANGE_STR` (macro, line 64)
+  - `SD_MESSAGE_TAINTED` (macro, line 65)
+  - `SD_MESSAGE_TAINTED_STR` (macro, line 67)
+  - `SD_MESSAGE_STARTUP_FINISHED` (macro, line 68)
+  - `SD_MESSAGE_STARTUP_FINISHED_STR` (macro, line 69)
+  - `SD_MESSAGE_USER_STARTUP_FINISHED` (macro, line 70)
+  - `SD_MESSAGE_USER_STARTUP_FINISHED_STR` (macro, line 71)
+  - `SD_MESSAGE_SLEEP_START` (macro, line 72)
+  - `SD_MESSAGE_SLEEP_START_STR` (macro, line 74)
+  - `SD_MESSAGE_SLEEP_STOP` (macro, line 75)
+  - `SD_MESSAGE_SLEEP_STOP_STR` (macro, line 76)
+  - `SD_MESSAGE_SHUTDOWN` (macro, line 77)
+  - `SD_MESSAGE_SHUTDOWN_STR` (macro, line 79)
+  - `SD_MESSAGE_FACTORY_RESET` (macro, line 80)
+  - `SD_MESSAGE_FACTORY_RESET_STR` (macro, line 82)
+  - `SD_MESSAGE_CRASH_EXIT` (macro, line 83)
+  - `SD_MESSAGE_CRASH_EXIT_STR` (macro, line 85)
+  - `SD_MESSAGE_CRASH_FAILED` (macro, line 86)
+  - `SD_MESSAGE_CRASH_FAILED_STR` (macro, line 87)
+  - `SD_MESSAGE_CRASH_FREEZE` (macro, line 88)
+  - `SD_MESSAGE_CRASH_FREEZE_STR` (macro, line 89)
+  - `SD_MESSAGE_CRASH_NO_COREDUMP` (macro, line 90)
+  - `SD_MESSAGE_CRASH_NO_COREDUMP_STR` (macro, line 92)
+  - `SD_MESSAGE_CRASH_NO_FORK` (macro, line 93)
+  - `SD_MESSAGE_CRASH_NO_FORK_STR` (macro, line 94)
+  - `SD_MESSAGE_CRASH_UNKNOWN_SIGNAL` (macro, line 95)
+  - `SD_MESSAGE_CRASH_UNKNOWN_SIGNAL_STR` (macro, line 96)
+  - `SD_MESSAGE_CRASH_SYSTEMD_SIGNAL` (macro, line 97)
+  - `SD_MESSAGE_CRASH_SYSTEMD_SIGNAL_STR` (macro, line 98)
+  - `SD_MESSAGE_CRASH_PROCESS_SIGNAL` (macro, line 99)
+  - `SD_MESSAGE_CRASH_PROCESS_SIGNAL_STR` (macro, line 100)
+  - `SD_MESSAGE_CRASH_WAITPID_FAILED` (macro, line 101)
+  - `SD_MESSAGE_CRASH_WAITPID_FAILED_STR` (macro, line 102)
+  - `SD_MESSAGE_CRASH_COREDUMP_FAILED` (macro, line 103)
+  - `SD_MESSAGE_CRASH_COREDUMP_FAILED_STR` (macro, line 104)
+  - `SD_MESSAGE_CRASH_COREDUMP_PID` (macro, line 105)
+  - `SD_MESSAGE_CRASH_COREDUMP_PID_STR` (macro, line 106)
+  - `SD_MESSAGE_CRASH_SHELL_FORK_FAILED` (macro, line 107)
+  - `SD_MESSAGE_CRASH_SHELL_FORK_FAILED_STR` (macro, line 108)
+  - `SD_MESSAGE_CRASH_EXECLE_FAILED` (macro, line 109)
+  - `SD_MESSAGE_CRASH_EXECLE_FAILED_STR` (macro, line 110)
+  - `SD_MESSAGE_SELINUX_FAILED` (macro, line 111)
+  - `SD_MESSAGE_SELINUX_FAILED_STR` (macro, line 113)
+  - `SD_MESSAGE_BATTERY_LOW_WARNING` (macro, line 114)
+  - `SD_MESSAGE_BATTERY_LOW_WARNING_STR` (macro, line 116)
+  - `SD_MESSAGE_BATTERY_LOW_POWEROFF` (macro, line 117)
+  - `SD_MESSAGE_BATTERY_LOW_POWEROFF_STR` (macro, line 118)
+  - `SD_MESSAGE_CORE_MAINLOOP_FAILED` (macro, line 119)
+  - `SD_MESSAGE_CORE_MAINLOOP_FAILED_STR` (macro, line 121)
+  - `SD_MESSAGE_CORE_NO_XDGDIR_PATH` (macro, line 122)
+  - `SD_MESSAGE_CORE_NO_XDGDIR_PATH_STR` (macro, line 123)
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER` (macro, line 124)
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER_STR` (macro, line 125)
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING` (macro, line 126)
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_STR` (macro, line 127)
+  - `SD_MESSAGE_CORE_DISABLE_PRIVILEGES` (macro, line 128)
+  - `SD_MESSAGE_CORE_DISABLE_PRIVILEGES_STR` (macro, line 129)
+  - `SD_MESSAGE_CORE_START_TARGET_FAILED` (macro, line 130)
+  - `SD_MESSAGE_CORE_START_TARGET_FAILED_STR` (macro, line 131)
+  - `SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED` (macro, line 132)
+  - `SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED_STR` (macro, line 133)
+  - `SD_MESSAGE_CORE_FD_SET_FAILED` (macro, line 134)
+  - `SD_MESSAGE_CORE_FD_SET_FAILED_STR` (macro, line 135)
+  - `SD_MESSAGE_CORE_PID1_ENVIRONMENT` (macro, line 136)
+  - `SD_MESSAGE_CORE_PID1_ENVIRONMENT_STR` (macro, line 137)
+  - `SD_MESSAGE_CORE_MANAGER_ALLOCATE` (macro, line 138)
+  - `SD_MESSAGE_CORE_MANAGER_ALLOCATE_STR` (macro, line 139)
+  - `SD_MESSAGE_SMACK_FAILED_WRITE` (macro, line 140)
+  - `SD_MESSAGE_SMACK_FAILED_WRITE_STR` (macro, line 142)
+  - `SD_MESSAGE_SHUTDOWN_ERROR` (macro, line 143)
+  - `SD_MESSAGE_SHUTDOWN_ERROR_STR` (macro, line 145)
+  - `SD_MESSAGE_VALGRIND_HELPER_FORK` (macro, line 146)
+  - `SD_MESSAGE_VALGRIND_HELPER_FORK_STR` (macro, line 148)
+  - `SD_MESSAGE_UNIT_STARTING` (macro, line 153)
+  - `SD_MESSAGE_UNIT_STARTING_STR` (macro, line 154)
+  - `SD_MESSAGE_UNIT_STARTED` (macro, line 155)
+  - `SD_MESSAGE_UNIT_STARTED_STR` (macro, line 156)
+  - `SD_MESSAGE_UNIT_FAILED` (macro, line 157)
+  - `SD_MESSAGE_UNIT_FAILED_STR` (macro, line 158)
+  - `SD_MESSAGE_UNIT_STOPPING` (macro, line 159)
+  - `SD_MESSAGE_UNIT_STOPPING_STR` (macro, line 160)
+  - `SD_MESSAGE_UNIT_STOPPED` (macro, line 161)
+  - `SD_MESSAGE_UNIT_STOPPED_STR` (macro, line 162)
+  - `SD_MESSAGE_UNIT_RELOADING` (macro, line 163)
+  - `SD_MESSAGE_UNIT_RELOADING_STR` (macro, line 164)
+  - `SD_MESSAGE_UNIT_RELOADED` (macro, line 165)
+  - `SD_MESSAGE_UNIT_RELOADED_STR` (macro, line 166)
+  - `SD_MESSAGE_UNIT_RESTART_SCHEDULED` (macro, line 167)
+  - `SD_MESSAGE_UNIT_RESTART_SCHEDULED_STR` (macro, line 169)
+  - `SD_MESSAGE_UNIT_RESOURCES` (macro, line 170)
+  - `SD_MESSAGE_UNIT_RESOURCES_STR` (macro, line 172)
+  - `SD_MESSAGE_UNIT_SUCCESS` (macro, line 173)
+  - `SD_MESSAGE_UNIT_SUCCESS_STR` (macro, line 175)
+  - `SD_MESSAGE_UNIT_SKIPPED` (macro, line 176)
+  - `SD_MESSAGE_UNIT_SKIPPED_STR` (macro, line 177)
+  - `SD_MESSAGE_UNIT_FAILURE_RESULT` (macro, line 178)
+  - `SD_MESSAGE_UNIT_FAILURE_RESULT_STR` (macro, line 179)
+  - `SD_MESSAGE_SPAWN_FAILED` (macro, line 180)
+  - `SD_MESSAGE_SPAWN_FAILED_STR` (macro, line 182)
+  - `SD_MESSAGE_UNIT_PROCESS_EXIT` (macro, line 183)
+  - `SD_MESSAGE_UNIT_PROCESS_EXIT_STR` (macro, line 185)
+  - `SD_MESSAGE_FORWARD_SYSLOG_MISSED` (macro, line 186)
+  - `SD_MESSAGE_FORWARD_SYSLOG_MISSED_STR` (macro, line 188)
+  - `SD_MESSAGE_OVERMOUNTING` (macro, line 189)
+  - `SD_MESSAGE_OVERMOUNTING_STR` (macro, line 191)
+  - `SD_MESSAGE_NON_CANONICAL_MOUNT` (macro, line 192)
+  - `SD_MESSAGE_NON_CANONICAL_MOUNT_STR` (macro, line 193)
+  - `SD_MESSAGE_UNIT_OOMD_KILL` (macro, line 194)
+  - `SD_MESSAGE_UNIT_OOMD_KILL_STR` (macro, line 196)
+  - `SD_MESSAGE_UNIT_OUT_OF_MEMORY` (macro, line 197)
+  - `SD_MESSAGE_UNIT_OUT_OF_MEMORY_STR` (macro, line 199)
+  - `SD_MESSAGE_LID_OPENED` (macro, line 200)
+  - `SD_MESSAGE_LID_OPENED_STR` (macro, line 202)
+  - `SD_MESSAGE_LID_CLOSED` (macro, line 203)
+  - `SD_MESSAGE_LID_CLOSED_STR` (macro, line 204)
+  - `SD_MESSAGE_SYSTEM_DOCKED` (macro, line 205)
+  - `SD_MESSAGE_SYSTEM_DOCKED_STR` (macro, line 206)
+  - `SD_MESSAGE_SYSTEM_UNDOCKED` (macro, line 207)
+  - `SD_MESSAGE_SYSTEM_UNDOCKED_STR` (macro, line 208)
+  - `SD_MESSAGE_POWER_KEY` (macro, line 209)
+  - `SD_MESSAGE_POWER_KEY_STR` (macro, line 210)
+  - `SD_MESSAGE_POWER_KEY_LONG_PRESS` (macro, line 211)
+  - `SD_MESSAGE_POWER_KEY_LONG_PRESS_STR` (macro, line 212)
+  - `SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS` (macro, line 213)
+  - `SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS_STR` (macro, line 214)
+  - `SD_MESSAGE_REBOOT_KEY` (macro, line 215)
+  - `SD_MESSAGE_REBOOT_KEY_STR` (macro, line 216)
+  - `SD_MESSAGE_REBOOT_KEY_LONG_PRESS` (macro, line 217)
+  - `SD_MESSAGE_REBOOT_KEY_LONG_PRESS_STR` (macro, line 218)
+  - `SD_MESSAGE_SUSPEND_KEY` (macro, line 219)
+  - `SD_MESSAGE_SUSPEND_KEY_STR` (macro, line 220)
+  - `SD_MESSAGE_SUSPEND_KEY_LONG_PRESS` (macro, line 221)
+  - `SD_MESSAGE_SUSPEND_KEY_LONG_PRESS_STR` (macro, line 222)
+  - `SD_MESSAGE_HIBERNATE_KEY` (macro, line 223)
+  - `SD_MESSAGE_HIBERNATE_KEY_STR` (macro, line 224)
+  - `SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS` (macro, line 225)
+  - `SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS_STR` (macro, line 226)
+  - `SD_MESSAGE_INVALID_CONFIGURATION` (macro, line 227)
+  - `SD_MESSAGE_INVALID_CONFIGURATION_STR` (macro, line 229)
+  - `SD_MESSAGE_DNSSEC_FAILURE` (macro, line 230)
+  - `SD_MESSAGE_DNSSEC_FAILURE_STR` (macro, line 232)
+  - `SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED` (macro, line 233)
+  - `SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED_STR` (macro, line 234)
+  - `SD_MESSAGE_DNSSEC_DOWNGRADE` (macro, line 235)
+  - `SD_MESSAGE_DNSSEC_DOWNGRADE_STR` (macro, line 236)
+  - `SD_MESSAGE_UNSAFE_USER_NAME` (macro, line 237)
+  - `SD_MESSAGE_UNSAFE_USER_NAME_STR` (macro, line 239)
+  - `SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE` (macro, line 240)
+  - `SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE_STR` (macro, line 242)
+  - `SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE` (macro, line 243)
+  - `SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE_STR` (macro, line 244)
+  - `SD_MESSAGE_NOBODY_USER_UNSUITABLE` (macro, line 245)
+  - `SD_MESSAGE_NOBODY_USER_UNSUITABLE_STR` (macro, line 247)
+  - `SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED` (macro, line 248)
+  - `SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED_STR` (macro, line 250)
+  - `SD_MESSAGE_TIME_SYNC` (macro, line 251)
+  - `SD_MESSAGE_TIME_SYNC_STR` (macro, line 253)
+  - `SD_MESSAGE_TIME_BUMP` (macro, line 254)
+  - `SD_MESSAGE_TIME_BUMP_STR` (macro, line 256)
+  - `SD_MESSAGE_WATCHDOG_OPENED` (macro, line 257)
+  - `SD_MESSAGE_WATCHDOG_OPENED_STR` (macro, line 259)
+  - `SD_MESSAGE_WATCHDOG_OPEN_FAILED` (macro, line 260)
+  - `SD_MESSAGE_WATCHDOG_OPEN_FAILED_STR` (macro, line 262)
+  - `SD_MESSAGE_WATCHDOG_PING_FAILED` (macro, line 263)
+  - `SD_MESSAGE_WATCHDOG_PING_FAILED_STR` (macro, line 265)
+  - `SD_MESSAGE_SHUTDOWN_SCHEDULED` (macro, line 266)
+  - `SD_MESSAGE_SHUTDOWN_SCHEDULED_STR` (macro, line 268)
+  - `SD_MESSAGE_SHUTDOWN_CANCELED` (macro, line 269)
+  - `SD_MESSAGE_SHUTDOWN_CANCELED_STR` (macro, line 271)
+  - `SD_MESSAGE_TPM_PCR_EXTEND` (macro, line 272)
+  - `SD_MESSAGE_TPM_PCR_EXTEND_STR` (macro, line 274)
+  - `SD_MESSAGE_TPM_NVPCR_EXTEND` (macro, line 275)
+  - `SD_MESSAGE_TPM_NVPCR_EXTEND_STR` (macro, line 276)
+  - `SD_MESSAGE_MEMORY_TRIM` (macro, line 277)
+  - `SD_MESSAGE_MEMORY_TRIM_STR` (macro, line 279)
+  - `SD_MESSAGE_SYSV_GENERATOR_DEPRECATED` (macro, line 280)
+  - `SD_MESSAGE_SYSV_GENERATOR_DEPRECATED_STR` (macro, line 282)
+  - `SD_MESSAGE_PORTABLE_ATTACHED` (macro, line 283)
+  - `SD_MESSAGE_PORTABLE_ATTACHED_STR` (macro, line 285)
+  - `SD_MESSAGE_PORTABLE_DETACHED` (macro, line 286)
+  - `SD_MESSAGE_PORTABLE_DETACHED_STR` (macro, line 287)
+  - `SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION` (macro, line 288)
+  - `SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION_STR` (macro, line 290)
+  - `SD_MESSAGE_TPM2_CLEAR_REQUESTED` (macro, line 291)
+  - `SD_MESSAGE_TPM2_CLEAR_REQUESTED_STR` (macro, line 292)
+  - `SD_MESSAGE_SYSCTL_CHANGED` (macro, line 293)
+  - `SD_MESSAGE_SYSCTL_CHANGED_STR` (macro, line 295)
+  - `SD_MESSAGE_UNIT_ORDERING_CYCLE` (macro, line 296)
+  - `SD_MESSAGE_UNIT_ORDERING_CYCLE_STR` (macro, line 298)
+  - `SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE` (macro, line 299)
+  - `SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE_STR` (macro, line 301)
+  - `SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE` (macro, line 302)
+  - `SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE_STR` (macro, line 304)
+  - `SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED` (macro, line 305)
+  - `SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED_STR` (macro, line 307)
+  - `SD_MESSAGE_TPM_NVINDEX_EXHAUSTED` (macro, line 308)
+  - `SD_MESSAGE_TPM_NVINDEX_EXHAUSTED_STR` (macro, line 310)
+  - `SD_MESSAGE_TPM_NVPCR_UNSUPPORTED` (macro, line 311)
+  - `SD_MESSAGE_TPM_NVPCR_UNSUPPORTED_STR` (macro, line 313)
+
+## src/systemd/sd-ndisc-neighbor.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 24)
+  - `ether_addr` (struct, line 25)
+  - `foosdndiscneighborfoo` (macro, line 3)
+
+## src/systemd/sd-ndisc-protocol.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdndiscprotocolfoo` (macro, line 3)
+
+## src/systemd/sd-ndisc-redirect.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `ip6_hdr` (struct, line 26)
+  - `foosdndiscredirectfoo` (macro, line 3)
+
+## src/systemd/sd-ndisc-router-solicit.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 22)
+  - `ether_addr` (struct, line 23)
+  - `foosdndiscroutersolicitfoo` (macro, line 3)
+
+## src/systemd/sd-ndisc-router.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `foosdndiscrouterfoo` (macro, line 3)
+
+## src/systemd/sd-ndisc.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 30)
+  - `in6_addr` (struct, line 31)
+  - `_SD_ENUM_TYPE_S64` (function, line 35) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_ndisc_event_t)`
+  - `foosdndiscfoo` (macro, line 3)
+
+## src/systemd/sd-netlink.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in_addr` (struct, line 27)
+  - `in6_addr` (struct, line 28)
+  - `sockaddr_in` (struct, line 29)
+  - `sockaddr_in6` (struct, line 30)
+  - `sock_filter` (struct, line 31)
+  - `ifa_cacheinfo` (struct, line 32)
+  - `foosdnetlinkhfoo` (macro, line 3)
+
+## src/systemd/sd-network.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `stat` (struct, line 43)
+  - `foosdnetworkhfoo` (macro, line 3)
+
+## src/systemd/sd-path.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdpathhfoo` (macro, line 3)
+
+## src/systemd/sd-radv.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in6_addr` (struct, line 27)
+  - `foosdradvfoo` (macro, line 3)
+
+## src/systemd/sd-resolve.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `addrinfo` (struct, line 31)
+  - `foosdresolvehfoo` (macro, line 3)
+  - `_GNU_SOURCE` (macro, line 22)
+
+## src/systemd/sd-varlink-idl.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_varlink_field` (struct, line 101)
+  - `sd_varlink_symbol` (struct, line 111)
+  - `sd_varlink_interface` (struct, line 123)
+  - `_SD_ENUM_TYPE_S64` (function, line 33) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_interface_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 39) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_symbol_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 51) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_symbol_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 59) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 77) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_direction_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 86) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 213) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_idl_format_flags_t)`
+  - `foosdvarlinkidlhfoo` (macro, line 3)
+  - `SD_VARLINK_DEFINE_FIELD` (macro, line 132)
+  - `SD_VARLINK_DEFINE_FIELD_BY_TYPE` (macro, line 135)
+  - `SD_VARLINK_DEFINE_INPUT` (macro, line 138)
+  - `SD_VARLINK_DEFINE_INPUT_BY_TYPE` (macro, line 141)
+  - `SD_VARLINK_DEFINE_OUTPUT` (macro, line 144)
+  - `SD_VARLINK_DEFINE_OUTPUT_BY_TYPE` (macro, line 147)
+  - `SD_VARLINK_DEFINE_ENUM_VALUE` (macro, line 150)
+  - `SD_VARLINK_FIELD_COMMENT` (macro, line 153)
+  - `SD_VARLINK_DEFINE_METHOD` (macro, line 159)
+  - `SD_VARLINK_DEFINE_METHOD_FULL` (macro, line 165)
+  - `SD_VARLINK_DEFINE_ERROR` (macro, line 173)
+  - `SD_VARLINK_DEFINE_STRUCT_TYPE` (macro, line 180)
+  - `SD_VARLINK_DEFINE_ENUM_TYPE` (macro, line 187)
+  - `SD_VARLINK_DEFINE_INTERFACE` (macro, line 194)
+  - `SD_VARLINK_SYMBOL_COMMENT` (macro, line 201)
+  - `SD_VARLINK_INTERFACE_COMMENT` (macro, line 207)
+
+## src/systemd/sd-varlink.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ucred` (struct, line 88)
+  - `_SD_ENUM_TYPE_S64` (function, line 49) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_reply_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 56) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_method_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 62) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_server_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 76) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_invocation_flags_t)`
+  - `foosdvarlinkhfoo` (macro, line 3)
+  - `sd_varlink_sendbo` (macro, line 123)
+  - `sd_varlink_callbo_full` (macro, line 132)
+  - `sd_varlink_callbo` (macro, line 135)
+  - `sd_varlink_collectbo` (macro, line 142)
+  - `sd_varlink_invokebo` (macro, line 148)
+  - `sd_varlink_observebo` (macro, line 154)
+  - `sd_varlink_replybo` (macro, line 160)
+  - `sd_varlink_errorbo` (macro, line 166)
+  - `sd_varlink_notifybo` (macro, line 175)
+  - `SD_VARLINK_SERVER_MODE_MKDIR_0755` (macro, line 236)
+  - `sd_varlink_server_bind_method_many` (macro, line 250)
+  - `sd_varlink_server_add_interface_many` (macro, line 257)
+  - `SD_VARLINK_ERROR_DISCONNECTED` (macro, line 295)
+  - `SD_VARLINK_ERROR_TIMEOUT` (macro, line 296)
+  - `SD_VARLINK_ERROR_PROTOCOL` (macro, line 297)
+  - `SD_VARLINK_ERROR_SYSTEM` (macro, line 300)
+  - `SD_VARLINK_ERROR_INTERACTIVE_AUTHENTICATION_REQUIRED` (macro, line 303)
+  - `SD_VARLINK_ERROR_INTERFACE_NOT_FOUND` (macro, line 306)
+  - `SD_VARLINK_ERROR_METHOD_NOT_FOUND` (macro, line 307)
+  - `SD_VARLINK_ERROR_METHOD_NOT_IMPLEMENTED` (macro, line 308)
+  - `SD_VARLINK_ERROR_INVALID_PARAMETER` (macro, line 309)
+  - `SD_VARLINK_ERROR_PERMISSION_DENIED` (macro, line 310)
+  - `SD_VARLINK_ERROR_EXPECTED_MORE` (macro, line 311)

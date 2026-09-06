@@ -1,0 +1,90 @@
+# Subsystem: sd-network
+
+## src/libsystemd/sd-network/network-util.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `network_is_online` (function, line 10) `bool network_is_online(void)`
+  - `parse_operational_state_range` (function, line 93) `int parse_operational_state_range(const char *s, LinkOperationalStateRange *ret)`
+  - `network_link_get_operational_state` (function, line 138) `int network_link_get_operational_state(int ifindex, LinkOperationalState *ret)`
+
+## src/libsystemd/sd-network/network-util.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `LinkOperationalStateRange` (struct, line 86)
+  - `AF_TO_ADDRESS_FAMILY` (function, line 23) `static inline AddressFamily AF_TO_ADDRESS_FAMILY(int af)`
+  - `operational_state_is_valid` (function, line 105) `static inline bool operational_state_is_valid(LinkOperationalState s)`
+  - `operational_state_range_is_valid` (function, line 109) `static inline bool operational_state_range_is_valid(const LinkOperationalStateRange *range)`
+  - `operational_state_is_in_range` (function, line 115) `static inline bool operational_state_is_in_range(LinkOperationalState s, const LinkOperationalSta...`
+  - `NETWORK_DIRS` (macro, line 8)
+  - `NETWORK_DIRS_NULSTR` (macro, line 10)
+  - `LINK_OPERSTATE_RANGE_DEFAULT` (macro, line 90)
+  - `LINK_OPERSTATE_RANGE_INVALID` (macro, line 96)
+
+## src/libsystemd/sd-network/sd-network.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `network_get_string` (function, line 20) `static int network_get_string(const char *field, char **ret)`
+  - `sd_network_get_operational_state` (function, line 36) `int sd_network_get_operational_state(char **ret)`
+  - `sd_network_get_carrier_state` (function, line 40) `int sd_network_get_carrier_state(char **ret)`
+  - `sd_network_get_address_state` (function, line 44) `int sd_network_get_address_state(char **ret)`
+  - `sd_network_get_ipv4_address_state` (function, line 48) `int sd_network_get_ipv4_address_state(char **ret)`
+  - `sd_network_get_ipv6_address_state` (function, line 52) `int sd_network_get_ipv6_address_state(char **ret)`
+  - `sd_network_get_online_state` (function, line 56) `int sd_network_get_online_state(char **ret)`
+  - `network_get_strv` (function, line 60) `static int network_get_strv(const char *key, char ***ret)`
+  - `sd_network_get_dns` (function, line 84) `int sd_network_get_dns(char ***ret)`
+  - `sd_network_get_ntp` (function, line 88) `int sd_network_get_ntp(char ***ret)`
+  - `sd_network_get_search_domains` (function, line 92) `int sd_network_get_search_domains(char ***ret)`
+  - `sd_network_get_route_domains` (function, line 96) `int sd_network_get_route_domains(char ***ret)`
+  - `network_link_get_string` (function, line 100) `static int network_link_get_string(int ifindex, const char *field, char **ret)`
+  - `network_link_get_boolean` (function, line 120) `static int network_link_get_boolean(int ifindex, const char *key)`
+  - `network_link_get_strv` (function, line 131) `static int network_link_get_strv(int ifindex, const char *key, char ***ret)`
+  - `sd_network_link_get_setup_state` (function, line 154) `int sd_network_link_get_setup_state(int ifindex, char **ret)`
+  - `sd_network_link_get_network_file` (function, line 158) `int sd_network_link_get_network_file(int ifindex, char **ret)`
+  - `sd_network_link_get_netdev_file` (function, line 162) `int sd_network_link_get_netdev_file(int ifindex, char **ret)`
+  - `link_get_config_file_dropins_internal` (function, line 166) `static int link_get_config_file_dropins_internal(int ifindex, const char *field, char ***ret)`
+  - `sd_network_link_get_network_file_dropins` (function, line 185) `int sd_network_link_get_network_file_dropins(int ifindex, char ***ret)`
+  - `sd_network_link_get_netdev_file_dropins` (function, line 189) `int sd_network_link_get_netdev_file_dropins(int ifindex, char ***ret)`
+  - `sd_network_link_get_operational_state` (function, line 193) `int sd_network_link_get_operational_state(int ifindex, char **ret)`
+  - `sd_network_link_get_required_family_for_online` (function, line 197) `int sd_network_link_get_required_family_for_online(int ifindex, char **ret)`
+  - `sd_network_link_get_carrier_state` (function, line 201) `int sd_network_link_get_carrier_state(int ifindex, char **ret)`
+  - `sd_network_link_get_address_state` (function, line 205) `int sd_network_link_get_address_state(int ifindex, char **ret)`
+  - `sd_network_link_get_ipv4_address_state` (function, line 209) `int sd_network_link_get_ipv4_address_state(int ifindex, char **ret)`
+  - `sd_network_link_get_ipv6_address_state` (function, line 213) `int sd_network_link_get_ipv6_address_state(int ifindex, char **ret)`
+  - `sd_network_link_get_online_state` (function, line 217) `int sd_network_link_get_online_state(int ifindex, char **ret)`
+  - `sd_network_link_get_dhcp6_client_iaid_string` (function, line 221) `int sd_network_link_get_dhcp6_client_iaid_string(int ifindex, char **ret)`
+  - `sd_network_link_get_dhcp6_client_duid_string` (function, line 225) `int sd_network_link_get_dhcp6_client_duid_string(int ifindex, char **ret)`
+  - `sd_network_link_get_required_for_online` (function, line 229) `int sd_network_link_get_required_for_online(int ifindex)`
+  - `sd_network_link_get_required_operstate_for_online` (function, line 233) `int sd_network_link_get_required_operstate_for_online(int ifindex, char **ret)`
+  - `sd_network_link_get_activation_policy` (function, line 237) `int sd_network_link_get_activation_policy(int ifindex, char **ret)`
+  - `sd_network_link_get_llmnr` (function, line 241) `int sd_network_link_get_llmnr(int ifindex, char **ret)`
+  - `sd_network_link_get_mdns` (function, line 245) `int sd_network_link_get_mdns(int ifindex, char **ret)`
+  - `sd_network_link_get_dns_over_tls` (function, line 249) `int sd_network_link_get_dns_over_tls(int ifindex, char **ret)`
+  - `sd_network_link_get_dnssec` (function, line 253) `int sd_network_link_get_dnssec(int ifindex, char **ret)`
+  - `sd_network_link_get_dnssec_negative_trust_anchors` (function, line 257) `int sd_network_link_get_dnssec_negative_trust_anchors(int ifindex, char ***ret)`
+  - `sd_network_link_get_dns` (function, line 261) `int sd_network_link_get_dns(int ifindex, char ***ret)`
+  - `sd_network_link_get_ntp` (function, line 265) `int sd_network_link_get_ntp(int ifindex, char ***ret)`
+  - `sd_network_link_get_sip` (function, line 269) `int sd_network_link_get_sip(int ifindex, char ***ret)`
+  - `sd_network_link_get_captive_portal` (function, line 273) `int sd_network_link_get_captive_portal(int ifindex, char **ret)`
+  - `sd_network_link_get_search_domains` (function, line 277) `int sd_network_link_get_search_domains(int ifindex, char ***ret)`
+  - `sd_network_link_get_route_domains` (function, line 281) `int sd_network_link_get_route_domains(int ifindex, char ***ret)`
+  - `sd_network_link_get_dns_default_route` (function, line 285) `int sd_network_link_get_dns_default_route(int ifindex)`
+  - `network_link_get_ifindexes` (function, line 289) `static int network_link_get_ifindexes(int ifindex, const char *key, int **ret)`
+  - `sd_network_link_get_carrier_bound_to` (function, line 326) `int sd_network_link_get_carrier_bound_to(int ifindex, int **ret)`
+  - `sd_network_link_get_carrier_bound_by` (function, line 330) `int sd_network_link_get_carrier_bound_by(int ifindex, int **ret)`
+  - `sd_network_link_get_stat` (function, line 334) `int sd_network_link_get_stat(int ifindex, struct stat *ret)`
+  - `MONITOR_TO_FD` (function, line 351) `static int MONITOR_TO_FD(sd_network_monitor *m)`
+  - `FD_TO_MONITOR` (function, line 355) `static sd_network_monitor* FD_TO_MONITOR(int fd)`
+  - `monitor_add_inotify_watch` (function, line 359) `static int monitor_add_inotify_watch(int fd)`
+  - `sd_network_monitor_new` (function, line 381) `int sd_network_monitor_new(sd_network_monitor **ret, const char *category)`
+  - `sd_network_monitor_unref` (function, line 407) `sd_network_monitor* sd_network_monitor_unref(sd_network_monitor *m)`
+  - `sd_network_monitor_flush` (function, line 414) `int sd_network_monitor_flush(sd_network_monitor *m)`
+  - `FOREACH_INOTIFY_EVENT` (function, line 431) `FOREACH_INOTIFY_EVENT(e, buffer, l)`
+  - `sd_network_monitor_get_fd` (function, line 449) `int sd_network_monitor_get_fd(sd_network_monitor *m)`
+  - `sd_network_monitor_get_events` (function, line 455) `int sd_network_monitor_get_events(sd_network_monitor *m)`
+  - `sd_network_monitor_get_timeout` (function, line 465) `int sd_network_monitor_get_timeout(sd_network_monitor *m, uint64_t *ret_usec)`
