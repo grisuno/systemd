@@ -1,0 +1,102 @@
+# Subsystem: kernel-install
+
+## src/kernel-install/kernel-install.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `Context` (struct, line 91)
+  - `Action` (enum, line 65)
+  - `Layout` (enum, line 73)
+  - `rfd` (type_alias, line 90) `typedef struct Context { int rfd;`
+  - `context_done` (function, line 125) `static void context_done(Context *c)`
+  - `context_copy` (function, line 149) `static int context_copy(const Context *source, Context *ret)`
+  - `_cleanup_` (function, line 156) `_cleanup_(context_done) Context copy = (Context)`
+  - `context_open_root` (function, line 221) `static int context_open_root(Context *c)`
+  - `context_get_layout` (function, line 243) `static const char* context_get_layout(const Context *c)`
+  - `context_set_layout` (function, line 250) `static int context_set_layout(Context *c, const char *s, const char *source)`
+  - `context_set_machine_id` (function, line 278) `static int context_set_machine_id(Context *c, const char *s, const char *source)`
+  - `context_set_string` (function, line 298) `static int context_set_string(const char *s, const char *source, const char *name, char **dest)`
+  - `context_set_initrd_generator` (function, line 318) `static int context_set_initrd_generator(Context *c, const char *s, const char *source)`
+  - `context_set_uki_generator` (function, line 323) `static int context_set_uki_generator(Context *c, const char *s, const char *source)`
+  - `context_set_version` (function, line 328) `static int context_set_version(Context *c, const char *s)`
+  - `context_set_path` (function, line 337) `static int context_set_path(Context *c, const char *s, const char *source, const char *name, char...`
+  - `context_set_boot_root` (function, line 367) `static int context_set_boot_root(Context *c, const char *s, const char *source)`
+  - `context_set_conf_root` (function, line 372) `static int context_set_conf_root(Context *c, const char *s, const char *source)`
+  - `context_set_kernel` (function, line 377) `static int context_set_kernel(Context *c, const char *s)`
+  - `context_set_path_strv` (function, line 382) `static int context_set_path_strv(Context *c, char* const* strv, const char *source, const char *n...`
+  - `STRV_FOREACH` (function, line 394) `STRV_FOREACH(s, strv)`
+  - `context_set_plugins` (function, line 422) `static int context_set_plugins(Context *c, const char *s, const char *source)`
+  - `context_set_initrds` (function, line 438) `static int context_set_initrds(Context *c, char* const* strv)`
+  - `context_load_environment` (function, line 443) `static int context_load_environment(Context *c)`
+  - `context_load_install_conf` (function, line 453) `static int context_load_install_conf(Context *c)`
+  - `context_load_machine_info` (function, line 482) `static int context_load_machine_info(Context *c)`
+  - `context_load_machine_id` (function, line 524) `static int context_load_machine_id(Context *c)`
+  - `context_ensure_machine_id` (function, line 539) `static int context_ensure_machine_id(Context *c)`
+  - `context_acquire_xbootldr` (function, line 562) `static int context_acquire_xbootldr(Context *c)`
+  - `context_acquire_esp` (function, line 586) `static int context_acquire_esp(Context *c)`
+  - `context_ensure_boot_root` (function, line 610) `static int context_ensure_boot_root(Context *c)`
+  - `context_ensure_entry_token` (function, line 644) `static int context_ensure_entry_token(Context *c)`
+  - `context_load_plugins` (function, line 668) `static int context_load_plugins(Context *c)`
+  - `context_setup` (function, line 688) `static int context_setup(Context *c)`
+  - `context_from_cmdline` (function, line 733) `static int context_from_cmdline(Context *c, Action action)`
+  - `context_inspect_kernel` (function, line 751) `static int context_inspect_kernel(Context *c)`
+  - `context_ensure_layout` (function, line 760) `static int context_ensure_layout(Context *c)`
+  - `context_set_up_staging_area` (function, line 836) `static int context_set_up_staging_area(Context *c)`
+  - `context_build_entry_dir` (function, line 865) `static int context_build_entry_dir(Context *c)`
+  - `context_should_make_entry_dir` (function, line 882) `static bool context_should_make_entry_dir(Context *c)`
+  - `context_make_entry_dir` (function, line 894) `static int context_make_entry_dir(Context *c)`
+  - `context_remove_entry_dir` (function, line 915) `static int context_remove_entry_dir(Context *c)`
+  - `context_build_arguments` (function, line 951) `static int context_build_arguments(Context *c)`
+  - `context_build_environment` (function, line 1013) `static int context_build_environment(Context *c)`
+  - `context_prepare_execution` (function, line 1041) `static int context_prepare_execution(Context *c)`
+  - `context_execute` (function, line 1073) `static int context_execute(Context *c)`
+  - `bypass` (function, line 1112) `static bool bypass(void)`
+  - `kernel_from_version` (function, line 1116) `static int kernel_from_version(const char *version, char **ret_kernel)`
+  - `do_add` (function, line 1136) `static int do_add(
+                Context *c,
+                const char *version,
+             ...`
+  - `verb_add` (function, line 1180) `static int verb_add(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_add_all` (function, line 1209) `static int verb_add_all(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `FOREACH_ARRAY` (function, line 1236) `FOREACH_ARRAY(d, de->entries, de->n_entries)`
+  - `run_as_installkernel` (function, line 1289) `static int run_as_installkernel(int argc, char *argv[])`
+  - `verb_remove` (function, line 1299) `static int verb_remove(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_inspect` (function, line 1335) `static int verb_inspect(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_list` (function, line 1448) `static int verb_list(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `FOREACH_ARRAY` (function, line 1475) `FOREACH_ARRAY(d, de->entries, de->n_entries)`
+  - `help` (function, line 1515) `static int help(void)`
+  - `parse_argv` (function, line 1567) `static int parse_argv(int argc, char *argv[])`
+  - `kernel_install_main` (function, line 1705) `static int kernel_install_main(int argc, char *argv[])`
+  - `run` (function, line 1718) `static int run(int argc, char* argv[])`
+  - `STATIC_DESTRUCTOR_REGISTER` (function, line 57) `STATIC_DESTRUCTOR_REGISTER(arg_esp_path, freep);`
+  - `DEFINE_PRIVATE_STRING_TABLE_LOOKUP` (function, line 88) `DEFINE_PRIVATE_STRING_TABLE_LOOKUP(layout, Layout);`
+  - `assert` (function, line 127) `assert(c);`
+  - `free` (function, line 128) `free(c->layout_other);`
+  - `strv_free` (function, line 136) `strv_free(c->initrds);`
+  - `rm_rf_physical_and_free` (function, line 141) `else rm_rf_physical_and_free(c->staging_area);`
+  - `safe_close` (function, line 146) `safe_close(c->rfd);`
+  - `log_debug` (function, line 274) `log_debug("layout=%s set via %s", context_get_layout(c), source);`
+  - `log_debug_errno` (function, line 575) `log_debug_errno(r, "Couldn't find an XBOOTLDR partition.");`
+  - `STRV_MAKE_CONST` (function, line 682) `STRV_MAKE_CONST("/etc/kernel/install.d", "/usr/lib/kernel/install.d"));`
+  - `inspect_kernel` (function, line 757) `return inspect_kernel(c->rfd, c->kernel, &c->kernel_image_type, NULL, NULL, NULL);`
+  - `assert_not_reached` (function, line 980) `default: assert_not_reached();`
+  - `should_bypass` (function, line 1114) `return should_bypass("KERNEL_INSTALL");`
+  - `assert_se` (function, line 1149) `assert_se(uname(&un) >= 0);`
+  - `log_notice` (function, line 1255) `log_notice("Not adding version '%s', because kernel image not found.", (*d)->d_name);`
+  - `table_set_ersatz_string` (function, line 1431) `table_set_ersatz_string(t, TABLE_ERSATZ_UNSET);`
+  - `table_print_with_pager` (function, line 1445) `return table_print_with_pager(t, arg_json_format_flags, arg_pager_flags, /* show_header= */ false);`
+  - `table_set_align_percent` (function, line 1473) `table_set_align_percent(table, table_get_cell(table, 0, 1), 100);`
+  - `printf` (function, line 1523) `printf("%1$s [OPTIONS...] COMMAND ...\n\n" "%5$sAdd and remove kernel and initrd images to and from the boot partition.%6$s\n" "\n%3$sUsage:%4$s\n" " kernel-install [OPTIONS...] add [[[KERNEL-VERSION]`
+  - `version` (function, line 1609) `case ARG_VERSION: return version();`
+  - `log_set_max_level` (function, line 1618) `log_set_max_level(LOG_DEBUG);`
+  - `dispatch_verb` (function, line 1715) `return dispatch_verb(argc, argv, verbs, /* userdata= */ NULL);`
+  - `log_setup` (function, line 1721) `log_setup();`
+  - `DEFINE_MAIN_FUNCTION_WITH_POSITIVE_FAILURE` (function, line 1757) `DEFINE_MAIN_FUNCTION_WITH_POSITIVE_FAILURE(run);`
+  - `CONTEXT_NULL` (macro, line 115) `#define CONTEXT_NULL`
+- Depends on: `src/basic/argv-util.h`, `src/basic/chase.h`, `src/basic/conf-files.h`, `src/basic/dirent-util.h`, `src/basic/env-file.h`, `src/basic/env-util.h`, `src/basic/extract-word.h`, `src/basic/fd-util.h`, `src/basic/fileio.h`, `src/basic/fs-util.h`, `src/basic/path-util.h`, `src/basic/recurse-dir.h`, `src/basic/stat-util.h`, `src/basic/string-table.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/tmpfile-util.h`, `src/include/musl/getopt.h`, `src/include/musl/stdlib.h`, `src/libsystemd/sd-id128/id128-util.h`, `src/shared/boot-entry.h`, `src/shared/bootspec.h`, `src/shared/dissect-image.h`, `src/shared/exec-util.h`, `src/shared/find-esp.h`, `src/shared/format-table.h`, `src/shared/image-policy.h`, `src/shared/kernel-config.h`, `src/shared/kernel-image.h`, `src/shared/loop-util.h`, `src/shared/main-func.h`, `src/shared/mount-util.h`, `src/shared/parse-argument.h`, `src/shared/pretty-print.h`, `src/shared/rm-rf.h`, `src/shared/verbs.h`
+
+## src/kernel-install/test-kernel-install.sh
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later shellcheck disable=SC2235
+- Language: sh
