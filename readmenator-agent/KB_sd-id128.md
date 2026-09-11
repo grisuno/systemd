@@ -1,0 +1,93 @@
+# Subsystem: sd-id128
+
+## src/libsystemd/sd-id128/id128-util.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `id128_from_string_nonzero` (function, line 24) `int id128_from_string_nonzero(const char *s, sd_id128_t *ret)`
+  - `id128_is_valid` (function, line 41) `bool id128_is_valid(const char *s)`
+  - `id128_read_fd` (function, line 69) `int id128_read_fd(int fd, Id128Flag f, sd_id128_t *ret)`
+  - `id128_read_at` (function, line 141) `int id128_read_at(int dir_fd, const char *path, Id128Flag f, sd_id128_t *ret)`
+  - `id128_write_fd` (function, line 154) `int id128_write_fd(int fd, Id128Flag f, sd_id128_t id)`
+  - `id128_write_at` (function, line 187) `int id128_write_at(int dir_fd, const char *path, Id128Flag f, sd_id128_t id)`
+  - `id128_hash_func` (function, line 200) `void id128_hash_func(const sd_id128_t *p, struct siphash *state)`
+  - `id128_compare_func` (function, line 204) `int id128_compare_func(const sd_id128_t *a, const sd_id128_t *b)`
+  - `id128_make_v4_uuid` (function, line 208) `sd_id128_t id128_make_v4_uuid(sd_id128_t id)`
+  - `id128_get_product` (function, line 224) `int id128_get_product(sd_id128_t *ret)`
+  - `FOREACH_STRING` (function, line 240) `FOREACH_STRING(i,
+                       "/sys/class/dmi/id/product_uuid", /* KVM */
+            ...`
+  - `id128_digest` (function, line 259) `sd_id128_t id128_digest(const void *data, size_t size)`
+  - `id128_get_boot_for_machine` (function, line 277) `int id128_get_boot_for_machine(const char *machine, sd_id128_t *ret)`
+  - `assert` (function, line 28) `assert(ret);`
+  - `assert_se` (function, line 167) `assert_se(sd_id128_to_string(id, buffer));`
+  - `siphash24_compress_typesafe` (function, line 202) `siphash24_compress_typesafe(*p, state);`
+  - `memcmp` (function, line 206) `return memcmp(a, b, sizeof(sd_id128_t));`
+  - `DEFINE_HASH_OPS` (function, line 221) `DEFINE_HASH_OPS(id128_hash_ops, sd_id128_t, id128_hash_func, id128_compare_func);`
+  - `assert_cc` (function, line 272) `assert_cc(sizeof(h) >= sizeof(id.bytes));`
+  - `memcpy` (function, line 273) `memcpy(id.bytes, sha256_direct(data, size, h), sizeof(id.bytes));`
+  - `_exit` (function, line 317) `_exit(EXIT_SUCCESS);`
+- Depends on: `src/basic/fd-util.h`, `src/basic/fs-util.h`, `src/basic/hash-funcs.h`, `src/basic/io-util.h`, `src/basic/namespace-util.h`, `src/basic/pidref.h`, `src/basic/process-util.h`, `src/basic/runtime-scope.h`, `src/basic/sha256.h`, `src/basic/siphash24.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/sync-util.h`, `src/basic/virt.h`, `src/include/musl/stdlib.h`, `src/include/override/fcntl.h`, `src/include/override/sys/socket.h`, `src/libsystemd/sd-bus/bus-container.h`, `src/libsystemd/sd-id128/id128-util.h`
+
+## src/libsystemd/sd-id128/id128-util.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `Id128Flag` (enum, line 11)
+  - `id128_read` (function, line 24) `static inline int id128_read(const char *path, Id128Flag f, sd_id128_t *ret)`
+  - `id128_write` (function, line 30) `static inline int id128_write(const char *path, Id128Flag f, sd_id128_t id)`
+  - `id128_from_string_nonzero` (function, line 19) `int id128_from_string_nonzero(const char *s, sd_id128_t *ret);`
+  - `id128_read_fd` (function, line 21) `int id128_read_fd(int fd, Id128Flag f, sd_id128_t *ret);`
+  - `id128_read_at` (function, line 23) `int id128_read_at(int dir_fd, const char *path, Id128Flag f, sd_id128_t *ret);`
+  - `id128_write_fd` (function, line 27) `int id128_write_fd(int fd, Id128Flag f, sd_id128_t id);`
+  - `id128_write_at` (function, line 29) `int id128_write_at(int dir_fd, const char *path, Id128Flag f, sd_id128_t id);`
+  - `id128_get_machine` (function, line 33) `int id128_get_machine(const char *root, sd_id128_t *ret);`
+  - `id128_get_machine_at` (function, line 35) `int id128_get_machine_at(int rfd, sd_id128_t *ret);`
+  - `id128_hash_func` (function, line 36) `void id128_hash_func(const sd_id128_t *p, struct siphash *state);`
+  - `id128_make_v4_uuid` (function, line 41) `sd_id128_t id128_make_v4_uuid(sd_id128_t id);`
+  - `id128_get_product` (function, line 43) `int id128_get_product(sd_id128_t *ret);`
+  - `id128_digest` (function, line 45) `sd_id128_t id128_digest(const void *data, size_t size);`
+  - `id128_get_boot` (function, line 47) `int id128_get_boot(sd_id128_t *ret);`
+  - `id128_get_boot_for_machine` (function, line 49) `int id128_get_boot_for_machine(const char *machine, sd_id128_t *ret);`
+  - `IN_SET` (function, line 53) `IN_SET(r, \ -ENOENT, \ -ENOMEDIUM, \ -ENOPKG) _DEFINE_ABS_WRAPPER(MACHINE_ID_UNSET);`
+  - `id128_hash_ops` (variable, line 39) `extern const struct hash_ops id128_hash_ops;`
+  - `id128_hash_ops_free` (variable, line 40) `extern const struct hash_ops id128_hash_ops_free;`
+  - `ERRNO_IS_NEG_MACHINE_ID_UNSET` (macro, line 52) `#define ERRNO_IS_NEG_MACHINE_ID_UNSET(r)`
+- Depends on: `src/basic/errno-util.h`, `src/libsystemd/sd-common/sd-forward.h`, `src/systemd/sd-id128.h`
+- Imported by: `src/bootctl/bootctl-install.c`, `src/core/main.c`, `src/core/unit.c`, `src/cryptsetup/cryptsetup-generator.c`, `src/hostname/hostnamed.c`, `src/id128/id128.c`, `src/journal/journalctl-util.c`, `src/kernel-install/kernel-install.c`, `src/libsystemd/sd-id128/id128-util.c`, `src/libsystemd/sd-id128/sd-id128.c`, `src/libsystemd/sd-journal/journal-file.c`, `src/libsystemd/sd-journal/sd-journal.c`, `src/login/logind-seat.c`, `src/machine-id-setup/machine-id-setup-main.c`, `src/network/networkd-address-generation.c`, `src/nspawn/nspawn.c`, `src/repart/repart.c`, `src/shared/condition.c`, `src/shared/conf-parser.c`, `src/shared/discover-image.c`, `src/shared/logs-show.c`, `src/shared/machine-id-setup.c`, `src/shared/osc-context.c`, `src/shared/pcrextend-util.c`, `src/shared/specifier.c`, `src/sleep/battery-capacity.c`, `src/storagetm/storagetm.c`, `src/test/test-chase.c`, `src/test/test-condition.c`, `src/test/test-creds.c`, `src/test/test-hostname-setup.c`, `src/test/test-id128.c`, `src/udev/udev-watch.c`, `src/udev/udevadm-trigger.c`, `src/vmspawn/vmspawn.c`
+
+## src/libsystemd/sd-id128/sd-id128.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `sd_id128_to_string` (function, line 20) `_public_ char *sd_id128_to_string(sd_id128_t id, char s[static SD_ID128_STRING_MAX])`
+  - `sd_id128_to_uuid_string` (function, line 36) `_public_ char *sd_id128_to_uuid_string(sd_id128_t id, char s[static SD_ID128_UUID_STRING_MAX])`
+  - `sd_id128_from_string` (function, line 58) `_public_ int sd_id128_from_string(const char *s, sd_id128_t *ret)`
+  - `sd_id128_string_equal` (function, line 106) `_public_ int sd_id128_string_equal(const char *s, sd_id128_t id)`
+  - `sd_id128_get_machine` (function, line 122) `_public_ int sd_id128_get_machine(sd_id128_t *ret)`
+  - `id128_get_machine_at` (function, line 137) `int id128_get_machine_at(int rfd, sd_id128_t *ret)`
+  - `id128_get_machine` (function, line 156) `int id128_get_machine(const char *root, sd_id128_t *ret)`
+  - `id128_get_boot` (function, line 168) `int id128_get_boot(sd_id128_t *ret)`
+  - `sd_id128_get_boot` (function, line 180) `_public_ int sd_id128_get_boot(sd_id128_t *ret)`
+  - `get_invocation_from_keyring` (function, line 195) `static int get_invocation_from_keyring(sd_id128_t *ret)`
+  - `get_invocation_from_environment` (function, line 279) `static int get_invocation_from_environment(sd_id128_t *ret)`
+  - `sd_id128_get_invocation` (function, line 293) `_public_ int sd_id128_get_invocation(sd_id128_t *ret)`
+  - `sd_id128_randomize` (function, line 317) `_public_ int sd_id128_randomize(sd_id128_t *ret)`
+  - `sd_id128_get_app_specific` (function, line 332) `_public_ int sd_id128_get_app_specific(sd_id128_t base, sd_id128_t app_id, sd_id128_t *ret)`
+  - `sd_id128_get_machine_app_specific` (function, line 349) `_public_ int sd_id128_get_machine_app_specific(sd_id128_t app_id, sd_id128_t *ret)`
+  - `sd_id128_get_boot_app_specific` (function, line 362) `_public_ int sd_id128_get_boot_app_specific(sd_id128_t app_id, sd_id128_t *ret)`
+  - `sd_id128_get_invocation_app_specific` (function, line 375) `_public_ int sd_id128_get_invocation_app_specific(sd_id128_t app_id, sd_id128_t *ret)`
+  - `assert_return` (function, line 23) `assert_return(s, NULL);`
+  - `assert` (function, line 30) `assert(k == SD_ID128_STRING_MAX - 1);`
+  - `sd_id128_equal` (function, line 119) `return sd_id128_equal(parsed, id);`
+  - `chase_and_openat` (function, line 150) `chase_and_openat(rfd, "/etc/machine-id", CHASE_AT_RESOLVE_IN_ROOT|CHASE_MUST_BE_REGULAR, O_RDONLY|O_CLOEXEC|O_NOCTTY, /* ret_path= */ NULL);`
+  - `id128_read_fd` (function, line 153) `return id128_read_fd(fd, ID128_FORMAT_PLAIN | ID128_REFUSE_NULL, ret);`
+  - `chase_and_open` (function, line 162) `chase_and_open("/etc/machine-id", root, CHASE_PREFIX_ROOT|CHASE_MUST_BE_REGULAR, O_RDONLY|O_CLOEXEC|O_NOCTTY, /* ret_path= */ NULL);`
+  - `random_bytes` (function, line 322) `random_bytes(&t, sizeof(t));`
+  - `assert_cc` (function, line 334) `assert_cc(sizeof(sd_id128_t) < SHA256_DIGEST_SIZE);`
+  - `hmac_sha256` (function, line 342) `hmac_sha256(&base, sizeof(base), &app_id, sizeof(app_id), buf.hmac);`
+  - `MAX_PERMS` (macro, line 204) `#define MAX_PERMS`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/chase.h`, `src/basic/fd-util.h`, `src/basic/hexdecoct.h`, `src/basic/hmac.h`, `src/basic/keyring-util.h`, `src/basic/path-util.h`, `src/basic/random-util.h`, `src/basic/stat-util.h`, `src/basic/user-util.h`, `src/include/musl/stdlib.h`, `src/include/override/fcntl.h`, `src/libsystemd/sd-id128/id128-util.h`, `src/systemd/sd-id128.h`

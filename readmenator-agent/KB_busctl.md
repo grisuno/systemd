@@ -1,0 +1,139 @@
+# Subsystem: busctl
+
+## src/busctl/busctl-introspect.c
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `Context` (struct, line 14)
+  - `context_reset_member` (function, line 30) `static void context_reset_member(Context *c)`
+  - `context_reset_interface` (function, line 40) `static void context_reset_interface(Context *c)`
+  - `parse_xml_annotation` (function, line 47) `static int parse_xml_annotation(Context *context, uint64_t *flags)`
+  - `parse_xml_node` (function, line 154) `static int parse_xml_node(Context *context, const char *prefix, unsigned n_depth)`
+  - `parse_xml_introspect` (function, line 678) `int parse_xml_introspect(const char *prefix, const char *xml, const XMLIntrospectOps *ops, void *...`
+  - `free` (function, line 32) `free(c->member_name);`
+  - `assert` (function, line 57) `assert(context);`
+  - `log_error` (function, line 67) `log_error("XML parse error.");`
+  - `log_error_errno` (function, line 86) `else return log_error_errno(SYNTHETIC_ERRNO(EBADMSG), "Unexpected <annotation> attribute %s.", name);`
+  - `free_and_replace` (function, line 128) `free_and_replace(field, name);`
+  - `assert_not_reached` (function, line 148) `default: assert_not_reached();`
+  - `NODE_DEPTH_MAX` (macro, line 11) `#define NODE_DEPTH_MAX`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/log.h`, `src/basic/path-util.h`, `src/basic/string-util.h`, `src/busctl/busctl-introspect.h`, `src/shared/xml.h`, `src/systemd/sd-bus-vtable.h`
+
+## src/busctl/busctl-introspect.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `XMLIntrospectOps` (struct, line 6)
+  - `int` (function, line 7) `int (*on_path)(const char *path, void *userdata);`
+  - `parse_xml_introspect` (function, line 13) `int parse_xml_introspect(const char *prefix, const char *xml, const XMLIntrospectOps *ops, void *userdata);`
+- Depends on: `src/shared/shared-forward.h`
+- Imported by: `src/busctl/busctl-introspect.c`, `src/busctl/busctl.c`, `src/busctl/test-busctl-introspect.c`
+
+## src/busctl/busctl.c
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `Member` (struct, line 743)
+  - `acquire_bus` (function, line 81) `static int acquire_bus(bool set_monitor, sd_bus **ret)`
+  - `notify_bus_error` (function, line 169) `static void notify_bus_error(const sd_bus_error *error)`
+  - `verb_list_bus_names` (function, line 177) `static int verb_list_bus_names(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `STRV_FOREACH` (function, line 216) `STRV_FOREACH(i, acquired)`
+  - `STRV_FOREACH` (function, line 222) `STRV_FOREACH(i, activatable)`
+  - `HASHMAP_FOREACH_KEY` (function, line 277) `HASHMAP_FOREACH_KEY(v, k, names)`
+  - `print_subtree` (function, line 394) `static void print_subtree(const char *prefix, const char *path, char **l)`
+  - `print_tree` (function, line 441) `static void print_tree(char **l)`
+  - `on_path` (function, line 452) `static int on_path(const char *path, void *userdata)`
+  - `find_nodes` (function, line 463) `static int find_nodes(sd_bus *bus, const char *service, const char *path, Set *paths)`
+  - `tree_one` (function, line 492) `static int tree_one(sd_bus *bus, const char *service)`
+  - `verb_tree` (function, line 537) `static int verb_tree(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `STRV_FOREACH` (function, line 576) `STRV_FOREACH(name, names)`
+  - `format_cmdline` (function, line 595) `static int format_cmdline(sd_bus_message *m, FILE *f, bool needs_space)`
+  - `member_hash_func` (function, line 753) `static void member_hash_func(const Member *m, struct siphash *state)`
+  - `member_compare_func` (function, line 775) `static int member_compare_func(const Member *x, const Member *y)`
+  - `member_free` (function, line 798) `static Member* member_free(Member *m)`
+  - `on_interface` (function, line 811) `static int on_interface(const char *interface, uint64_t flags, void *userdata)`
+  - `on_method` (function, line 841) `static int on_method(const char *interface, const char *name, const char *signature, const char *...`
+  - `on_signal` (function, line 884) `static int on_signal(const char *interface, const char *name, const char *signature, uint64_t fla...`
+  - `on_property` (function, line 923) `static int on_property(const char *interface, const char *name, const char *signature, bool writa...`
+  - `members_flags_to_string` (function, line 970) `static int members_flags_to_string(const Member *m, char **ret)`
+  - `verb_introspect` (function, line 996) `static int verb_introspect(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `SET_FOREACH` (function, line 1047) `SET_FOREACH(m, members)`
+  - `FOREACH_ARRAY` (function, line 1149) `FOREACH_ARRAY(p, sorted, n)`
+  - `message_dump` (function, line 1197) `static int message_dump(sd_bus_message *m, FILE *f)`
+  - `message_pcap` (function, line 1209) `static int message_pcap(sd_bus_message *m, FILE *f)`
+  - `message_json` (function, line 1221) `static int message_json(sd_bus_message *m, FILE *f)`
+  - `monitor` (function, line 1238) `static int monitor(int argc, char **argv, int (*dump)(sd_bus_message *m, FILE *f))`
+  - `STRV_FOREACH` (function, line 1268) `STRV_FOREACH(i, argv+1)`
+  - `STRV_FOREACH` (function, line 1292) `STRV_FOREACH(i, arg_matches)`
+  - `verb_monitor` (function, line 1383) `static int verb_monitor(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_capture` (function, line 1387) `static int verb_capture(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_status` (function, line 1414) `static int verb_status(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `message_append_cmdline` (function, line 1469) `static int message_append_cmdline(sd_bus_message *m, const char *signature, FDSet **passed_fdset,...`
+  - `bus_message_dump` (function, line 1717) `static int bus_message_dump(sd_bus_message *m, uint64_t flags)`
+  - `verb_call` (function, line 1784) `static int verb_call(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_emit_signal` (function, line 1851) `static int verb_emit_signal(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_get_property` (function, line 1896) `static int verb_get_property(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `STRV_FOREACH` (function, line 1912) `STRV_FOREACH(i, argv + 4)`
+  - `on_bus_signal` (function, line 1933) `static int on_bus_signal(sd_bus_message *msg, void *userdata, sd_bus_error *ret_error)`
+  - `verb_wait_signal` (function, line 1954) `static int verb_wait_signal(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `verb_set_property` (function, line 2002) `static int verb_set_property(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `help` (function, line 2057) `static int help(void)`
+  - `verb_help` (function, line 2133) `static int verb_help(int argc, char *argv[], uintptr_t _data, void *userdata)`
+  - `parse_argv` (function, line 2137) `static int parse_argv(int argc, char *argv[])`
+  - `busctl_main` (function, line 2405) `static int busctl_main(int argc, char *argv[])`
+  - `run` (function, line 2425) `static int run(int argc, char *argv[])`
+  - `STATIC_DESTRUCTOR_REGISTER` (function, line 76) `STATIC_DESTRUCTOR_REGISTER(arg_matches, strv_freep);`
+  - `assert_not_reached` (function, line 136) `default: assert_not_reached();`
+  - `table_set_ersatz_string` (function, line 248) `table_set_ersatz_string(table, TABLE_ERSATZ_DASH);`
+  - `assert` (function, line 299) `assert(v == NAME_IS_ACQUIRED);`
+  - `log_debug_errno` (function, line 321) `log_debug_errno(r, "Failed to acquire credentials of service %s, ignoring: %m", k);`
+  - `table_print_with_pager` (function, line 391) `return table_print_with_pager(table, arg_json_format_flags, arg_pager_flags, arg_legend);`
+  - `printf` (function, line 431) `printf("%s%s %s\n", prefix, glyph(has_more ? GLYPH_TREE_BRANCH : GLYPH_TREE_RIGHT), *l);`
+  - `parse_xml_introspect` (function, line 489) `return parse_xml_introspect(path, xml, &ops, paths);`
+  - `pager_open` (function, line 523) `pager_open(arg_pager_flags);`
+  - `strv_sort` (function, line 529) `strv_sort(l);`
+  - `fflush` (function, line 532) `fflush(stdout);`
+  - `RET_GATHER` (function, line 565) `RET_GATHER(r, tree_one(bus, *arg));`
+  - `fprintf` (function, line 648) `fprintf(f, "%u", n);`
+  - `fputs` (function, line 685) `case SD_BUS_TYPE_BOOLEAN: fputs(true_false(basic.i), f);`
+  - `string_hash_func` (function, line 759) `string_hash_func(m->type, state);`
+  - `uint64_hash_func` (function, line 763) `uint64_hash_func(&arity, state);`
+  - `strcmp_ptr` (function, line 795) `return strcmp_ptr(x->signature, y->signature);`
+  - `free` (function, line 802) `free(m->interface);`
+  - `mfree` (function, line 808) `return mfree(m);`
+  - `DEFINE_PRIVATE_HASH_OPS_WITH_KEY_DESTRUCTOR` (function, line 963) `DEFINE_PRIVATE_HASH_OPS_WITH_KEY_DESTRUCTOR( member_hash_ops, Member, member_hash_func, member_compare_func, member_free);`
+  - `log_error_errno` (function, line 1026) `return log_error_errno(r, "Failed to introspect object %s of service %s: %s", argv[2], argv[1], bus_error_message(&error, r));`
+  - `puts` (function, line 1037) `puts(xml);`
+  - `_cleanup_` (function, line 1139) `_cleanup_(table_unrefp) Table *table = table_new("name", "type", "signature", "result/value", "flags");`
+  - `table_set_header` (function, line 1147) `table_set_header(table, arg_legend);`
+  - `dump` (function, line 1347) `dump(m, stdout);`
+  - `bus_pcap_header` (function, line 1402) `bus_pcap_header(arg_snaplen, osname, info, stdout);`
+  - `bus_creds_dump` (function, line 1465) `bus_creds_dump(creds, NULL, false);`
+  - `memcpy` (function, line 1617) `memcpy(s, signature, k);`
+  - `fputc` (function, line 1767) `fputc(' ', stdout);`
+  - `sd_event_exit` (function, line 1947) `return sd_event_exit(sd_bus_get_event(sd_bus_message_get_bus(ASSERT_PTR(msg))), 0);`
+  - `sd_notify` (function, line 1998) `sd_notify(/* unset_environment= */ false, "READY=1");`
+  - `sd_event_loop` (function, line 1999) `return sd_event_loop(e);`
+  - `version` (function, line 2211) `case ARG_VERSION: return version();`
+  - `dispatch_verb` (function, line 2422) `return dispatch_verb(argc, argv, verbs, NULL);`
+  - `log_setup` (function, line 2428) `log_setup();`
+  - `DEFINE_MAIN_FUNCTION` (function, line 2437) `DEFINE_MAIN_FUNCTION(run);`
+  - `NAME_IS_ACQUIRED` (macro, line 78) `#define NAME_IS_ACQUIRED`
+  - `NAME_IS_ACTIVATABLE` (macro, line 80) `#define NAME_IS_ACTIVATABLE`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/bitfield.h`, `src/basic/capsule-util.h`, `src/basic/errno-util.h`, `src/basic/escape.h`, `src/basic/fd-util.h`, `src/basic/fileio.h`, `src/basic/glyph-util.h`, `src/basic/log.h`, `src/basic/memstream-util.h`, `src/basic/os-util.h`, `src/basic/parse-util.h`, `src/basic/path-util.h`, `src/basic/runtime-scope.h`, `src/basic/set.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/terminal-util.h`, `src/basic/time-util.h`, `src/basic/user-util.h`, `src/busctl/busctl-introspect.h`, `src/fundamental/logarithm.h`, `src/include/musl/getopt.h`, `src/libsystemd/sd-bus/bus-dump.h`, `src/libsystemd/sd-bus/bus-error.h`, `src/libsystemd/sd-bus/bus-internal.h`, `src/libsystemd/sd-bus/bus-signature.h`, `src/libsystemd/sd-bus/bus-type.h`, `src/shared/bus-util.h`, `src/shared/fdset.h`, `src/shared/format-table.h`, `src/shared/main-func.h`, `src/shared/pager.h`, `src/shared/parse-argument.h`, `src/shared/pretty-print.h`, `src/shared/verbs.h`, `src/systemd/sd-bus.h`, `src/systemd/sd-daemon.h`, `src/systemd/sd-event.h`, `src/systemd/sd-json.h`
+
+## src/busctl/test-busctl-introspect.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `on_path` (function, line 307) `static int on_path(const char *path, void *userdata)`
+  - `TEST` (function, line 316) `TEST(introspect_on_path)`
+  - `assert_se` (function, line 310) `assert_se(paths);`
+  - `log_debug` (function, line 326) `log_debug("/* parse_xml_introspect(\"/\") */");`
+  - `strv_sort` (function, line 348) `strv_sort(l);`
+  - `DEFINE_TEST_MAIN` (function, line 364) `DEFINE_TEST_MAIN(LOG_DEBUG);`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/set.h`, `src/basic/strv.h`, `src/busctl/busctl-introspect.h`, `src/shared/tests.h`

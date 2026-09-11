@@ -1,0 +1,26 @@
+{
+  "tool": "readmenator",
+  "generated_at": "2026-09-11T05:31:36Z",
+  "project_root": "/tmp/push_systemd_20260911_012907",
+  "files": 3426,
+  "symbols": 70785,
+  "imports": 35874,
+  "resolved_imports": 24013,
+  "security_findings": 0,
+  "languages": {
+    "sh": 342,
+    "py": 58,
+    "h": 1313,
+    "c": 1713
+  },
+  "entrypoints": [
+    "src/core/main.c"
+  ],
+  "start_here": "INDEX.md",
+  "workflow": [
+    "grep -n '<keyword>' INDEX.md",
+    "cat KB_<subsystem>.md",
+    "grep -n '<file>' ARCHITECTURE.md SYMBOLS.md"
+  ],
+  "regenerate": "readmenator . --rebuild"
+}

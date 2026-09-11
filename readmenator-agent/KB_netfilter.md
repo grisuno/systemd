@@ -1,0 +1,431 @@
+# Subsystem: netfilter
+
+## src/include/uapi/linux/netfilter/nf_conntrack_common.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `ip_conntrack_info` (enum, line 7)
+  - `ip_conntrack_status` (enum, line 38)
+  - `ip_conntrack_events` (enum, line 121)
+  - `ip_conntrack_expect_events` (enum, line 137)
+  - `_NF_CONNTRACK_COMMON_H` (macro, line 3) `#define _NF_CONNTRACK_COMMON_H`
+  - `NF_CT_STATE_INVALID_BIT` (macro, line 32) `#define NF_CT_STATE_INVALID_BIT`
+  - `NF_CT_STATE_BIT` (macro, line 34) `#define NF_CT_STATE_BIT(ctinfo)`
+  - `NF_CT_STATE_UNTRACKED_BIT` (macro, line 35) `#define NF_CT_STATE_UNTRACKED_BIT`
+  - `NF_CT_EXPECT_PERMANENT` (macro, line 143) `#define NF_CT_EXPECT_PERMANENT`
+  - `NF_CT_EXPECT_INACTIVE` (macro, line 144) `#define NF_CT_EXPECT_INACTIVE`
+  - `NF_CT_EXPECT_USERSPACE` (macro, line 145) `#define NF_CT_EXPECT_USERSPACE`
+- Imported by: `src/include/uapi/linux/netfilter/nf_conntrack_tuple_common.h`
+
+## src/include/uapi/linux/netfilter/nf_conntrack_tuple_common.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `ip_conntrack_dir` (enum, line 9)
+  - `nf_conntrack_man_proto` (union, line 18)
+  - `_NF_CONNTRACK_TUPLE_COMMON_H` (macro, line 3) `#define _NF_CONNTRACK_TUPLE_COMMON_H`
+  - `CTINFO2DIR` (macro, line 41) `#define CTINFO2DIR(ctinfo)`
+- Depends on: `src/include/uapi/linux/netfilter.h`, `src/include/uapi/linux/netfilter/nf_conntrack_common.h`, `src/include/uapi/linux/sched/types.h`
+- Imported by: `src/include/uapi/linux/netfilter/nf_nat.h`
+
+## src/include/uapi/linux/netfilter/nf_nat.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `nf_nat_ipv4_range` (struct, line 25)
+  - `nf_nat_ipv4_multi_range_compat` (struct, line 33)
+  - `nf_nat_range` (struct, line 38)
+  - `nf_nat_range2` (struct, line 46)
+  - `_NETFILTER_NF_NAT_H` (macro, line 3) `#define _NETFILTER_NF_NAT_H`
+  - `NF_NAT_RANGE_MAP_IPS` (macro, line 7) `#define NF_NAT_RANGE_MAP_IPS`
+  - `NF_NAT_RANGE_PROTO_SPECIFIED` (macro, line 9) `#define NF_NAT_RANGE_PROTO_SPECIFIED`
+  - `NF_NAT_RANGE_PROTO_RANDOM` (macro, line 10) `#define NF_NAT_RANGE_PROTO_RANDOM`
+  - `NF_NAT_RANGE_PERSISTENT` (macro, line 11) `#define NF_NAT_RANGE_PERSISTENT`
+  - `NF_NAT_RANGE_PROTO_RANDOM_FULLY` (macro, line 12) `#define NF_NAT_RANGE_PROTO_RANDOM_FULLY`
+  - `NF_NAT_RANGE_PROTO_OFFSET` (macro, line 13) `#define NF_NAT_RANGE_PROTO_OFFSET`
+  - `NF_NAT_RANGE_NETMAP` (macro, line 14) `#define NF_NAT_RANGE_NETMAP`
+  - `NF_NAT_RANGE_PROTO_RANDOM_ALL` (macro, line 15) `#define NF_NAT_RANGE_PROTO_RANDOM_ALL`
+  - `NF_NAT_RANGE_MASK` (macro, line 18) `#define NF_NAT_RANGE_MASK`
+- Depends on: `src/include/uapi/linux/netfilter.h`, `src/include/uapi/linux/netfilter/nf_conntrack_tuple_common.h`
+
+## src/include/uapi/linux/netfilter/nf_tables.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `nft_registers` (enum, line 22)
+  - `nft_verdicts` (enum, line 64)
+  - `nf_tables_msg_types` (enum, line 110)
+  - `nft_list_attributes` (enum, line 153)
+  - `nft_hook_attributes` (enum, line 168)
+  - `nft_table_flags` (enum, line 185)
+  - `nft_table_attributes` (enum, line 203)
+  - `nft_chain_flags` (enum, line 216)
+  - `nft_chain_attributes` (enum, line 240)
+  - `nft_rule_attributes` (enum, line 272)
+  - `nft_rule_compat_flags` (enum, line 295)
+  - `nft_rule_compat_attributes` (enum, line 307)
+  - `nft_set_flags` (enum, line 328)
+  - `nft_set_policies` (enum, line 346)
+  - `nft_set_desc_attributes` (enum, line 357)
+  - `nft_set_field_attributes` (enum, line 370)
+  - `nft_set_attributes` (enum, line 400)
+  - `nft_set_elem_flags` (enum, line 432)
+  - `nft_set_elem_attributes` (enum, line 451)
+  - `nft_set_elem_list_attributes` (enum, line 476)
+  - `nft_data_types` (enum, line 500)
+  - `nft_data_attributes` (enum, line 513)
+  - `nft_verdict_attributes` (enum, line 531)
+  - `nft_expr_attributes` (enum, line 546)
+  - `nft_immediate_attributes` (enum, line 560)
+  - `nft_bitwise_ops` (enum, line 579)
+  - `nft_bitwise_attributes` (enum, line 618)
+  - `nft_byteorder_ops` (enum, line 638)
+  - `nft_byteorder_attributes` (enum, line 652)
+  - `nft_cmp_ops` (enum, line 673)
+  - `nft_cmp_attributes` (enum, line 689)
+  - `nft_range_ops` (enum, line 704)
+  - `nft_range_attributes` (enum, line 717)
+  - `nft_lookup_flags` (enum, line 727)
+  - `nft_lookup_attributes` (enum, line 740)
+  - `nft_dynset_ops` (enum, line 751)
+  - `nft_dynset_flags` (enum, line 757)
+  - `nft_dynset_attributes` (enum, line 775)
+  - `nft_payload_bases` (enum, line 799)
+  - `nft_payload_csum_types` (enum, line 814)
+  - `nft_payload_csum_flags` (enum, line 820)
+  - `nft_inner_type` (enum, line 824)
+  - `nft_inner_flags` (enum, line 830)
+  - `nft_inner_attributes` (enum, line 839)
+  - `nft_payload_attributes` (enum, line 862)
+  - `nft_exthdr_flags` (enum, line 876)
+  - `nft_exthdr_op` (enum, line 889)
+  - `nft_exthdr_attributes` (enum, line 910)
+  - `nft_meta_keys` (enum, line 964)
+  - `nft_rt_keys` (enum, line 1015)
+  - `nft_hash_types` (enum, line 1031)
+  - `nft_hash_attributes` (enum, line 1049)
+  - `nft_meta_attributes` (enum, line 1071)
+  - `nft_rt_attributes` (enum, line 1086)
+  - `nft_socket_attributes` (enum, line 1101)
+  - `nft_socket_keys` (enum, line 1118)
+  - `nft_ct_keys` (enum, line 1155)
+  - `nft_ct_attributes` (enum, line 1192)
+  - `nft_offload_attributes` (enum, line 1206)
+  - `nft_limit_type` (enum, line 1213)
+  - `nft_limit_flags` (enum, line 1218)
+  - `nft_limit_attributes` (enum, line 1231)
+  - `nft_connlimit_flags` (enum, line 1243)
+  - `nft_connlimit_attributes` (enum, line 1253)
+  - `nft_counter_attributes` (enum, line 1267)
+  - `nft_last_attributes` (enum, line 1282)
+  - `nft_log_attributes` (enum, line 1301)
+  - `nft_log_level` (enum, line 1326)
+  - `nft_queue_attributes` (enum, line 1348)
+  - `nft_quota_flags` (enum, line 1362)
+  - `nft_quota_attributes` (enum, line 1374)
+  - `nft_secmark_attributes` (enum, line 1389)
+  - `nft_reject_types` (enum, line 1406)
+  - `nft_reject_inet_code` (enum, line 1422)
+  - `nft_reject_attributes` (enum, line 1437)
+  - `nft_nat_types` (enum, line 1451)
+  - `nft_nat_attributes` (enum, line 1467)
+  - `nft_tproxy_attributes` (enum, line 1487)
+  - `nft_masq_attributes` (enum, line 1503)
+  - `nft_redir_attributes` (enum, line 1519)
+  - `nft_dup_attributes` (enum, line 1534)
+  - `nft_fwd_attributes` (enum, line 1549)
+  - `nft_objref_attributes` (enum, line 1567)
+  - `nft_gen_attributes` (enum, line 1583)
+  - `nft_fib_attributes` (enum, line 1602)
+  - `nft_fib_result` (enum, line 1611)
+  - `nft_fib_flags` (enum, line 1620)
+  - `nft_ct_helper_attributes` (enum, line 1629)
+  - `nft_ct_timeout_timeout_attributes` (enum, line 1638)
+  - `nft_ct_expectation_attributes` (enum, line 1647)
+  - `nft_object_attributes` (enum, line 1683)
+  - `nft_flowtable_flags` (enum, line 1703)
+  - `nft_flowtable_attributes` (enum, line 1720)
+  - `nft_flowtable_hook_attributes` (enum, line 1740)
+  - `nft_osf_attributes` (enum, line 1756)
+  - `nft_osf_flags` (enum, line 1765)
+  - `nft_synproxy_attributes` (enum, line 1776)
+  - `nft_devices_attributes` (enum, line 1791)
+  - `nft_xfrm_attributes` (enum, line 1807)
+  - `nft_xfrm_keys` (enum, line 1817)
+  - `nft_trace_attributes` (enum, line 1853)
+  - `nft_trace_types` (enum, line 1880)
+  - `nft_ng_attributes` (enum, line 1899)
+  - `nft_ng_types` (enum, line 1911)
+  - `nft_tunnel_key_ip_attributes` (enum, line 1918)
+  - `nft_tunnel_ip6_attributes` (enum, line 1926)
+  - `nft_tunnel_opts_attributes` (enum, line 1935)
+  - `nft_tunnel_opts_vxlan_attributes` (enum, line 1944)
+  - `nft_tunnel_opts_erspan_attributes` (enum, line 1951)
+  - `nft_tunnel_opts_geneve_attributes` (enum, line 1961)
+  - `nft_tunnel_flags` (enum, line 1970)
+  - `nft_tunnel_key_attributes` (enum, line 1979)
+  - `nft_tunnel_keys` (enum, line 1994)
+  - `nft_tunnel_mode` (enum, line 2001)
+  - `nft_tunnel_attributes` (enum, line 2009)
+  - `_LINUX_NF_TABLES_H` (macro, line 3) `#define _LINUX_NF_TABLES_H`
+  - `NFT_NAME_MAXLEN` (macro, line 4) `#define NFT_NAME_MAXLEN`
+  - `NFT_TABLE_MAXNAMELEN` (macro, line 6) `#define NFT_TABLE_MAXNAMELEN`
+  - `NFT_CHAIN_MAXNAMELEN` (macro, line 7) `#define NFT_CHAIN_MAXNAMELEN`
+  - `NFT_SET_MAXNAMELEN` (macro, line 8) `#define NFT_SET_MAXNAMELEN`
+  - `NFT_OBJ_MAXNAMELEN` (macro, line 9) `#define NFT_OBJ_MAXNAMELEN`
+  - `NFT_USERDATA_MAXLEN` (macro, line 10) `#define NFT_USERDATA_MAXLEN`
+  - `NFT_OSF_MAXGENRELEN` (macro, line 11) `#define NFT_OSF_MAXGENRELEN`
+  - `NFT_REG_MAX` (macro, line 47) `#define NFT_REG_MAX`
+  - `NFT_REG_SIZE` (macro, line 48) `#define NFT_REG_SIZE`
+  - `NFT_REG32_SIZE` (macro, line 50) `#define NFT_REG32_SIZE`
+  - `NFT_REG32_COUNT` (macro, line 51) `#define NFT_REG32_COUNT`
+  - `NFTA_LIST_MAX` (macro, line 158) `#define NFTA_LIST_MAX`
+  - `NFTA_HOOK_MAX` (macro, line 176) `#define NFTA_HOOK_MAX`
+  - `NFT_TABLE_F_MASK` (macro, line 190) `#define NFT_TABLE_F_MASK`
+  - `NFTA_TABLE_MAX` (macro, line 214) `#define NFTA_TABLE_MAX`
+  - `NFT_CHAIN_FLAGS` (macro, line 221) `#define NFT_CHAIN_FLAGS`
+  - `NFTA_CHAIN_MAX` (macro, line 256) `#define NFTA_CHAIN_MAX`
+  - `NFTA_RULE_MAX` (macro, line 287) `#define NFTA_RULE_MAX`
+  - `NFTA_RULE_COMPAT_MAX` (macro, line 313) `#define NFTA_RULE_COMPAT_MAX`
+  - `NFTA_SET_DESC_MAX` (macro, line 363) `#define NFTA_SET_DESC_MAX`
+  - `NFTA_SET_FIELD_MAX` (macro, line 375) `#define NFTA_SET_FIELD_MAX`
+  - `NFTA_SET_MAX` (macro, line 424) `#define NFTA_SET_MAX`
+  - `NFTA_SET_ELEM_MAX` (macro, line 466) `#define NFTA_SET_ELEM_MAX`
+  - `NFTA_SET_ELEM_LIST_MAX` (macro, line 484) `#define NFTA_SET_ELEM_LIST_MAX`
+  - `NFT_DATA_RESERVED_MASK` (macro, line 504) `#define NFT_DATA_RESERVED_MASK`
+  - `NFTA_DATA_MAX` (macro, line 519) `#define NFTA_DATA_MAX`
+  - `NFT_DATA_VALUE_MAXLEN` (macro, line 522) `#define NFT_DATA_VALUE_MAXLEN`
+  - `NFTA_VERDICT_MAX` (macro, line 538) `#define NFTA_VERDICT_MAX`
+  - `NFTA_EXPR_MAX` (macro, line 552) `#define NFTA_EXPR_MAX`
+  - `NFTA_IMMEDIATE_MAX` (macro, line 566) `#define NFTA_IMMEDIATE_MAX`
+  - `NFT_BITWISE_BOOL` (macro, line 590) `#define NFT_BITWISE_BOOL`
+  - `NFTA_BITWISE_MAX` (macro, line 630) `#define NFTA_BITWISE_MAX`
+  - `NFTA_BYTEORDER_MAX` (macro, line 661) `#define NFTA_BYTEORDER_MAX`
+  - `NFTA_CMP_MAX` (macro, line 696) `#define NFTA_CMP_MAX`
+  - `NFTA_RANGE_MAX` (macro, line 725) `#define NFTA_RANGE_MAX`
+  - `NFTA_LOOKUP_MAX` (macro, line 749) `#define NFTA_LOOKUP_MAX`
+  - `NFTA_DYNSET_MAX` (macro, line 789) `#define NFTA_DYNSET_MAX`
+  - `NFT_INNER_MASK` (macro, line 836) `#define NFT_INNER_MASK`
+  - `NFTA_INNER_MAX` (macro, line 848) `#define NFTA_INNER_MAX`
+  - `NFTA_PAYLOAD_MAX` (macro, line 874) `#define NFTA_PAYLOAD_MAX`
+  - `NFT_EXTHDR_OP_MAX` (macro, line 897) `#define NFT_EXTHDR_OP_MAX`
+  - `NFTA_EXTHDR_MAX` (macro, line 921) `#define NFTA_EXTHDR_MAX`
+  - `NFT_META_IIFTYPE` (macro, line 974) `#define NFT_META_IIFTYPE`
+  - `NFT_RT_MAX` (macro, line 1023) `#define NFT_RT_MAX`
+  - `NFTA_HASH_MAX` (macro, line 1062) `#define NFTA_HASH_MAX`
+  - `NFTA_META_MAX` (macro, line 1078) `#define NFTA_META_MAX`
+  - `NFTA_RT_MAX` (macro, line 1092) `#define NFTA_RT_MAX`
+  - `NFTA_SOCKET_MAX` (macro, line 1108) `#define NFTA_SOCKET_MAX`
+  - `NFT_SOCKET_MAX` (macro, line 1125) `#define NFT_SOCKET_MAX`
+  - `NFT_CT_MAX` (macro, line 1182) `#define NFT_CT_MAX`
+  - `NFTA_CT_MAX` (macro, line 1200) `#define NFTA_CT_MAX`
+  - `NFTA_FLOW_MAX` (macro, line 1211) `#define NFTA_FLOW_MAX`
+  - `NFTA_LIMIT_MAX` (macro, line 1241) `#define NFTA_LIMIT_MAX`
+  - `NFTA_CONNLIMIT_MAX` (macro, line 1259) `#define NFTA_CONNLIMIT_MAX`
+  - `NFTA_COUNTER_MAX` (macro, line 1274) `#define NFTA_COUNTER_MAX`
+  - `NFTA_LAST_MAX` (macro, line 1289) `#define NFTA_LAST_MAX`
+  - `NFTA_LOG_MAX` (macro, line 1311) `#define NFTA_LOG_MAX`
+  - `NFT_LOGLEVEL_MAX` (macro, line 1338) `#define NFT_LOGLEVEL_MAX`
+  - `NFTA_QUEUE_MAX` (macro, line 1356) `#define NFTA_QUEUE_MAX`
+  - `NFT_QUEUE_FLAG_BYPASS` (macro, line 1357) `#define NFT_QUEUE_FLAG_BYPASS`
+  - `NFT_QUEUE_FLAG_CPU_FANOUT` (macro, line 1359) `#define NFT_QUEUE_FLAG_CPU_FANOUT`
+  - `NFT_QUEUE_FLAG_MASK` (macro, line 1360) `#define NFT_QUEUE_FLAG_MASK`
+  - `NFTA_QUOTA_MAX` (macro, line 1382) `#define NFTA_QUOTA_MAX`
+  - `NFTA_SECMARK_MAX` (macro, line 1394) `#define NFTA_SECMARK_MAX`
+  - `NFT_SECMARK_CTX_MAXLEN` (macro, line 1397) `#define NFT_SECMARK_CTX_MAXLEN`
+  - `NFT_REJECT_ICMPX_MAX` (macro, line 1429) `#define NFT_REJECT_ICMPX_MAX`
+  - `NFTA_REJECT_MAX` (macro, line 1443) `#define NFTA_REJECT_MAX`
+  - `NFTA_NAT_MAX` (macro, line 1478) `#define NFTA_NAT_MAX`
+  - `NFTA_TPROXY_MAX` (macro, line 1494) `#define NFTA_TPROXY_MAX`
+  - `NFTA_MASQ_MAX` (macro, line 1510) `#define NFTA_MASQ_MAX`
+  - `NFTA_REDIR_MAX` (macro, line 1526) `#define NFTA_REDIR_MAX`
+  - `NFTA_DUP_MAX` (macro, line 1540) `#define NFTA_DUP_MAX`
+  - `NFTA_FWD_MAX` (macro, line 1556) `#define NFTA_FWD_MAX`
+  - `NFTA_OBJREF_MAX` (macro, line 1576) `#define NFTA_OBJREF_MAX`
+  - `NFTA_GEN_MAX` (macro, line 1590) `#define NFTA_GEN_MAX`
+  - `NFTA_FIB_MAX` (macro, line 1609) `#define NFTA_FIB_MAX`
+  - `NFT_FIB_RESULT_MAX` (macro, line 1618) `#define NFT_FIB_RESULT_MAX`
+  - `NFTA_CT_HELPER_MAX` (macro, line 1636) `#define NFTA_CT_HELPER_MAX`
+  - `NFTA_CT_TIMEOUT_MAX` (macro, line 1645) `#define NFTA_CT_TIMEOUT_MAX`
+  - `NFTA_CT_EXPECT_MAX` (macro, line 1656) `#define NFTA_CT_EXPECT_MAX`
+  - `NFT_OBJECT_UNSPEC` (macro, line 1657) `#define NFT_OBJECT_UNSPEC`
+  - `NFT_OBJECT_COUNTER` (macro, line 1659) `#define NFT_OBJECT_COUNTER`
+  - `NFT_OBJECT_QUOTA` (macro, line 1660) `#define NFT_OBJECT_QUOTA`
+  - `NFT_OBJECT_CT_HELPER` (macro, line 1661) `#define NFT_OBJECT_CT_HELPER`
+  - `NFT_OBJECT_LIMIT` (macro, line 1662) `#define NFT_OBJECT_LIMIT`
+  - `NFT_OBJECT_CONNLIMIT` (macro, line 1663) `#define NFT_OBJECT_CONNLIMIT`
+  - `NFT_OBJECT_TUNNEL` (macro, line 1664) `#define NFT_OBJECT_TUNNEL`
+  - `NFT_OBJECT_CT_TIMEOUT` (macro, line 1665) `#define NFT_OBJECT_CT_TIMEOUT`
+  - `NFT_OBJECT_SECMARK` (macro, line 1666) `#define NFT_OBJECT_SECMARK`
+  - `NFT_OBJECT_CT_EXPECT` (macro, line 1667) `#define NFT_OBJECT_CT_EXPECT`
+  - `NFT_OBJECT_SYNPROXY` (macro, line 1668) `#define NFT_OBJECT_SYNPROXY`
+  - `__NFT_OBJECT_MAX` (macro, line 1669) `#define __NFT_OBJECT_MAX`
+  - `NFT_OBJECT_MAX` (macro, line 1670) `#define NFT_OBJECT_MAX`
+  - `NFTA_OBJ_MAX` (macro, line 1695) `#define NFTA_OBJ_MAX`
+  - `NFTA_FLOWTABLE_MAX` (macro, line 1731) `#define NFTA_FLOWTABLE_MAX`
+  - `NFTA_FLOWTABLE_HOOK_MAX` (macro, line 1747) `#define NFTA_FLOWTABLE_HOOK_MAX`
+  - `NFTA_OSF_MAX` (macro, line 1763) `#define NFTA_OSF_MAX`
+  - `NFTA_SYNPROXY_MAX` (macro, line 1783) `#define NFTA_SYNPROXY_MAX`
+  - `NFTA_DEVICE_MAX` (macro, line 1797) `#define NFTA_DEVICE_MAX`
+  - `NFTA_XFRM_MAX` (macro, line 1815) `#define NFTA_XFRM_MAX`
+  - `NFT_XFRM_KEY_MAX` (macro, line 1827) `#define NFT_XFRM_KEY_MAX`
+  - `NFTA_TRACE_MAX` (macro, line 1878) `#define NFTA_TRACE_MAX`
+  - `NFT_TRACETYPE_MAX` (macro, line 1887) `#define NFT_TRACETYPE_MAX`
+  - `NFTA_NG_MAX` (macro, line 1909) `#define NFTA_NG_MAX`
+  - `NFT_NG_MAX` (macro, line 1916) `#define NFT_NG_MAX`
+  - `NFTA_TUNNEL_KEY_IP_MAX` (macro, line 1924) `#define NFTA_TUNNEL_KEY_IP_MAX`
+  - `NFTA_TUNNEL_KEY_IP6_MAX` (macro, line 1933) `#define NFTA_TUNNEL_KEY_IP6_MAX`
+  - `NFTA_TUNNEL_KEY_OPTS_MAX` (macro, line 1942) `#define NFTA_TUNNEL_KEY_OPTS_MAX`
+  - `NFTA_TUNNEL_KEY_VXLAN_MAX` (macro, line 1949) `#define NFTA_TUNNEL_KEY_VXLAN_MAX`
+  - `NFTA_TUNNEL_KEY_ERSPAN_MAX` (macro, line 1959) `#define NFTA_TUNNEL_KEY_ERSPAN_MAX`
+  - `NFTA_TUNNEL_KEY_GENEVE_MAX` (macro, line 1968) `#define NFTA_TUNNEL_KEY_GENEVE_MAX`
+  - `NFT_TUNNEL_F_MASK` (macro, line 1975) `#define NFT_TUNNEL_F_MASK`
+  - `NFTA_TUNNEL_KEY_MAX` (macro, line 1992) `#define NFTA_TUNNEL_KEY_MAX`
+  - `NFT_TUNNEL_MAX` (macro, line 1999) `#define NFT_TUNNEL_MAX`
+  - `NFT_TUNNEL_MODE_MAX` (macro, line 2007) `#define NFT_TUNNEL_MODE_MAX`
+  - `NFTA_TUNNEL_MAX` (macro, line 2016) `#define NFTA_TUNNEL_MAX`
+- Imported by: `src/basic/parse-util.c`, `src/libsystemd/sd-netlink/netlink-message-nfnl.c`, `src/libsystemd/sd-netlink/netlink-types-nfnl.c`, `src/shared/firewall-util.c`, `src/test/test-parse-util.c`
+
+## src/include/uapi/linux/netfilter/nfnetlink.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `nfgenmsg` (struct, line 34)
+  - `nfnetlink_groups` (enum, line 7)
+  - `nfnl_batch_attributes` (enum, line 75)
+  - `_NFNETLINK_H` (macro, line 3) `#define _NFNETLINK_H`
+  - `NFNLGRP_NONE` (macro, line 9) `#define NFNLGRP_NONE`
+  - `NFNLGRP_CONNTRACK_NEW` (macro, line 11) `#define NFNLGRP_CONNTRACK_NEW`
+  - `NFNLGRP_CONNTRACK_UPDATE` (macro, line 13) `#define NFNLGRP_CONNTRACK_UPDATE`
+  - `NFNLGRP_CONNTRACK_DESTROY` (macro, line 15) `#define NFNLGRP_CONNTRACK_DESTROY`
+  - `NFNLGRP_CONNTRACK_EXP_NEW` (macro, line 17) `#define	NFNLGRP_CONNTRACK_EXP_NEW`
+  - `NFNLGRP_CONNTRACK_EXP_UPDATE` (macro, line 19) `#define NFNLGRP_CONNTRACK_EXP_UPDATE`
+  - `NFNLGRP_CONNTRACK_EXP_DESTROY` (macro, line 21) `#define NFNLGRP_CONNTRACK_EXP_DESTROY`
+  - `NFNLGRP_NFTABLES` (macro, line 23) `#define NFNLGRP_NFTABLES`
+  - `NFNLGRP_ACCT_QUOTA` (macro, line 25) `#define NFNLGRP_ACCT_QUOTA`
+  - `NFNLGRP_NFTRACE` (macro, line 27) `#define NFNLGRP_NFTRACE`
+  - `NFNLGRP_MAX` (macro, line 30) `#define NFNLGRP_MAX`
+  - `NFNETLINK_V0` (macro, line 39) `#define NFNETLINK_V0`
+  - `NFNL_SUBSYS_ID` (macro, line 45) `#define NFNL_SUBSYS_ID(x)`
+  - `NFNL_MSG_TYPE` (macro, line 47) `#define NFNL_MSG_TYPE(x)`
+  - `NFNL_SUBSYS_NONE` (macro, line 51) `#define NFNL_SUBSYS_NONE`
+  - `NFNL_SUBSYS_CTNETLINK` (macro, line 52) `#define NFNL_SUBSYS_CTNETLINK`
+  - `NFNL_SUBSYS_CTNETLINK_EXP` (macro, line 53) `#define NFNL_SUBSYS_CTNETLINK_EXP`
+  - `NFNL_SUBSYS_QUEUE` (macro, line 54) `#define NFNL_SUBSYS_QUEUE`
+  - `NFNL_SUBSYS_ULOG` (macro, line 55) `#define NFNL_SUBSYS_ULOG`
+  - `NFNL_SUBSYS_OSF` (macro, line 56) `#define NFNL_SUBSYS_OSF`
+  - `NFNL_SUBSYS_IPSET` (macro, line 57) `#define NFNL_SUBSYS_IPSET`
+  - `NFNL_SUBSYS_ACCT` (macro, line 58) `#define NFNL_SUBSYS_ACCT`
+  - `NFNL_SUBSYS_CTNETLINK_TIMEOUT` (macro, line 59) `#define NFNL_SUBSYS_CTNETLINK_TIMEOUT`
+  - `NFNL_SUBSYS_CTHELPER` (macro, line 60) `#define NFNL_SUBSYS_CTHELPER`
+  - `NFNL_SUBSYS_NFTABLES` (macro, line 61) `#define NFNL_SUBSYS_NFTABLES`
+  - `NFNL_SUBSYS_NFT_COMPAT` (macro, line 62) `#define NFNL_SUBSYS_NFT_COMPAT`
+  - `NFNL_SUBSYS_HOOK` (macro, line 63) `#define NFNL_SUBSYS_HOOK`
+  - `NFNL_SUBSYS_COUNT` (macro, line 64) `#define NFNL_SUBSYS_COUNT`
+  - `NFNL_MSG_BATCH_BEGIN` (macro, line 67) `#define NFNL_MSG_BATCH_BEGIN`
+  - `NFNL_MSG_BATCH_END` (macro, line 68) `#define NFNL_MSG_BATCH_END`
+  - `NFNL_BATCH_MAX` (macro, line 80) `#define NFNL_BATCH_MAX`
+- Depends on: `src/include/uapi/linux/netfilter/nfnetlink_compat.h`, `src/include/uapi/linux/sched/types.h`
+- Imported by: `src/libsystemd/sd-netlink/netlink-message-nfnl.c`, `src/libsystemd/sd-netlink/netlink-types-nfnl.c`
+
+## src/include/uapi/linux/netfilter/nfnetlink_compat.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `nfattr` (struct, line 24)
+  - `NFA_PUT` (function, line 48) `NFA_PUT(skb, (NFNL_NFA_NEST | type), 0, NULL);`
+  - `skb_trim` (function, line 55) `skb_trim(skb, (unsigned char *) (start) - (skb)->data);`
+  - `_NFNETLINK_COMPAT_H` (macro, line 3) `#define _NFNETLINK_COMPAT_H`
+  - `NF_NETLINK_CONNTRACK_NEW` (macro, line 10) `#define NF_NETLINK_CONNTRACK_NEW`
+  - `NF_NETLINK_CONNTRACK_UPDATE` (macro, line 11) `#define NF_NETLINK_CONNTRACK_UPDATE`
+  - `NF_NETLINK_CONNTRACK_DESTROY` (macro, line 12) `#define NF_NETLINK_CONNTRACK_DESTROY`
+  - `NF_NETLINK_CONNTRACK_EXP_NEW` (macro, line 13) `#define NF_NETLINK_CONNTRACK_EXP_NEW`
+  - `NF_NETLINK_CONNTRACK_EXP_UPDATE` (macro, line 14) `#define NF_NETLINK_CONNTRACK_EXP_UPDATE`
+  - `NF_NETLINK_CONNTRACK_EXP_DESTROY` (macro, line 15) `#define NF_NETLINK_CONNTRACK_EXP_DESTROY`
+  - `NFNL_NFA_NEST` (macro, line 32) `#define NFNL_NFA_NEST`
+  - `NFA_TYPE` (macro, line 34) `#define NFA_TYPE(attr)`
+  - `NFA_ALIGNTO` (macro, line 35) `#define NFA_ALIGNTO`
+  - `NFA_ALIGN` (macro, line 37) `#define NFA_ALIGN(len)`
+  - `NFA_OK` (macro, line 38) `#define NFA_OK(nfa,len)`
+  - `NFA_NEXT` (macro, line 40) `#define NFA_NEXT(nfa,attrlen)`
+  - `NFA_LENGTH` (macro, line 42) `#define NFA_LENGTH(len)`
+  - `NFA_SPACE` (macro, line 43) `#define NFA_SPACE(len)`
+  - `NFA_DATA` (macro, line 44) `#define NFA_DATA(nfa)`
+  - `NFA_PAYLOAD` (macro, line 45) `#define NFA_PAYLOAD(nfa)`
+  - `NFA_NEST` (macro, line 46) `#define NFA_NEST(skb, type)`
+  - `NFA_NEST_END` (macro, line 50) `#define NFA_NEST_END(skb, start)`
+  - `NFA_NEST_CANCEL` (macro, line 53) `#define NFA_NEST_CANCEL(skb, start)`
+  - `NFM_NFA` (macro, line 57) `#define NFM_NFA(n)`
+  - `NFM_PAYLOAD` (macro, line 60) `#define NFM_PAYLOAD(n)`
+- Depends on: `src/include/uapi/linux/sched/types.h`
+- Imported by: `src/include/uapi/linux/netfilter/nfnetlink.h`
+
+## src/include/uapi/linux/netfilter/x_tables.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `xt_entry_match` (struct, line 11)
+  - `xt_entry_target` (struct, line 34)
+  - `xt_standard_target` (struct, line 65)
+  - `xt_error_target` (struct, line 70)
+  - `xt_get_revision` (struct, line 77)
+  - `_xt_align` (struct, line 93)
+  - `xt_counters` (struct, line 110)
+  - `xt_counters_info` (struct, line 115)
+  - `XT_ENTRY_ITERATE_CONTINUE` (function, line 168) `XT_ENTRY_ITERATE_CONTINUE(type, entries, size, 0, fn, args) /* pos is normally a struct ipt_entry/ip6t_entry/etc. */ #define xt_entry_foreach(pos, ehead, esize) \ for ((pos) = (typeof(pos))(ehead);`
+  - `_X_TABLES_H` (macro, line 3) `#define _X_TABLES_H`
+  - `XT_FUNCTION_MAXNAMELEN` (macro, line 6) `#define XT_FUNCTION_MAXNAMELEN`
+  - `XT_EXTENSION_MAXNAMELEN` (macro, line 8) `#define XT_EXTENSION_MAXNAMELEN`
+  - `XT_TABLE_MAXNAMELEN` (macro, line 9) `#define XT_TABLE_MAXNAMELEN`
+  - `XT_TARGET_INIT` (macro, line 56) `#define XT_TARGET_INIT(__name, __size)`
+  - `XT_CONTINUE` (macro, line 83) `#define XT_CONTINUE`
+  - `XT_RETURN` (macro, line 86) `#define XT_RETURN`
+  - `XT_ALIGN` (macro, line 99) `#define XT_ALIGN(s)`
+  - `XT_STANDARD_TARGET` (macro, line 103) `#define XT_STANDARD_TARGET`
+  - `XT_ERROR_TARGET` (macro, line 105) `#define XT_ERROR_TARGET`
+  - `SET_COUNTER` (macro, line 106) `#define SET_COUNTER(c,b,p)`
+  - `ADD_COUNTER` (macro, line 108) `#define ADD_COUNTER(c,b,p)`
+  - `XT_INV_PROTO` (macro, line 124) `#define XT_INV_PROTO`
+  - `XT_MATCH_ITERATE` (macro, line 128) `#define XT_MATCH_ITERATE(type, e, fn, args...)`
+  - `XT_ENTRY_ITERATE_CONTINUE` (macro, line 147) `#define XT_ENTRY_ITERATE_CONTINUE(type, entries, size, n, fn, args...)`
+  - `XT_ENTRY_ITERATE` (macro, line 167) `#define XT_ENTRY_ITERATE(type, entries, size, fn, args...)`
+  - `xt_entry_foreach` (macro, line 172) `#define xt_entry_foreach(pos, ehead, esize)`
+  - `xt_ematch_foreach` (macro, line 178) `#define xt_ematch_foreach(pos, entry)`
+- Depends on: `src/include/uapi/linux/const.h`, `src/include/uapi/linux/sched/types.h`
+- Imported by: `src/include/uapi/linux/netfilter_ipv4/ip_tables.h`
+
+## src/include/uapi/linux/netfilter/xt_addrtype.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `xt_addrtype_info_v1` (struct, line 31)
+  - `xt_addrtype_info` (struct, line 38)
+  - `_XT_ADDRTYPE_H` (macro, line 3) `#define _XT_ADDRTYPE_H`
+- Depends on: `src/include/uapi/linux/sched/types.h`
+
+## src/include/uapi/linux/netfilter/xt_tcpudp.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+- Language: h
+- Symbols:
+  - `xt_tcp` (struct, line 8)
+  - `xt_udp` (struct, line 25)
+  - `_XT_TCPUDP_H` (macro, line 3) `#define _XT_TCPUDP_H`
+  - `XT_TCP_INV_SRCPT` (macro, line 18) `#define XT_TCP_INV_SRCPT`
+  - `XT_TCP_INV_DSTPT` (macro, line 19) `#define XT_TCP_INV_DSTPT`
+  - `XT_TCP_INV_FLAGS` (macro, line 20) `#define XT_TCP_INV_FLAGS`
+  - `XT_TCP_INV_OPTION` (macro, line 21) `#define XT_TCP_INV_OPTION`
+  - `XT_TCP_INV_MASK` (macro, line 22) `#define XT_TCP_INV_MASK`
+  - `XT_UDP_INV_SRCPT` (macro, line 32) `#define XT_UDP_INV_SRCPT`
+  - `XT_UDP_INV_DSTPT` (macro, line 33) `#define XT_UDP_INV_DSTPT`
+  - `XT_UDP_INV_MASK` (macro, line 34) `#define XT_UDP_INV_MASK`
+- Depends on: `src/include/uapi/linux/sched/types.h`
+- Imported by: `src/include/uapi/linux/netfilter_ipv4/ip_tables.h`
