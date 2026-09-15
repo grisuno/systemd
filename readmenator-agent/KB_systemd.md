@@ -1,0 +1,2909 @@
+# Subsystem: systemd
+
+## src/systemd/_sd-common.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `void` (function, line 32) `typedef void (*_sd_destroy_t)(void *userdata);`
+  - `_SD_DECLARE_TRIVIAL_REF_FUNC` (function, line 116) `_SD_DECLARE_TRIVIAL_REF_FUNC(name);`
+  - `foosdcommonhfoo` (macro, line 3) `#define foosdcommonhfoo`
+  - `_sd_printf_` (macro, line 37) `#    define _sd_printf_(a,b)`
+  - `_sd_printf_` (macro, line 39) `#    define _sd_printf_(a,b)`
+  - `_sd_sentinel_` (macro, line 44) `#  define _sd_sentinel_`
+  - `_sd_packed_` (macro, line 48) `#  define _sd_packed_`
+  - `_sd_pure_` (macro, line 52) `#  define _sd_pure_`
+  - `_sd_deprecated_` (macro, line 61) `#    define _sd_deprecated_`
+  - `_sd_deprecated_` (macro, line 63) `#    define _sd_deprecated_`
+  - `_SD_XSTRINGIFY` (macro, line 68) `#  define _SD_XSTRINGIFY(x)`
+  - `_SD_STRINGIFY` (macro, line 69) `#  define _SD_STRINGIFY(x)`
+  - `_SD_BEGIN_DECLARATIONS` (macro, line 74) `#    define _SD_BEGIN_DECLARATIONS`
+  - `_SD_BEGIN_DECLARATIONS` (macro, line 78) `#    define _SD_BEGIN_DECLARATIONS`
+  - `_SD_END_DECLARATIONS` (macro, line 85) `#    define _SD_END_DECLARATIONS`
+  - `_SD_END_DECLARATIONS` (macro, line 89) `#    define _SD_END_DECLARATIONS`
+  - `_SD_ARRAY_STATIC` (macro, line 96) `#    define _SD_ARRAY_STATIC`
+  - `_SD_ARRAY_STATIC` (macro, line 98) `#    define _SD_ARRAY_STATIC`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (macro, line 101) `#define _SD_DEFINE_POINTER_CLEANUP_FUNC(type, func)`
+  - `_SD_DECLARE_TRIVIAL_REF_FUNC` (macro, line 108) `#define _SD_DECLARE_TRIVIAL_REF_FUNC(name)`
+  - `_SD_DECLARE_TRIVIAL_UNREF_FUNC` (macro, line 111) `#define _SD_DECLARE_TRIVIAL_UNREF_FUNC(name)`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (macro, line 114) `#define _SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(name)`
+  - `_SD_ENUM_FORCE_S64` (macro, line 121) `#define _SD_ENUM_FORCE_S64(id)`
+  - `_SD_ENUM_TYPE_S64` (macro, line 127) `#  define _SD_ENUM_TYPE_S64(id)`
+  - `_SD_ENUM_TYPE_S64` (macro, line 129) `#  define _SD_ENUM_TYPE_S64(id)`
+- Depends on: `src/include/uapi/linux/sched/types.h`, `src/include/uapi/linux/stddef.h`
+- Imported by: `src/systemd/sd-bus-protocol.h`, `src/systemd/sd-bus-vtable.h`, `src/systemd/sd-bus.h`, `src/systemd/sd-daemon.h`, `src/systemd/sd-device.h`, `src/systemd/sd-dhcp-client-id.h`, `src/systemd/sd-dhcp-client.h`, `src/systemd/sd-dhcp-duid.h`, `src/systemd/sd-dhcp-lease.h`, `src/systemd/sd-dhcp-option.h`, `src/systemd/sd-dhcp-protocol.h`, `src/systemd/sd-dhcp-server-lease.h`, `src/systemd/sd-dhcp-server.h`, `src/systemd/sd-dhcp6-client.h`, `src/systemd/sd-dhcp6-lease.h`, `src/systemd/sd-dhcp6-option.h`, `src/systemd/sd-dhcp6-protocol.h`, `src/systemd/sd-dns-resolver.h`, `src/systemd/sd-event.h`, `src/systemd/sd-gpt.h`, `src/systemd/sd-hwdb.h`, `src/systemd/sd-id128.h`, `src/systemd/sd-ipv4acd.h`, `src/systemd/sd-ipv4ll.h`, `src/systemd/sd-journal.h`, `src/systemd/sd-json.h`, `src/systemd/sd-lldp-rx.h`, `src/systemd/sd-lldp-tx.h`, `src/systemd/sd-lldp.h`, `src/systemd/sd-login.h`, `src/systemd/sd-messages.h`, `src/systemd/sd-ndisc-neighbor.h`, `src/systemd/sd-ndisc-protocol.h`, `src/systemd/sd-ndisc-redirect.h`, `src/systemd/sd-ndisc-router-solicit.h`, `src/systemd/sd-ndisc-router.h`, `src/systemd/sd-ndisc.h`, `src/systemd/sd-netlink.h`, `src/systemd/sd-network.h`, `src/systemd/sd-path.h`, `src/systemd/sd-radv.h`, `src/systemd/sd-resolve.h`, `src/systemd/sd-varlink-idl.h`, `src/systemd/sd-varlink.h`
+
+## src/systemd/sd-bus-protocol.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_bus_error` (struct, line 118)
+  - `sd_bus_error_map` (struct, line 124)
+  - `sd_bus` (type_alias, line 111) `typedef struct sd_bus sd_bus;`
+  - `sd_bus_message` (type_alias, line 113) `typedef struct sd_bus_message sd_bus_message;`
+  - `sd_bus_slot` (type_alias, line 114) `typedef struct sd_bus_slot sd_bus_slot;`
+  - `sd_bus_creds` (type_alias, line 115) `typedef struct sd_bus_creds sd_bus_creds;`
+  - `sd_bus_track` (type_alias, line 116) `typedef struct sd_bus_track sd_bus_track;`
+  - `sd_bus_destroy_t` (type_alias, line 191) `typedef _sd_destroy_t sd_bus_destroy_t;`
+  - `int` (function, line 184) `typedef int (*sd_bus_message_handler_t)(sd_bus_message *m, void *userdata, sd_bus_error *reterr_error);`
+  - `foosdbusprotocolhfoo` (macro, line 3) `#define foosdbusprotocolhfoo`
+  - `SD_BUS_ERROR_FAILED` (macro, line 64) `#define SD_BUS_ERROR_FAILED`
+  - `SD_BUS_ERROR_NO_MEMORY` (macro, line 66) `#define SD_BUS_ERROR_NO_MEMORY`
+  - `SD_BUS_ERROR_SERVICE_UNKNOWN` (macro, line 67) `#define SD_BUS_ERROR_SERVICE_UNKNOWN`
+  - `SD_BUS_ERROR_NAME_HAS_NO_OWNER` (macro, line 68) `#define SD_BUS_ERROR_NAME_HAS_NO_OWNER`
+  - `SD_BUS_ERROR_NO_REPLY` (macro, line 69) `#define SD_BUS_ERROR_NO_REPLY`
+  - `SD_BUS_ERROR_IO_ERROR` (macro, line 70) `#define SD_BUS_ERROR_IO_ERROR`
+  - `SD_BUS_ERROR_BAD_ADDRESS` (macro, line 71) `#define SD_BUS_ERROR_BAD_ADDRESS`
+  - `SD_BUS_ERROR_NOT_SUPPORTED` (macro, line 72) `#define SD_BUS_ERROR_NOT_SUPPORTED`
+  - `SD_BUS_ERROR_LIMITS_EXCEEDED` (macro, line 73) `#define SD_BUS_ERROR_LIMITS_EXCEEDED`
+  - `SD_BUS_ERROR_ACCESS_DENIED` (macro, line 74) `#define SD_BUS_ERROR_ACCESS_DENIED`
+  - `SD_BUS_ERROR_AUTH_FAILED` (macro, line 75) `#define SD_BUS_ERROR_AUTH_FAILED`
+  - `SD_BUS_ERROR_NO_SERVER` (macro, line 76) `#define SD_BUS_ERROR_NO_SERVER`
+  - `SD_BUS_ERROR_TIMEOUT` (macro, line 77) `#define SD_BUS_ERROR_TIMEOUT`
+  - `SD_BUS_ERROR_NO_NETWORK` (macro, line 78) `#define SD_BUS_ERROR_NO_NETWORK`
+  - `SD_BUS_ERROR_ADDRESS_IN_USE` (macro, line 79) `#define SD_BUS_ERROR_ADDRESS_IN_USE`
+  - `SD_BUS_ERROR_DISCONNECTED` (macro, line 80) `#define SD_BUS_ERROR_DISCONNECTED`
+  - `SD_BUS_ERROR_INVALID_ARGS` (macro, line 81) `#define SD_BUS_ERROR_INVALID_ARGS`
+  - `SD_BUS_ERROR_FILE_NOT_FOUND` (macro, line 82) `#define SD_BUS_ERROR_FILE_NOT_FOUND`
+  - `SD_BUS_ERROR_FILE_EXISTS` (macro, line 83) `#define SD_BUS_ERROR_FILE_EXISTS`
+  - `SD_BUS_ERROR_UNKNOWN_METHOD` (macro, line 84) `#define SD_BUS_ERROR_UNKNOWN_METHOD`
+  - `SD_BUS_ERROR_UNKNOWN_OBJECT` (macro, line 85) `#define SD_BUS_ERROR_UNKNOWN_OBJECT`
+  - `SD_BUS_ERROR_UNKNOWN_INTERFACE` (macro, line 86) `#define SD_BUS_ERROR_UNKNOWN_INTERFACE`
+  - `SD_BUS_ERROR_UNKNOWN_PROPERTY` (macro, line 87) `#define SD_BUS_ERROR_UNKNOWN_PROPERTY`
+  - `SD_BUS_ERROR_PROPERTY_READ_ONLY` (macro, line 88) `#define SD_BUS_ERROR_PROPERTY_READ_ONLY`
+  - `SD_BUS_ERROR_UNIX_PROCESS_ID_UNKNOWN` (macro, line 89) `#define SD_BUS_ERROR_UNIX_PROCESS_ID_UNKNOWN`
+  - `SD_BUS_ERROR_INVALID_SIGNATURE` (macro, line 90) `#define SD_BUS_ERROR_INVALID_SIGNATURE`
+  - `SD_BUS_ERROR_INCONSISTENT_MESSAGE` (macro, line 91) `#define SD_BUS_ERROR_INCONSISTENT_MESSAGE`
+  - `SD_BUS_ERROR_TIMED_OUT` (macro, line 92) `#define SD_BUS_ERROR_TIMED_OUT`
+  - `SD_BUS_ERROR_MATCH_RULE_NOT_FOUND` (macro, line 93) `#define SD_BUS_ERROR_MATCH_RULE_NOT_FOUND`
+  - `SD_BUS_ERROR_MATCH_RULE_INVALID` (macro, line 94) `#define SD_BUS_ERROR_MATCH_RULE_INVALID`
+  - `SD_BUS_ERROR_INTERACTIVE_AUTHORIZATION_REQUIRED` (macro, line 95) `#define SD_BUS_ERROR_INTERACTIVE_AUTHORIZATION_REQUIRED`
+  - `SD_BUS_ERROR_INVALID_FILE_CONTENT` (macro, line 96) `#define SD_BUS_ERROR_INVALID_FILE_CONTENT`
+  - `SD_BUS_ERROR_SELINUX_SECURITY_CONTEXT_UNKNOWN` (macro, line 97) `#define SD_BUS_ERROR_SELINUX_SECURITY_CONTEXT_UNKNOWN`
+  - `SD_BUS_ERROR_OBJECT_PATH_IN_USE` (macro, line 98) `#define SD_BUS_ERROR_OBJECT_PATH_IN_USE`
+  - `SD_BUS_MAXIMUM_SIGNATURE_LENGTH` (macro, line 101) `#define SD_BUS_MAXIMUM_SIGNATURE_LENGTH`
+  - `SD_BUS_MAXIMUM_NAME_LENGTH` (macro, line 104) `#define SD_BUS_MAXIMUM_NAME_LENGTH`
+  - `SD_BUS_DEFAULT` (macro, line 105) `#define SD_BUS_DEFAULT`
+  - `SD_BUS_DEFAULT_USER` (macro, line 107) `#define SD_BUS_DEFAULT_USER`
+  - `SD_BUS_DEFAULT_SYSTEM` (macro, line 108) `#define SD_BUS_DEFAULT_SYSTEM`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/home/homed-operation.h`, `src/libsystemd/sd-bus/bus-error.h`, `src/libsystemd/sd-bus/bus-message.h`, `src/libsystemd/sd-bus/bus-signature.c`, `src/systemd/sd-bus-vtable.h`, `src/systemd/sd-bus.h`
+
+## src/systemd/sd-bus-vtable.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_bus_vtable` (struct, line 65)
+  - `sd_bus_vtable` (type_alias, line 24) `typedef struct sd_bus_vtable sd_bus_vtable;`
+  - `sd_bus_object_vtable_format` (variable, line 55) `extern const unsigned sd_bus_object_vtable_format;`
+  - `foosdbusvtablehfoo` (macro, line 3) `#define foosdbusvtablehfoo`
+  - `SD_BUS_VTABLE_CAPABILITY` (macro, line 49) `#define SD_BUS_VTABLE_CAPABILITY(x)`
+  - `SD_BUS_VTABLE_START` (macro, line 105) `#define SD_BUS_VTABLE_START(_flags)`
+  - `SD_BUS_PARAM` (macro, line 120) `#define SD_BUS_PARAM(x)`
+  - `SD_BUS_METHOD_WITH_NAMES_OFFSET` (macro, line 121) `#define SD_BUS_METHOD_WITH_NAMES_OFFSET(_member, _signature, _in_names, _result, _out_names, _handler, _offset, _flags)`
+  - `SD_BUS_METHOD_WITH_OFFSET` (macro, line 137) `#define SD_BUS_METHOD_WITH_OFFSET(_member, _signature, _result, _handler, _offset, _flags)`
+  - `SD_BUS_METHOD_WITH_NAMES` (macro, line 139) `#define SD_BUS_METHOD_WITH_NAMES(_member, _signature, _in_names, _result, _out_names, _handler, _flags)`
+  - `SD_BUS_METHOD` (macro, line 141) `#define SD_BUS_METHOD(_member, _signature, _result, _handler, _flags)`
+  - `SD_BUS_SIGNAL_WITH_NAMES` (macro, line 143) `#define SD_BUS_SIGNAL_WITH_NAMES(_member, _signature, _out_names, _flags)`
+  - `SD_BUS_SIGNAL` (macro, line 156) `#define SD_BUS_SIGNAL(_member, _signature, _flags)`
+  - `SD_BUS_PROPERTY` (macro, line 158) `#define SD_BUS_PROPERTY(_member, _signature, _get, _offset, _flags)`
+  - `SD_BUS_WRITABLE_PROPERTY` (macro, line 173) `#define SD_BUS_WRITABLE_PROPERTY(_member, _signature, _get, _set, _offset, _flags)`
+  - `SD_BUS_VTABLE_END` (macro, line 188) `#define SD_BUS_VTABLE_END`
+  - `_SD_ECHO` (macro, line 199) `#define _SD_ECHO(X)`
+  - `_SD_CONCAT` (macro, line 201) `#define _SD_CONCAT(X)`
+  - `_SD_VARARGS_FOREACH_SEQ` (macro, line 202) `#define _SD_VARARGS_FOREACH_SEQ(_01, _02, _03, _04, _05, _06, _07, _08, _09, _10, \
+                                _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, \
+                                `
+  - `_SD_VARARGS_FOREACH_EVEN_00` (macro, line 209) `#define _SD_VARARGS_FOREACH_EVEN_00(FN)`
+  - `_SD_VARARGS_FOREACH_EVEN_01` (macro, line 211) `#define _SD_VARARGS_FOREACH_EVEN_01(FN, X)`
+  - `_SD_VARARGS_FOREACH_EVEN_02` (macro, line 212) `#define _SD_VARARGS_FOREACH_EVEN_02(FN, X, Y)`
+  - `_SD_VARARGS_FOREACH_EVEN_04` (macro, line 213) `#define _SD_VARARGS_FOREACH_EVEN_04(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_06` (macro, line 214) `#define _SD_VARARGS_FOREACH_EVEN_06(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_08` (macro, line 215) `#define _SD_VARARGS_FOREACH_EVEN_08(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_10` (macro, line 216) `#define _SD_VARARGS_FOREACH_EVEN_10(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_12` (macro, line 217) `#define _SD_VARARGS_FOREACH_EVEN_12(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_14` (macro, line 218) `#define _SD_VARARGS_FOREACH_EVEN_14(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_16` (macro, line 219) `#define _SD_VARARGS_FOREACH_EVEN_16(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_18` (macro, line 220) `#define _SD_VARARGS_FOREACH_EVEN_18(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_20` (macro, line 221) `#define _SD_VARARGS_FOREACH_EVEN_20(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_22` (macro, line 222) `#define _SD_VARARGS_FOREACH_EVEN_22(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_24` (macro, line 223) `#define _SD_VARARGS_FOREACH_EVEN_24(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_26` (macro, line 224) `#define _SD_VARARGS_FOREACH_EVEN_26(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_28` (macro, line 225) `#define _SD_VARARGS_FOREACH_EVEN_28(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_30` (macro, line 226) `#define _SD_VARARGS_FOREACH_EVEN_30(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_32` (macro, line 227) `#define _SD_VARARGS_FOREACH_EVEN_32(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_34` (macro, line 228) `#define _SD_VARARGS_FOREACH_EVEN_34(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_36` (macro, line 229) `#define _SD_VARARGS_FOREACH_EVEN_36(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_38` (macro, line 230) `#define _SD_VARARGS_FOREACH_EVEN_38(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_40` (macro, line 231) `#define _SD_VARARGS_FOREACH_EVEN_40(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_42` (macro, line 232) `#define _SD_VARARGS_FOREACH_EVEN_42(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_44` (macro, line 233) `#define _SD_VARARGS_FOREACH_EVEN_44(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_46` (macro, line 234) `#define _SD_VARARGS_FOREACH_EVEN_46(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_48` (macro, line 235) `#define _SD_VARARGS_FOREACH_EVEN_48(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN_50` (macro, line 236) `#define _SD_VARARGS_FOREACH_EVEN_50(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_EVEN` (macro, line 237) `#define _SD_VARARGS_FOREACH_EVEN(FN, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_00` (macro, line 267) `#define _SD_VARARGS_FOREACH_ODD_00(FN)`
+  - `_SD_VARARGS_FOREACH_ODD_01` (macro, line 269) `#define _SD_VARARGS_FOREACH_ODD_01(FN, X)`
+  - `_SD_VARARGS_FOREACH_ODD_02` (macro, line 270) `#define _SD_VARARGS_FOREACH_ODD_02(FN, X, Y)`
+  - `_SD_VARARGS_FOREACH_ODD_04` (macro, line 271) `#define _SD_VARARGS_FOREACH_ODD_04(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_06` (macro, line 272) `#define _SD_VARARGS_FOREACH_ODD_06(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_08` (macro, line 273) `#define _SD_VARARGS_FOREACH_ODD_08(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_10` (macro, line 274) `#define _SD_VARARGS_FOREACH_ODD_10(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_12` (macro, line 275) `#define _SD_VARARGS_FOREACH_ODD_12(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_14` (macro, line 276) `#define _SD_VARARGS_FOREACH_ODD_14(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_16` (macro, line 277) `#define _SD_VARARGS_FOREACH_ODD_16(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_18` (macro, line 278) `#define _SD_VARARGS_FOREACH_ODD_18(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_20` (macro, line 279) `#define _SD_VARARGS_FOREACH_ODD_20(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_22` (macro, line 280) `#define _SD_VARARGS_FOREACH_ODD_22(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_24` (macro, line 281) `#define _SD_VARARGS_FOREACH_ODD_24(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_26` (macro, line 282) `#define _SD_VARARGS_FOREACH_ODD_26(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_28` (macro, line 283) `#define _SD_VARARGS_FOREACH_ODD_28(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_30` (macro, line 284) `#define _SD_VARARGS_FOREACH_ODD_30(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_32` (macro, line 285) `#define _SD_VARARGS_FOREACH_ODD_32(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_34` (macro, line 286) `#define _SD_VARARGS_FOREACH_ODD_34(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_36` (macro, line 287) `#define _SD_VARARGS_FOREACH_ODD_36(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_38` (macro, line 288) `#define _SD_VARARGS_FOREACH_ODD_38(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_40` (macro, line 289) `#define _SD_VARARGS_FOREACH_ODD_40(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_42` (macro, line 290) `#define _SD_VARARGS_FOREACH_ODD_42(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_44` (macro, line 291) `#define _SD_VARARGS_FOREACH_ODD_44(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_46` (macro, line 292) `#define _SD_VARARGS_FOREACH_ODD_46(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_48` (macro, line 293) `#define _SD_VARARGS_FOREACH_ODD_48(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD_50` (macro, line 294) `#define _SD_VARARGS_FOREACH_ODD_50(FN, X, Y, ...)`
+  - `_SD_VARARGS_FOREACH_ODD` (macro, line 295) `#define _SD_VARARGS_FOREACH_ODD(FN, ...)`
+  - `SD_BUS_ARGS` (macro, line 325) `#define SD_BUS_ARGS(...)`
+  - `SD_BUS_RESULT` (macro, line 327) `#define SD_BUS_RESULT(...)`
+  - `SD_BUS_NO_ARGS` (macro, line 328) `#define SD_BUS_NO_ARGS`
+  - `SD_BUS_NO_RESULT` (macro, line 330) `#define SD_BUS_NO_RESULT`
+  - `SD_BUS_METHOD_WITH_ARGS` (macro, line 331) `#define SD_BUS_METHOD_WITH_ARGS(_member, _args, _result, _handler, _flags)`
+  - `SD_BUS_METHOD_WITH_ARGS_OFFSET` (macro, line 339) `#define SD_BUS_METHOD_WITH_ARGS_OFFSET(_member, _args, _result, _handler, _offset, _flags)`
+  - `SD_BUS_SIGNAL_WITH_ARGS` (macro, line 347) `#define SD_BUS_SIGNAL_WITH_ARGS(_member, _args, _flags)`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-bus-protocol.h`
+- Imported by: `src/busctl/busctl-introspect.c`, `src/core/dbus-automount.h`, `src/core/dbus-cgroup.h`, `src/core/dbus-device.h`, `src/core/dbus-execute.h`, `src/core/dbus-job.h`, `src/core/dbus-kill.h`, `src/core/dbus-manager.h`, `src/core/dbus-mount.h`, `src/core/dbus-path.h`, `src/core/dbus-scope.h`, `src/core/dbus-service.h`, `src/core/dbus-slice.h`, `src/core/dbus-socket.h`, `src/core/dbus-swap.h`, `src/core/dbus-target.h`, `src/core/dbus-timer.h`, `src/core/dbus-unit.h`, `src/libsystemd/sd-bus/bus-introspect.c`, `src/libsystemd/sd-bus/test-bus-vtable.c`, `src/libsystemd/sd-bus/test-vtable-data.h`, `src/portable/portabled-bus.h`, `src/portable/portabled-image-bus.h`, `src/systemd/sd-bus.h`
+
+## src/systemd/sd-bus.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_bus_interface_name_is_valid` (function, line 33) `int sd_bus_interface_name_is_valid(const char *p);`
+  - `sd_bus_service_name_is_valid` (function, line 35) `int sd_bus_service_name_is_valid(const char *p);`
+  - `sd_bus_member_name_is_valid` (function, line 36) `int sd_bus_member_name_is_valid(const char *p);`
+  - `sd_bus_object_path_is_valid` (function, line 37) `int sd_bus_object_path_is_valid(const char *p);`
+  - `sd_bus_default` (function, line 40) `int sd_bus_default(sd_bus **ret);`
+  - `sd_bus_default_user` (function, line 42) `int sd_bus_default_user(sd_bus **ret);`
+  - `sd_bus_default_system` (function, line 43) `int sd_bus_default_system(sd_bus **ret);`
+  - `sd_bus_open` (function, line 44) `int sd_bus_open(sd_bus **ret);`
+  - `sd_bus_open_with_description` (function, line 46) `int sd_bus_open_with_description(sd_bus **ret, const char *description);`
+  - `sd_bus_open_user` (function, line 47) `int sd_bus_open_user(sd_bus **ret);`
+  - `sd_bus_open_user_with_description` (function, line 48) `int sd_bus_open_user_with_description(sd_bus **ret, const char *description);`
+  - `sd_bus_open_user_machine` (function, line 49) `int sd_bus_open_user_machine(sd_bus **ret, const char *machine);`
+  - `sd_bus_open_system` (function, line 50) `int sd_bus_open_system(sd_bus **ret);`
+  - `sd_bus_open_system_with_description` (function, line 51) `int sd_bus_open_system_with_description(sd_bus **ret, const char *description);`
+  - `sd_bus_open_system_remote` (function, line 52) `int sd_bus_open_system_remote(sd_bus **ret, const char *host);`
+  - `sd_bus_open_system_machine` (function, line 53) `int sd_bus_open_system_machine(sd_bus **ret, const char *machine);`
+  - `sd_bus_new` (function, line 54) `int sd_bus_new(sd_bus **ret);`
+  - `sd_bus_set_address` (function, line 56) `int sd_bus_set_address(sd_bus *bus, const char *address);`
+  - `sd_bus_set_fd` (function, line 58) `int sd_bus_set_fd(sd_bus *bus, int input_fd, int output_fd);`
+  - `sd_bus_set_exec` (function, line 59) `int sd_bus_set_exec(sd_bus *bus, const char *path, char *const *argv);`
+  - `sd_bus_get_address` (function, line 60) `int sd_bus_get_address(sd_bus *bus, const char **ret);`
+  - `sd_bus_set_bus_client` (function, line 61) `int sd_bus_set_bus_client(sd_bus *bus, int b);`
+  - `sd_bus_is_bus_client` (function, line 62) `int sd_bus_is_bus_client(sd_bus *bus);`
+  - `sd_bus_set_server` (function, line 63) `int sd_bus_set_server(sd_bus *bus, int b, sd_id128_t server_id);`
+  - `sd_bus_is_server` (function, line 64) `int sd_bus_is_server(sd_bus *bus);`
+  - `sd_bus_set_anonymous` (function, line 65) `int sd_bus_set_anonymous(sd_bus *bus, int b);`
+  - `sd_bus_is_anonymous` (function, line 66) `int sd_bus_is_anonymous(sd_bus *bus);`
+  - `sd_bus_set_trusted` (function, line 67) `int sd_bus_set_trusted(sd_bus *bus, int b);`
+  - `sd_bus_is_trusted` (function, line 68) `int sd_bus_is_trusted(sd_bus *bus);`
+  - `sd_bus_set_monitor` (function, line 69) `int sd_bus_set_monitor(sd_bus *bus, int b);`
+  - `sd_bus_is_monitor` (function, line 70) `int sd_bus_is_monitor(sd_bus *bus);`
+  - `sd_bus_set_description` (function, line 71) `int sd_bus_set_description(sd_bus *bus, const char *description);`
+  - `sd_bus_get_description` (function, line 72) `int sd_bus_get_description(sd_bus *bus, const char **ret);`
+  - `sd_bus_negotiate_creds` (function, line 73) `int sd_bus_negotiate_creds(sd_bus *bus, int b, uint64_t creds_mask);`
+  - `sd_bus_negotiate_timestamp` (function, line 74) `int sd_bus_negotiate_timestamp(sd_bus *bus, int b);`
+  - `sd_bus_negotiate_fds` (function, line 75) `int sd_bus_negotiate_fds(sd_bus *bus, int b);`
+  - `sd_bus_can_send` (function, line 76) `int sd_bus_can_send(sd_bus *bus, char type);`
+  - `sd_bus_get_creds_mask` (function, line 77) `int sd_bus_get_creds_mask(sd_bus *bus, uint64_t *ret);`
+  - `sd_bus_set_allow_interactive_authorization` (function, line 78) `int sd_bus_set_allow_interactive_authorization(sd_bus *bus, int b);`
+  - `sd_bus_get_allow_interactive_authorization` (function, line 79) `int sd_bus_get_allow_interactive_authorization(sd_bus *bus);`
+  - `sd_bus_set_exit_on_disconnect` (function, line 80) `int sd_bus_set_exit_on_disconnect(sd_bus *bus, int b);`
+  - `sd_bus_get_exit_on_disconnect` (function, line 81) `int sd_bus_get_exit_on_disconnect(sd_bus *bus);`
+  - `sd_bus_set_close_on_exit` (function, line 82) `int sd_bus_set_close_on_exit(sd_bus *bus, int b);`
+  - `sd_bus_get_close_on_exit` (function, line 83) `int sd_bus_get_close_on_exit(sd_bus *bus);`
+  - `sd_bus_set_watch_bind` (function, line 84) `int sd_bus_set_watch_bind(sd_bus *bus, int b);`
+  - `sd_bus_get_watch_bind` (function, line 85) `int sd_bus_get_watch_bind(sd_bus *bus);`
+  - `sd_bus_set_connected_signal` (function, line 86) `int sd_bus_set_connected_signal(sd_bus *bus, int b);`
+  - `sd_bus_get_connected_signal` (function, line 87) `int sd_bus_get_connected_signal(sd_bus *bus);`
+  - `sd_bus_set_sender` (function, line 88) `int sd_bus_set_sender(sd_bus *bus, const char *sender);`
+  - `sd_bus_get_sender` (function, line 89) `int sd_bus_get_sender(sd_bus *bus, const char **ret);`
+  - `sd_bus_start` (function, line 90) `int sd_bus_start(sd_bus *bus);`
+  - `sd_bus_close` (function, line 94) `void sd_bus_close(sd_bus *bus);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 95) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_bus);`
+  - `sd_bus_close_unref` (function, line 97) `sd_bus* sd_bus_close_unref(sd_bus *bus);`
+  - `sd_bus_flush_close_unref` (function, line 98) `sd_bus* sd_bus_flush_close_unref(sd_bus *bus);`
+  - `sd_bus_default_flush_close` (function, line 99) `void sd_bus_default_flush_close(void);`
+  - `sd_bus_is_open` (function, line 101) `int sd_bus_is_open(sd_bus *bus);`
+  - `sd_bus_is_ready` (function, line 103) `int sd_bus_is_ready(sd_bus *bus);`
+  - `sd_bus_get_bus_id` (function, line 104) `int sd_bus_get_bus_id(sd_bus *bus, sd_id128_t *ret);`
+  - `sd_bus_get_scope` (function, line 106) `int sd_bus_get_scope(sd_bus *bus, const char **ret);`
+  - `sd_bus_get_tid` (function, line 107) `int sd_bus_get_tid(sd_bus *bus, pid_t *ret);`
+  - `sd_bus_get_owner_creds` (function, line 108) `int sd_bus_get_owner_creds(sd_bus *bus, uint64_t creds_mask, sd_bus_creds **ret);`
+  - `sd_bus_send` (function, line 109) `int sd_bus_send(sd_bus *bus, sd_bus_message *m, uint64_t *ret_cookie);`
+  - `sd_bus_send_to` (function, line 111) `int sd_bus_send_to(sd_bus *bus, sd_bus_message *m, const char *destination, uint64_t *ret_cookie);`
+  - `sd_bus_call` (function, line 112) `int sd_bus_call(sd_bus *bus, sd_bus_message *m, uint64_t usec, sd_bus_error *reterr_error, sd_bus_message **ret_reply);`
+  - `sd_bus_call_async` (function, line 113) `int sd_bus_call_async(sd_bus *bus, sd_bus_slot **ret_slot, sd_bus_message *m, sd_bus_message_handler_t callback, void *userdata, uint64_t usec);`
+  - `sd_bus_get_fd` (function, line 114) `int sd_bus_get_fd(sd_bus *bus);`
+  - `sd_bus_get_events` (function, line 116) `int sd_bus_get_events(sd_bus *bus);`
+  - `sd_bus_get_timeout` (function, line 117) `int sd_bus_get_timeout(sd_bus *bus, uint64_t *ret);`
+  - `sd_bus_process` (function, line 118) `int sd_bus_process(sd_bus *bus, sd_bus_message **ret);`
+  - `sd_bus_wait` (function, line 120) `int sd_bus_wait(sd_bus *bus, uint64_t timeout_usec);`
+  - `sd_bus_flush` (function, line 121) `int sd_bus_flush(sd_bus *bus);`
+  - `sd_bus_enqueue_for_read` (function, line 122) `int sd_bus_enqueue_for_read(sd_bus *bus, sd_bus_message *m);`
+  - `sd_bus_get_current_slot` (function, line 123) `sd_bus_slot* sd_bus_get_current_slot(sd_bus *bus);`
+  - `sd_bus_get_current_message` (function, line 125) `sd_bus_message* sd_bus_get_current_message(sd_bus *bus);`
+  - `sd_bus_get_current_handler` (function, line 126) `sd_bus_message_handler_t sd_bus_get_current_handler(sd_bus *bus);`
+  - `sd_bus_get_current_userdata` (function, line 127) `void* sd_bus_get_current_userdata(sd_bus *bus);`
+  - `sd_bus_attach_event` (function, line 128) `int sd_bus_attach_event(sd_bus *bus, sd_event *e, int priority);`
+  - `sd_bus_detach_event` (function, line 130) `int sd_bus_detach_event(sd_bus *bus);`
+  - `sd_bus_get_event` (function, line 131) `sd_event* sd_bus_get_event(sd_bus *bus);`
+  - `sd_bus_get_n_queued_read` (function, line 132) `int sd_bus_get_n_queued_read(sd_bus *bus, uint64_t *ret);`
+  - `sd_bus_get_n_queued_write` (function, line 134) `int sd_bus_get_n_queued_write(sd_bus *bus, uint64_t *ret);`
+  - `sd_bus_set_method_call_timeout` (function, line 135) `int sd_bus_set_method_call_timeout(sd_bus *bus, uint64_t usec);`
+  - `sd_bus_get_method_call_timeout` (function, line 137) `int sd_bus_get_method_call_timeout(sd_bus *bus, uint64_t *ret);`
+  - `sd_bus_add_filter` (function, line 138) `int sd_bus_add_filter(sd_bus *bus, sd_bus_slot **ret_slot, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_add_match` (function, line 140) `int sd_bus_add_match(sd_bus *bus, sd_bus_slot **ret_slot, const char *match, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_add_match_async` (function, line 141) `int sd_bus_add_match_async(sd_bus *bus, sd_bus_slot **ret_slot, const char *match, sd_bus_message_handler_t callback, sd_bus_message_handler_t install_callback, void *userdata);`
+  - `sd_bus_add_object` (function, line 142) `int sd_bus_add_object(sd_bus *bus, sd_bus_slot **ret_slot, const char *path, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_add_fallback` (function, line 143) `int sd_bus_add_fallback(sd_bus *bus, sd_bus_slot **ret_slot, const char *prefix, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_add_object_vtable` (function, line 144) `int sd_bus_add_object_vtable(sd_bus *bus, sd_bus_slot **ret_slot, const char *path, const char *interface, const sd_bus_vtable *vtable, void *userdata);`
+  - `sd_bus_add_fallback_vtable` (function, line 145) `int sd_bus_add_fallback_vtable(sd_bus *bus, sd_bus_slot **ret_slot, const char *prefix, const char *interface, const sd_bus_vtable *vtable, sd_bus_object_find_t find, void *userdata);`
+  - `sd_bus_add_node_enumerator` (function, line 146) `int sd_bus_add_node_enumerator(sd_bus *bus, sd_bus_slot **ret_slot, const char *path, sd_bus_node_enumerator_t callback, void *userdata);`
+  - `sd_bus_add_object_manager` (function, line 147) `int sd_bus_add_object_manager(sd_bus *bus, sd_bus_slot **ret_slot, const char *path);`
+  - `sd_bus_pending_method_calls` (function, line 148) `int sd_bus_pending_method_calls(sd_bus *bus);`
+  - `sd_bus_slot_get_bus` (function, line 154) `sd_bus* sd_bus_slot_get_bus(sd_bus_slot *slot);`
+  - `sd_bus_slot_get_userdata` (function, line 156) `void* sd_bus_slot_get_userdata(sd_bus_slot *slot);`
+  - `sd_bus_slot_set_userdata` (function, line 157) `void* sd_bus_slot_set_userdata(sd_bus_slot *slot, void *userdata);`
+  - `sd_bus_slot_set_description` (function, line 158) `int sd_bus_slot_set_description(sd_bus_slot *slot, const char *description);`
+  - `sd_bus_slot_get_description` (function, line 159) `int sd_bus_slot_get_description(sd_bus_slot *slot, const char **ret);`
+  - `sd_bus_slot_get_floating` (function, line 160) `int sd_bus_slot_get_floating(sd_bus_slot *slot);`
+  - `sd_bus_slot_set_floating` (function, line 161) `int sd_bus_slot_set_floating(sd_bus_slot *slot, int b);`
+  - `sd_bus_slot_set_destroy_callback` (function, line 162) `int sd_bus_slot_set_destroy_callback(sd_bus_slot *s, sd_bus_destroy_t callback);`
+  - `sd_bus_slot_get_destroy_callback` (function, line 163) `int sd_bus_slot_get_destroy_callback(sd_bus_slot *s, sd_bus_destroy_t *ret);`
+  - `sd_bus_slot_get_current_message` (function, line 164) `sd_bus_message* sd_bus_slot_get_current_message(sd_bus_slot *slot);`
+  - `sd_bus_slot_get_current_handler` (function, line 166) `sd_bus_message_handler_t sd_bus_slot_get_current_handler(sd_bus_slot *slot);`
+  - `sd_bus_slot_get_current_userdata` (function, line 167) `void* sd_bus_slot_get_current_userdata(sd_bus_slot *slot);`
+  - `sd_bus_message_new` (function, line 170) `int sd_bus_message_new(sd_bus *bus, sd_bus_message **ret, uint8_t type);`
+  - `sd_bus_message_new_signal` (function, line 172) `int sd_bus_message_new_signal(sd_bus *bus, sd_bus_message **ret, const char *path, const char *interface, const char *member);`
+  - `sd_bus_message_new_signal_to` (function, line 173) `int sd_bus_message_new_signal_to(sd_bus *bus, sd_bus_message **ret, const char *destination, const char *path, const char *interface, const char *member);`
+  - `sd_bus_message_new_method_call` (function, line 174) `int sd_bus_message_new_method_call(sd_bus *bus, sd_bus_message **ret, const char *destination, const char *path, const char *interface, const char *member);`
+  - `sd_bus_message_new_method_return` (function, line 175) `int sd_bus_message_new_method_return(sd_bus_message *call, sd_bus_message **ret);`
+  - `sd_bus_message_new_method_error` (function, line 176) `int sd_bus_message_new_method_error(sd_bus_message *call, sd_bus_message **ret, const sd_bus_error *e);`
+  - `sd_bus_message_new_method_errorf` (function, line 177) `int sd_bus_message_new_method_errorf(sd_bus_message *call, sd_bus_message **ret, const char *name, const char *format, ...) _sd_printf_(4, 5);`
+  - `sd_bus_message_new_method_errno` (function, line 178) `int sd_bus_message_new_method_errno(sd_bus_message *call, sd_bus_message **ret, int error, const sd_bus_error *e);`
+  - `sd_bus_message_new_method_errnof` (function, line 179) `int sd_bus_message_new_method_errnof(sd_bus_message *call, sd_bus_message **ret, int error, const char *format, ...) _sd_printf_(4, 5);`
+  - `sd_bus_message_seal` (function, line 182) `int sd_bus_message_seal(sd_bus_message *m, uint64_t cookie, uint64_t timeout_usec);`
+  - `sd_bus_message_get_type` (function, line 184) `int sd_bus_message_get_type(sd_bus_message *m, uint8_t *ret);`
+  - `sd_bus_message_get_cookie` (function, line 186) `int sd_bus_message_get_cookie(sd_bus_message *m, uint64_t *ret);`
+  - `sd_bus_message_get_reply_cookie` (function, line 187) `int sd_bus_message_get_reply_cookie(sd_bus_message *m, uint64_t *ret);`
+  - `sd_bus_message_get_expect_reply` (function, line 189) `int sd_bus_message_get_expect_reply(sd_bus_message *m);`
+  - `sd_bus_message_get_auto_start` (function, line 191) `int sd_bus_message_get_auto_start(sd_bus_message *m);`
+  - `sd_bus_message_get_allow_interactive_authorization` (function, line 192) `int sd_bus_message_get_allow_interactive_authorization(sd_bus_message *m);`
+  - `sd_bus_message_get_signature` (function, line 193) `const char* sd_bus_message_get_signature(sd_bus_message *m, int complete);`
+  - `sd_bus_message_get_path` (function, line 195) `const char* sd_bus_message_get_path(sd_bus_message *m);`
+  - `sd_bus_message_get_interface` (function, line 196) `const char* sd_bus_message_get_interface(sd_bus_message *m);`
+  - `sd_bus_message_get_member` (function, line 197) `const char* sd_bus_message_get_member(sd_bus_message *m);`
+  - `sd_bus_message_get_destination` (function, line 198) `const char* sd_bus_message_get_destination(sd_bus_message *m);`
+  - `sd_bus_message_get_sender` (function, line 199) `const char* sd_bus_message_get_sender(sd_bus_message *m);`
+  - `sd_bus_message_get_error` (function, line 200) `const sd_bus_error* sd_bus_message_get_error(sd_bus_message *m);`
+  - `sd_bus_message_get_errno` (function, line 201) `int sd_bus_message_get_errno(sd_bus_message *m);`
+  - `sd_bus_message_get_monotonic_usec` (function, line 202) `int sd_bus_message_get_monotonic_usec(sd_bus_message *m, uint64_t *ret);`
+  - `sd_bus_message_get_realtime_usec` (function, line 204) `int sd_bus_message_get_realtime_usec(sd_bus_message *m, uint64_t *ret);`
+  - `sd_bus_message_get_seqnum` (function, line 205) `int sd_bus_message_get_seqnum(sd_bus_message *m, uint64_t *ret);`
+  - `sd_bus_message_get_bus` (function, line 206) `sd_bus* sd_bus_message_get_bus(sd_bus_message *m);`
+  - `sd_bus_message_get_creds` (function, line 208) `sd_bus_creds* sd_bus_message_get_creds(sd_bus_message *m);`
+  - `sd_bus_message_is_signal` (function, line 209) `int sd_bus_message_is_signal(sd_bus_message *m, const char *interface, const char *member);`
+  - `sd_bus_message_is_method_call` (function, line 211) `int sd_bus_message_is_method_call(sd_bus_message *m, const char *interface, const char *member);`
+  - `sd_bus_message_is_method_error` (function, line 212) `int sd_bus_message_is_method_error(sd_bus_message *m, const char *name);`
+  - `sd_bus_message_is_empty` (function, line 213) `int sd_bus_message_is_empty(sd_bus_message *m);`
+  - `sd_bus_message_has_signature` (function, line 214) `int sd_bus_message_has_signature(sd_bus_message *m, const char *signature);`
+  - `sd_bus_message_set_expect_reply` (function, line 215) `int sd_bus_message_set_expect_reply(sd_bus_message *m, int b);`
+  - `sd_bus_message_set_auto_start` (function, line 217) `int sd_bus_message_set_auto_start(sd_bus_message *m, int b);`
+  - `sd_bus_message_set_allow_interactive_authorization` (function, line 218) `int sd_bus_message_set_allow_interactive_authorization(sd_bus_message *m, int b);`
+  - `sd_bus_message_set_destination` (function, line 219) `int sd_bus_message_set_destination(sd_bus_message *m, const char *destination);`
+  - `sd_bus_message_set_sender` (function, line 221) `int sd_bus_message_set_sender(sd_bus_message *m, const char *sender);`
+  - `sd_bus_message_append` (function, line 223) `int sd_bus_message_append(sd_bus_message *m, const char *types, ...);`
+  - `sd_bus_message_appendv` (function, line 225) `int sd_bus_message_appendv(sd_bus_message *m, const char *types, va_list ap);`
+  - `sd_bus_message_append_basic` (function, line 226) `int sd_bus_message_append_basic(sd_bus_message *m, char type, const void *p);`
+  - `sd_bus_message_append_array` (function, line 227) `int sd_bus_message_append_array(sd_bus_message *m, char type, const void *ptr, size_t size);`
+  - `sd_bus_message_append_array_space` (function, line 228) `int sd_bus_message_append_array_space(sd_bus_message *m, char type, size_t size, void **ret);`
+  - `sd_bus_message_append_array_iovec` (function, line 229) `int sd_bus_message_append_array_iovec(sd_bus_message *m, char type, const struct iovec *iov, unsigned n);`
+  - `sd_bus_message_append_array_memfd` (function, line 230) `int sd_bus_message_append_array_memfd(sd_bus_message *m, char type, int memfd, uint64_t offset, uint64_t size);`
+  - `sd_bus_message_append_string_space` (function, line 231) `int sd_bus_message_append_string_space(sd_bus_message *m, size_t size, char **ret);`
+  - `sd_bus_message_append_string_iovec` (function, line 232) `int sd_bus_message_append_string_iovec(sd_bus_message *m, const struct iovec *iov, unsigned n);`
+  - `sd_bus_message_append_string_memfd` (function, line 233) `int sd_bus_message_append_string_memfd(sd_bus_message *m, int memfd, uint64_t offset, uint64_t size);`
+  - `sd_bus_message_append_strv` (function, line 234) `int sd_bus_message_append_strv(sd_bus_message *m, char **l);`
+  - `sd_bus_message_open_container` (function, line 235) `int sd_bus_message_open_container(sd_bus_message *m, char type, const char *contents);`
+  - `sd_bus_message_close_container` (function, line 236) `int sd_bus_message_close_container(sd_bus_message *m);`
+  - `sd_bus_message_copy` (function, line 237) `int sd_bus_message_copy(sd_bus_message *m, sd_bus_message *source, int all);`
+  - `sd_bus_message_read` (function, line 238) `int sd_bus_message_read(sd_bus_message *m, const char *types, ...);`
+  - `sd_bus_message_readv` (function, line 240) `int sd_bus_message_readv(sd_bus_message *m, const char *types, va_list ap);`
+  - `sd_bus_message_read_basic` (function, line 241) `int sd_bus_message_read_basic(sd_bus_message *m, char type, void *ret);`
+  - `sd_bus_message_read_array` (function, line 242) `int sd_bus_message_read_array(sd_bus_message *m, char type, const void **ret_ptr, size_t *ret_size);`
+  - `sd_bus_message_read_strv` (function, line 243) `int sd_bus_message_read_strv(sd_bus_message *m, char ***ret);`
+  - `sd_bus_message_read_strv_extend` (function, line 244) `int sd_bus_message_read_strv_extend(sd_bus_message *m, char ***l);`
+  - `sd_bus_message_skip` (function, line 245) `int sd_bus_message_skip(sd_bus_message *m, const char *types);`
+  - `sd_bus_message_enter_container` (function, line 246) `int sd_bus_message_enter_container(sd_bus_message *m, char type, const char *contents);`
+  - `sd_bus_message_exit_container` (function, line 247) `int sd_bus_message_exit_container(sd_bus_message *m);`
+  - `sd_bus_message_peek_type` (function, line 248) `int sd_bus_message_peek_type(sd_bus_message *m, char *ret_type, const char **ret_contents);`
+  - `sd_bus_message_verify_type` (function, line 249) `int sd_bus_message_verify_type(sd_bus_message *m, char type, const char *contents);`
+  - `sd_bus_message_at_end` (function, line 250) `int sd_bus_message_at_end(sd_bus_message *m, int complete);`
+  - `sd_bus_message_rewind` (function, line 251) `int sd_bus_message_rewind(sd_bus_message *m, int complete);`
+  - `sd_bus_message_sensitive` (function, line 252) `int sd_bus_message_sensitive(sd_bus_message *m);`
+  - `sd_bus_message_dump` (function, line 253) `int sd_bus_message_dump(sd_bus_message *m, FILE *f, uint64_t flags);`
+  - `sd_bus_message_dump_json` (function, line 255) `int sd_bus_message_dump_json(sd_bus_message *m, uint64_t flags, sd_json_variant **ret);`
+  - `sd_bus_get_unique_name` (function, line 258) `int sd_bus_get_unique_name(sd_bus *bus, const char **unique);`
+  - `sd_bus_request_name` (function, line 260) `int sd_bus_request_name(sd_bus *bus, const char *name, uint64_t flags);`
+  - `sd_bus_request_name_async` (function, line 261) `int sd_bus_request_name_async(sd_bus *bus, sd_bus_slot **ret_slot, const char *name, uint64_t flags, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_release_name` (function, line 262) `int sd_bus_release_name(sd_bus *bus, const char *name);`
+  - `sd_bus_release_name_async` (function, line 263) `int sd_bus_release_name_async(sd_bus *bus, sd_bus_slot **ret_slot, const char *name, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_list_names` (function, line 264) `int sd_bus_list_names(sd_bus *bus, char ***ret_acquired, char ***ret_activatable);`
+  - `sd_bus_get_name_creds` (function, line 265) `int sd_bus_get_name_creds(sd_bus *bus, const char *name, uint64_t mask, sd_bus_creds **ret);`
+  - `sd_bus_get_name_machine_id` (function, line 266) `int sd_bus_get_name_machine_id(sd_bus *bus, const char *name, sd_id128_t *ret);`
+  - `sd_bus_message_send` (function, line 269) `int sd_bus_message_send(sd_bus_message *m);`
+  - `sd_bus_call_methodv` (function, line 271) `int sd_bus_call_methodv(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, sd_bus_message **ret_reply, const char *types, va`
+  - `sd_bus_call_method` (function, line 272) `int sd_bus_call_method(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, sd_bus_message **ret_reply, const char *types, ...`
+  - `sd_bus_call_method_asyncv` (function, line 273) `int sd_bus_call_method_asyncv(sd_bus *bus, sd_bus_slot **ret_slot, const char *destination, const char *path, const char *interface, const char *member, sd_bus_message_handler_t callback, void *userda`
+  - `sd_bus_call_method_async` (function, line 274) `int sd_bus_call_method_async(sd_bus *bus, sd_bus_slot **ret_slot, const char *destination, const char *path, const char *interface, const char *member, sd_bus_message_handler_t callback, void *userdat`
+  - `sd_bus_get_property` (function, line 275) `int sd_bus_get_property(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, sd_bus_message **ret_reply, const char *type);`
+  - `sd_bus_get_property_trivial` (function, line 276) `int sd_bus_get_property_trivial(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, char type, void *ret);`
+  - `sd_bus_get_property_string` (function, line 277) `int sd_bus_get_property_string(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, char **ret);`
+  - `sd_bus_get_property_strv` (function, line 278) `int sd_bus_get_property_strv(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, char ***ret);`
+  - `sd_bus_set_propertyv` (function, line 279) `int sd_bus_set_propertyv(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, const char *type, va_list ap);`
+  - `sd_bus_set_property` (function, line 280) `int sd_bus_set_property(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, sd_bus_error *reterr_error, const char *type, ...);`
+  - `sd_bus_reply_method_returnv` (function, line 281) `int sd_bus_reply_method_returnv(sd_bus_message *call, const char *types, va_list ap);`
+  - `sd_bus_reply_method_return` (function, line 283) `int sd_bus_reply_method_return(sd_bus_message *call, const char *types, ...);`
+  - `sd_bus_reply_method_error` (function, line 284) `int sd_bus_reply_method_error(sd_bus_message *call, const sd_bus_error *e);`
+  - `sd_bus_reply_method_errorfv` (function, line 285) `int sd_bus_reply_method_errorfv(sd_bus_message *call, const char *name, const char *format, va_list ap) _sd_printf_(3, 0);`
+  - `sd_bus_reply_method_errorf` (function, line 286) `int sd_bus_reply_method_errorf(sd_bus_message *call, const char *name, const char *format, ...) _sd_printf_(3, 4);`
+  - `sd_bus_reply_method_errno` (function, line 287) `int sd_bus_reply_method_errno(sd_bus_message *call, int error, const sd_bus_error *e);`
+  - `sd_bus_reply_method_errnofv` (function, line 288) `int sd_bus_reply_method_errnofv(sd_bus_message *call, int error, const char *format, va_list ap) _sd_printf_(3, 0);`
+  - `sd_bus_reply_method_errnof` (function, line 289) `int sd_bus_reply_method_errnof(sd_bus_message *call, int error, const char *format, ...) _sd_printf_(3, 4);`
+  - `sd_bus_emit_signalv` (function, line 290) `int sd_bus_emit_signalv(sd_bus *bus, const char *path, const char *interface, const char *member, const char *types, va_list ap);`
+  - `sd_bus_emit_signal` (function, line 292) `int sd_bus_emit_signal(sd_bus *bus, const char *path, const char *interface, const char *member, const char *types, ...);`
+  - `sd_bus_emit_signal_tov` (function, line 293) `int sd_bus_emit_signal_tov(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, const char *types, va_list ap);`
+  - `sd_bus_emit_signal_to` (function, line 294) `int sd_bus_emit_signal_to(sd_bus *bus, const char *destination, const char *path, const char *interface, const char *member, const char *types, ...);`
+  - `sd_bus_emit_properties_changed_strv` (function, line 295) `int sd_bus_emit_properties_changed_strv(sd_bus *bus, const char *path, const char *interface, char **names);`
+  - `sd_bus_emit_object_added` (function, line 298) `int sd_bus_emit_object_added(sd_bus *bus, const char *path);`
+  - `sd_bus_emit_object_removed` (function, line 300) `int sd_bus_emit_object_removed(sd_bus *bus, const char *path);`
+  - `sd_bus_emit_interfaces_added_strv` (function, line 301) `int sd_bus_emit_interfaces_added_strv(sd_bus *bus, const char *path, char **interfaces);`
+  - `sd_bus_emit_interfaces_removed_strv` (function, line 303) `int sd_bus_emit_interfaces_removed_strv(sd_bus *bus, const char *path, char **interfaces);`
+  - `sd_bus_query_sender_creds` (function, line 305) `int sd_bus_query_sender_creds(sd_bus_message *m, uint64_t mask, sd_bus_creds **ret);`
+  - `sd_bus_query_sender_privilege` (function, line 307) `int sd_bus_query_sender_privilege(sd_bus_message *m, int capability);`
+  - `sd_bus_match_signal` (function, line 308) `int sd_bus_match_signal(sd_bus *bus, sd_bus_slot **ret, const char *sender, const char *path, const char *interface, const char *member, sd_bus_message_handler_t callback, void *userdata);`
+  - `sd_bus_match_signal_async` (function, line 310) `int sd_bus_match_signal_async(sd_bus *bus, sd_bus_slot **ret, const char *sender, const char *path, const char *interface, const char *member, sd_bus_message_handler_t match_callback, sd_bus_message_h`
+  - `sd_bus_creds_new_from_pid` (function, line 313) `int sd_bus_creds_new_from_pid(sd_bus_creds **ret, pid_t pid, uint64_t creds_mask);`
+  - `sd_bus_creds_new_from_pidfd` (function, line 315) `int sd_bus_creds_new_from_pidfd(sd_bus_creds **ret, int pidfd, uint64_t creds_mask);`
+  - `sd_bus_creds_get_mask` (function, line 317) `uint64_t sd_bus_creds_get_mask(const sd_bus_creds *c);`
+  - `sd_bus_creds_get_augmented_mask` (function, line 318) `uint64_t sd_bus_creds_get_augmented_mask(const sd_bus_creds *c);`
+  - `sd_bus_creds_get_pid` (function, line 319) `int sd_bus_creds_get_pid(sd_bus_creds *c, pid_t *ret);`
+  - `sd_bus_creds_get_pidfd_dup` (function, line 321) `int sd_bus_creds_get_pidfd_dup(sd_bus_creds *c, int *ret);`
+  - `sd_bus_creds_get_ppid` (function, line 322) `int sd_bus_creds_get_ppid(sd_bus_creds *c, pid_t *ret);`
+  - `sd_bus_creds_get_tid` (function, line 323) `int sd_bus_creds_get_tid(sd_bus_creds *c, pid_t *ret);`
+  - `sd_bus_creds_get_uid` (function, line 324) `int sd_bus_creds_get_uid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_get_euid` (function, line 325) `int sd_bus_creds_get_euid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_get_suid` (function, line 326) `int sd_bus_creds_get_suid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_get_fsuid` (function, line 327) `int sd_bus_creds_get_fsuid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_get_gid` (function, line 328) `int sd_bus_creds_get_gid(sd_bus_creds *c, gid_t *ret);`
+  - `sd_bus_creds_get_egid` (function, line 329) `int sd_bus_creds_get_egid(sd_bus_creds *c, gid_t *ret);`
+  - `sd_bus_creds_get_sgid` (function, line 330) `int sd_bus_creds_get_sgid(sd_bus_creds *c, gid_t *ret);`
+  - `sd_bus_creds_get_fsgid` (function, line 331) `int sd_bus_creds_get_fsgid(sd_bus_creds *c, gid_t *ret);`
+  - `sd_bus_creds_get_supplementary_gids` (function, line 332) `int sd_bus_creds_get_supplementary_gids(sd_bus_creds *c, const gid_t **ret);`
+  - `sd_bus_creds_get_comm` (function, line 333) `int sd_bus_creds_get_comm(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_tid_comm` (function, line 334) `int sd_bus_creds_get_tid_comm(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_exe` (function, line 335) `int sd_bus_creds_get_exe(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_cmdline` (function, line 336) `int sd_bus_creds_get_cmdline(sd_bus_creds *c, char ***ret);`
+  - `sd_bus_creds_get_cgroup` (function, line 337) `int sd_bus_creds_get_cgroup(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_unit` (function, line 338) `int sd_bus_creds_get_unit(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_slice` (function, line 339) `int sd_bus_creds_get_slice(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_user_unit` (function, line 340) `int sd_bus_creds_get_user_unit(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_user_slice` (function, line 341) `int sd_bus_creds_get_user_slice(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_session` (function, line 342) `int sd_bus_creds_get_session(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_owner_uid` (function, line 343) `int sd_bus_creds_get_owner_uid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_has_effective_cap` (function, line 344) `int sd_bus_creds_has_effective_cap(sd_bus_creds *c, int capability);`
+  - `sd_bus_creds_has_permitted_cap` (function, line 345) `int sd_bus_creds_has_permitted_cap(sd_bus_creds *c, int capability);`
+  - `sd_bus_creds_has_inheritable_cap` (function, line 346) `int sd_bus_creds_has_inheritable_cap(sd_bus_creds *c, int capability);`
+  - `sd_bus_creds_has_bounding_cap` (function, line 347) `int sd_bus_creds_has_bounding_cap(sd_bus_creds *c, int capability);`
+  - `sd_bus_creds_get_selinux_context` (function, line 348) `int sd_bus_creds_get_selinux_context(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_audit_session_id` (function, line 349) `int sd_bus_creds_get_audit_session_id(sd_bus_creds *c, uint32_t *ret);`
+  - `sd_bus_creds_get_audit_login_uid` (function, line 350) `int sd_bus_creds_get_audit_login_uid(sd_bus_creds *c, uid_t *ret);`
+  - `sd_bus_creds_get_tty` (function, line 351) `int sd_bus_creds_get_tty(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_unique_name` (function, line 352) `int sd_bus_creds_get_unique_name(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_creds_get_well_known_names` (function, line 353) `int sd_bus_creds_get_well_known_names(sd_bus_creds *c, char ***ret);`
+  - `sd_bus_creds_get_description` (function, line 354) `int sd_bus_creds_get_description(sd_bus_creds *c, const char **ret);`
+  - `sd_bus_error_free` (function, line 360) `void sd_bus_error_free(sd_bus_error *e);`
+  - `sd_bus_error_set` (function, line 362) `int sd_bus_error_set(sd_bus_error *e, const char *name, const char *message);`
+  - `sd_bus_error_setf` (function, line 363) `int sd_bus_error_setf(sd_bus_error *e, const char *name, const char *format, ...) _sd_printf_(3, 4);`
+  - `sd_bus_error_setfv` (function, line 364) `int sd_bus_error_setfv(sd_bus_error *e, const char *name, const char *format, va_list ap) _sd_printf_(3,0);`
+  - `sd_bus_error_set_const` (function, line 365) `int sd_bus_error_set_const(sd_bus_error *e, const char *name, const char *message);`
+  - `sd_bus_error_set_errno` (function, line 367) `int sd_bus_error_set_errno(sd_bus_error *e, int error);`
+  - `sd_bus_error_set_errnof` (function, line 368) `int sd_bus_error_set_errnof(sd_bus_error *e, int error, const char *format, ...) _sd_printf_(3, 4);`
+  - `sd_bus_error_set_errnofv` (function, line 369) `int sd_bus_error_set_errnofv(sd_bus_error *e, int error, const char *format, va_list ap) _sd_printf_(3,0);`
+  - `sd_bus_error_get_errno` (function, line 370) `int sd_bus_error_get_errno(const sd_bus_error *e);`
+  - `sd_bus_error_copy` (function, line 371) `int sd_bus_error_copy(sd_bus_error *dest, const sd_bus_error *e);`
+  - `sd_bus_error_move` (function, line 372) `int sd_bus_error_move(sd_bus_error *dest, sd_bus_error *e);`
+  - `sd_bus_error_is_set` (function, line 373) `_sd_pure_ int sd_bus_error_is_set(const sd_bus_error *e);`
+  - `sd_bus_error_has_name` (function, line 374) `_sd_pure_ int sd_bus_error_has_name(const sd_bus_error *e, const char *name);`
+  - `sd_bus_error_add_map` (function, line 388) `int sd_bus_error_add_map(const sd_bus_error_map *map);`
+  - `sd_bus_path_encode` (function, line 406) `int sd_bus_path_encode(const char *prefix, const char *external_id, char **ret);`
+  - `sd_bus_path_encode_many` (function, line 408) `int sd_bus_path_encode_many(char **ret, const char *path_template, ...);`
+  - `sd_bus_path_decode` (function, line 409) `int sd_bus_path_decode(const char *path, const char *prefix, char **ret);`
+  - `sd_bus_path_decode_many` (function, line 410) `int sd_bus_path_decode_many(const char *path, const char *path_template, ...);`
+  - `sd_bus_track_new` (function, line 413) `int sd_bus_track_new(sd_bus *bus, sd_bus_track **ret, sd_bus_track_handler_t handler, void *userdata);`
+  - `sd_bus_track_get_bus` (function, line 416) `sd_bus* sd_bus_track_get_bus(sd_bus_track *track);`
+  - `sd_bus_track_get_userdata` (function, line 418) `void* sd_bus_track_get_userdata(sd_bus_track *track);`
+  - `sd_bus_track_set_userdata` (function, line 419) `void* sd_bus_track_set_userdata(sd_bus_track *track, void *userdata);`
+  - `sd_bus_track_add_sender` (function, line 420) `int sd_bus_track_add_sender(sd_bus_track *track, sd_bus_message *m);`
+  - `sd_bus_track_remove_sender` (function, line 422) `int sd_bus_track_remove_sender(sd_bus_track *track, sd_bus_message *m);`
+  - `sd_bus_track_add_name` (function, line 423) `int sd_bus_track_add_name(sd_bus_track *track, const char *name);`
+  - `sd_bus_track_remove_name` (function, line 424) `int sd_bus_track_remove_name(sd_bus_track *track, const char *name);`
+  - `sd_bus_track_set_recursive` (function, line 425) `int sd_bus_track_set_recursive(sd_bus_track *track, int b);`
+  - `sd_bus_track_get_recursive` (function, line 427) `int sd_bus_track_get_recursive(sd_bus_track *track);`
+  - `sd_bus_track_count` (function, line 428) `unsigned sd_bus_track_count(sd_bus_track *track);`
+  - `sd_bus_track_count_sender` (function, line 430) `int sd_bus_track_count_sender(sd_bus_track *track, sd_bus_message *m);`
+  - `sd_bus_track_count_name` (function, line 431) `int sd_bus_track_count_name(sd_bus_track *track, const char *name);`
+  - `sd_bus_track_contains` (function, line 432) `const char* sd_bus_track_contains(sd_bus_track *track, const char *name);`
+  - `sd_bus_track_first` (function, line 434) `const char* sd_bus_track_first(sd_bus_track *track);`
+  - `sd_bus_track_next` (function, line 435) `const char* sd_bus_track_next(sd_bus_track *track);`
+  - `sd_bus_track_set_destroy_callback` (function, line 436) `int sd_bus_track_set_destroy_callback(sd_bus_track *track, sd_bus_destroy_t callback);`
+  - `sd_bus_track_get_destroy_callback` (function, line 438) `int sd_bus_track_get_destroy_callback(sd_bus_track *track, sd_bus_destroy_t *ret);`
+  - `foosdbushfoo` (macro, line 3) `#define foosdbushfoo`
+  - `SD_BUS_ERROR_MAKE_CONST` (macro, line 357) `#define SD_BUS_ERROR_MAKE_CONST(name, message)`
+  - `SD_BUS_ERROR_NULL` (macro, line 359) `#define SD_BUS_ERROR_NULL`
+  - `sd_bus_error_has_names` (macro, line 376) `#define sd_bus_error_has_names(e, ...)`
+  - `SD_BUS_ERROR_MAP` (macro, line 377) `#define SD_BUS_ERROR_MAP(_name, _code)`
+  - `SD_BUS_ERROR_MAP_END` (macro, line 383) `#define SD_BUS_ERROR_MAP_END`
+  - `SD_BUS_MESSAGE_APPEND_ID128` (macro, line 392) `#define SD_BUS_MESSAGE_APPEND_ID128(x)`
+  - `SD_BUS_MESSAGE_READ_ID128` (macro, line 398) `#define SD_BUS_MESSAGE_READ_ID128(x)`
+- Depends on: `src/include/musl/stdio.h`, `src/systemd/_sd-common.h`, `src/systemd/sd-bus-protocol.h`, `src/systemd/sd-bus-vtable.h`, `src/systemd/sd-event.h`, `src/systemd/sd-id128.h`, `src/systemd/sd-json.h`
+- Imported by: `man/logcontrol-example.c`, `man/print-unit-path-call-method.c`, `man/print-unit-path.c`, `man/sd-bus-container-append.c`, `man/sd-bus-container-read.c`, `man/sd_bus_error-example.c`, `man/sd_bus_service_reconnect.c`, `man/send-unit-files-changed.c`, `man/vtable-example.c`, `src/analyze/analyze-blame.c`, `src/analyze/analyze-critical-chain.c`, `src/analyze/analyze-dot.c`, `src/analyze/analyze-dump.c`, `src/analyze/analyze-fdstore.c`, `src/analyze/analyze-log-control.c`, `src/analyze/analyze-malloc.c`, `src/analyze/analyze-plot.c`, `src/analyze/analyze-security.c`, `src/analyze/analyze-service-watchdogs.c`, `src/analyze/analyze-time-data.c`, `src/analyze/analyze-time.c`, `src/analyze/analyze-unit-gdb.c`, `src/analyze/analyze-unit-shell.c`, `src/analyze/analyze-verify-util.c`, `src/analyze/analyze.c`, `src/bless-boot/boot-check-no-failures.c`, `src/busctl/busctl.c`, `src/cgls/cgls.c`, `src/core/automount.c`, `src/core/cgroup.c`, `src/core/dbus-job.c`, `src/core/dbus-unit.c`, `src/core/dbus-util.h`, `src/core/dbus.c`, `src/core/device.c`, `src/core/job.c`, `src/core/load-fragment.c`, `src/core/main.c`, `src/core/manager-dump.c`, `src/core/manager.c`, `src/core/path.c`, `src/core/scope.c`, `src/core/selinux-access.c`, `src/core/service.c`, `src/core/socket.c`, `src/core/timer.c`, `src/core/transaction.c`, `src/core/unit-serialize.c`, `src/core/unit.c`, `src/core/varlink-common.c`, `src/core/varlink-manager.c`, `src/coredump/coredump-submit.c`, `src/coredump/coredumpctl.c`, `src/firstboot/firstboot.c`, `src/fsck/fsck.c`, `src/fstab-generator/fstab-generator.c`, `src/home/home-util.c`, `src/home/homectl.c`, `src/home/homed-bus.c`, `src/home/homed-home-bus.c`, `src/home/homed-home.c`, `src/home/homed-manager-bus.c`, `src/home/homed-manager.c`, `src/home/homed-operation.c`, `src/home/pam_systemd_home.c`, `src/home/test-homed-regression-31896.c`, `src/home/user-record-password-quality.c`, `src/home/user-record-util.c`, `src/hostname/hostnamectl.c`, `src/hostname/hostnamed.c`, `src/import/importctl.c`, `src/import/importd.c`, `src/journal-remote/journal-gatewayd.c`, `src/libsystemd/sd-bus/bus-common-errors.c`, `src/libsystemd/sd-bus/bus-control.c`, `src/libsystemd/sd-bus/bus-convenience.c`, `src/libsystemd/sd-bus/bus-creds.c`, `src/libsystemd/sd-bus/bus-dump-json.c`, `src/libsystemd/sd-bus/bus-dump.c`, `src/libsystemd/sd-bus/bus-error.c`, `src/libsystemd/sd-bus/bus-internal.c`, `src/libsystemd/sd-bus/bus-match.c`, `src/libsystemd/sd-bus/bus-message.c`, `src/libsystemd/sd-bus/bus-objects.c`, `src/libsystemd/sd-bus/bus-slot.c`, `src/libsystemd/sd-bus/bus-socket.c`, `src/libsystemd/sd-bus/bus-track.c`, `src/libsystemd/sd-bus/bus-type.c`, `src/libsystemd/sd-bus/fuzz-bus-match.c`, `src/libsystemd/sd-bus/fuzz-bus-message.c`, `src/libsystemd/sd-bus/sd-bus.c`, `src/libsystemd/sd-bus/test-bus-address.c`, `src/libsystemd/sd-bus/test-bus-benchmark.c`, `src/libsystemd/sd-bus/test-bus-chat.c`, `src/libsystemd/sd-bus/test-bus-cleanup.c`, `src/libsystemd/sd-bus/test-bus-creds.c`, `src/libsystemd/sd-bus/test-bus-error.c`, `src/libsystemd/sd-bus/test-bus-marshal.c`, `src/libsystemd/sd-bus/test-bus-match.c`, `src/libsystemd/sd-bus/test-bus-objects.c`, `src/libsystemd/sd-bus/test-bus-peersockaddr.c`, `src/libsystemd/sd-bus/test-bus-queue-ref-cycle.c`, `src/libsystemd/sd-bus/test-bus-server.c`, `src/libsystemd/sd-bus/test-bus-track.c`, `src/libsystemd/sd-bus/test-bus-vtable.c`, `src/libsystemd/sd-bus/test-bus-watch-bind.c`, `src/locale/localectl.c`, `src/locale/localed-util.c`, `src/locale/localed.c`, `src/login/inhibit.c`, `src/login/loginctl.c`, `src/login/logind-action.c`, `src/login/logind-brightness.c`, `src/login/logind-core.c`, `src/login/logind-dbus.c`, `src/login/logind-seat-dbus.c`, `src/login/logind-session-dbus.c`, `src/login/logind-session-device.c`, `src/login/logind-session.c`, `src/login/logind-user-dbus.c`, `src/login/logind-user.c`, `src/login/logind-varlink.c`, `src/login/logind.c`, `src/login/pam_systemd.c`, `src/login/test-inhibit.c`, `src/login/test-session-properties.c`, `src/login/user-runtime-dir.c`, `src/machine/image-dbus.c`, `src/machine/image.c`, `src/machine/machine-dbus.c`, `src/machine/machine.c`, `src/machine/machinectl.c`, `src/machine/machined-dbus.c`, `src/machine/machined.c`, `src/machine/operation.c`, `src/mount/mount-tool.c`, `src/mute-console/mute-console.c`, `src/network/networkd-dhcp-common.c`, `src/network/networkd-dhcp-server-bus.c`, `src/network/networkd-dhcp4-bus.c`, `src/network/networkd-dhcp6-bus.c`, `src/network/networkd-link-bus.c`, `src/network/networkd-link.c`, `src/network/networkd-manager-bus.c`, `src/network/networkd-manager.c`, `src/network/networkd-network-bus.c`, `src/nspawn/nspawn-oci.c`, `src/nspawn/nspawn-register.c`, `src/nspawn/nspawn-settings.c`, `src/nspawn/nspawn.c`, `src/nss-mymachines/nss-mymachines.c`, `src/oom/oomctl.c`, `src/oom/oomd-manager-bus.c`, `src/oom/oomd-manager.c`, `src/oom/oomd-util.c`, `src/oom/test-oomd-util.c`, `src/portable/portable.c`, `src/portable/portablectl.c`, `src/portable/portabled-bus.c`, `src/portable/portabled-image-bus.c`, `src/portable/portabled-operation.c`, `src/portable/portabled.c`, `src/resolve/resolvectl.c`, `src/resolve/resolved-bus.c`, `src/resolve/resolved-dns-delegate-bus.c`, `src/resolve/resolved-dns-query.c`, `src/resolve/resolved-dnssd-bus.c`, `src/resolve/resolved-dnssd.c`, `src/resolve/resolved-link-bus.c`, `src/resolve/resolved-manager.c`, `src/resolve/test-dnssec-complex.c`, `src/run/run.c`, `src/shared/bus-get-properties.c`, `src/shared/bus-get-properties.h`, `src/shared/bus-locator.c`, `src/shared/bus-log-control-api.c`, `src/shared/bus-map-properties.c`, `src/shared/bus-message-util.c`, `src/shared/bus-object.c`, `src/shared/bus-polkit.c`, `src/shared/bus-print-properties.c`, `src/shared/bus-unit-procs.c`, `src/shared/bus-unit-util.c`, `src/shared/bus-util.c`, `src/shared/bus-util.h`, `src/shared/bus-wait-for-jobs.c`, `src/shared/bus-wait-for-units.c`, `src/shared/cgroup-show.c`, `src/shared/journal-util.c`, `src/shared/pam-util.c`, `src/shared/tests.c`, `src/shared/verb-log-control.c`, `src/sleep/sleep.c`, `src/stdio-bridge/stdio-bridge.c`, `src/sulogin-shell/sulogin-shell.c`, `src/systemctl/systemctl-add-dependency.c`, `src/systemctl/systemctl-cancel-job.c`, `src/systemctl/systemctl-clean-or-freeze.c`, `src/systemctl/systemctl-daemon-reload.c`, `src/systemctl/systemctl-enable.c`, `src/systemctl/systemctl-is-active.c`, `src/systemctl/systemctl-is-enabled.c`, `src/systemctl/systemctl-is-system-running.c`, `src/systemctl/systemctl-kill.c`, `src/systemctl/systemctl-list-jobs.c`, `src/systemctl/systemctl-list-machines.c`, `src/systemctl/systemctl-list-unit-files.c`, `src/systemctl/systemctl-list-units.c`, `src/systemctl/systemctl-log-setting.c`, `src/systemctl/systemctl-logind.c`, `src/systemctl/systemctl-mount.c`, `src/systemctl/systemctl-preset-all.c`, `src/systemctl/systemctl-reset-failed.c`, `src/systemctl/systemctl-service-watchdogs.c`, `src/systemctl/systemctl-set-default.c`, `src/systemctl/systemctl-set-environment.c`, `src/systemctl/systemctl-set-property.c`, `src/systemctl/systemctl-show.c`, `src/systemctl/systemctl-start-special.c`, `src/systemctl/systemctl-start-unit.c`, `src/systemctl/systemctl-switch-root.c`, `src/systemctl/systemctl-trivial-method.c`, `src/systemctl/systemctl-util.c`, `src/sysupdate/sysupdate-util.c`, `src/sysupdate/sysupdated.c`, `src/sysupdate/updatectl.c`, `src/test/test-bus-unit-util.c`, `src/test/test-bus-util.c`, `src/test/test-engine.c`, `src/test/test-mempress.c`, `src/timedate/timedatectl.c`, `src/timedate/timedated.c`, `src/timesync/timesyncd-bus.c`, `src/timesync/timesyncd-manager.c`, `src/udev/udevadm-settle.c`, `src/udev/udevadm-util.c`, `src/update-utmp/update-utmp.c`, `src/vmspawn/vmspawn-register.c`, `src/vmspawn/vmspawn-scope.c`, `src/vmspawn/vmspawn.c`
+
+## src/systemd/sd-daemon.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_notifyf` (function, line 262) `sd_notifyf(0, "STATUS=Failed to start up: %s\n"
+                   "ERRNO=%i",
+                  ...`
+  - `fprintf` (function, line 38) `Log levels for usage on stderr: fprintf(stderr, SD_NOTICE "Hello World!\n");`
+  - `printk` (function, line 41) `This is similar to printk() usage in the kernel. */ #define SD_EMERG "<0>" /* system is unusable */ #define SD_ALERT "<1>" /* action must be taken immediately */ #define SD_CRIT "<2>" /* critical cond`
+  - `sd_listen_fds_with_names` (function, line 72) `int sd_listen_fds_with_names(int unset_environment, char ***names);`
+  - `sd_is_fifo` (function, line 82) `See sd_is_fifo(3) for more information. */ int sd_is_fifo(int fd, const char *path);`
+  - `sd_is_special` (function, line 94) `See sd_is_special(3) for more information. */ int sd_is_special(int fd, const char *path);`
+  - `family` (function, line 101) `the file descriptor is a socket of the specified family (AF_INET, ...) and type (SOCK_DGRAM, SOCK_STREAM, ...), 0 otherwise. If family is 0 a socket family check will not be done. If type is 0 a socke`
+  - `sd_is_socket` (function, line 122) `listening flag is used the same way as in sd_is_socket(). Returns a negative errno style error code on failure. See sd_is_socket_inet(3) for more information. */ int sd_is_socket_inet(int fd, int fami`
+  - `type` (function, line 131) `file descriptor is an Internet socket of the specified type (SOCK_DGRAM, SOCK_STREAM, ...), and if the address of the socket is the same as the address specified by addr. The listening flag is used th`
+  - `sd_is_mq` (function, line 162) `See sd_is_mq(3) for more information. */ int sd_is_mq(int fd, const char *path);`
+  - `finished` (function, line 176) `is finished (only relevant for services of Type=notify). The passed argument is a boolean "1" or "0". Since there is little value in signaling non-readiness the only value daemons should send is "READ`
+  - `sd_notify` (function, line 251) `Similar to sd_notify() but takes a format string. Example 1: A daemon could send the following after initialization: sd_notifyf(0, "READY=1\n" "STATUS=Processing requests...\n" "MAINPID=%lu", (unsigne`
+  - `sd_pid_notify` (function, line 285) `Similar to sd_pid_notify(), but also passes the specified fd array to the service manager for storage. This is particularly useful for FDSTORE=1 messages. */ int sd_pid_notify_with_fds(pid_t pid, int `
+  - `sd_pid_notifyf` (function, line 292) `Combination of sd_pid_notifyf() and sd_pid_notify_with_fds() */ int sd_pid_notifyf_with_fds(pid_t pid, int unset_environment, const int *fds, size_t n_fds, const char *format, ...) _sd_printf_(5,6);`
+  - `ppoll` (function, line 300) `will be passed to ppoll(2), hence the behaviour will be similar to ppoll(2). This function can be called after sending a status message to systemd, if one needs to synchronize against reception of the`
+  - `sd_notify_barrier` (function, line 310) `Just like sd_notify_barrier() but also takes a PID to send the barrier message from. */ int sd_pid_notify_barrier(pid_t pid, int unset_environment, uint64_t timeout);`
+  - `sd_pidfd_get_inode_id` (function, line 313) `int sd_pidfd_get_inode_id(int pidfd, uint64_t *ret);`
+  - `sd_booted` (function, line 324) `See sd_booted(3) for more information. */ int sd_booted(void);`
+  - `foosddaemonhfoo` (macro, line 3) `#define foosddaemonhfoo`
+  - `SD_EMERG` (macro, line 44) `#define SD_EMERG`
+  - `SD_ALERT` (macro, line 45) `#define SD_ALERT`
+  - `SD_CRIT` (macro, line 46) `#define SD_CRIT`
+  - `SD_ERR` (macro, line 47) `#define SD_ERR`
+  - `SD_WARNING` (macro, line 48) `#define SD_WARNING`
+  - `SD_NOTICE` (macro, line 49) `#define SD_NOTICE`
+  - `SD_INFO` (macro, line 50) `#define SD_INFO`
+  - `SD_DEBUG` (macro, line 51) `#define SD_DEBUG`
+  - `SD_LISTEN_FDS_START` (macro, line 54) `#define SD_LISTEN_FDS_START`
+- Depends on: `src/include/override/sys/socket.h`, `src/systemd/_sd-common.h`
+- Imported by: `man/journal-stream-fd.c`, `src/busctl/busctl.c`, `src/core/main.c`, `src/core/manager.c`, `src/coredump/coredump.c`, `src/home/homework-luks.c`, `src/home/homework.c`, `src/import/export-raw.c`, `src/import/export-tar.c`, `src/import/import-raw.c`, `src/import/import-tar.c`, `src/import/importd.c`, `src/import/pull-raw.c`, `src/import/pull-tar.c`, `src/journal-remote/journal-gatewayd.c`, `src/journal-remote/journal-remote-main.c`, `src/journal-remote/journal-upload-journal.c`, `src/journal-remote/journal-upload.c`, `src/journal/journalctl-show.c`, `src/journal/journald-manager.c`, `src/libsystemd/sd-bus/bus-socket.c`, `src/libsystemd/sd-daemon/sd-daemon.c`, `src/libsystemd/sd-device/test-sd-device.c`, `src/libsystemd/sd-event/sd-event.c`, `src/libsystemd/sd-varlink/sd-varlink.c`, `src/login/logind.c`, `src/login/pam_systemd.c`, `src/mountfsd/mountfsd-manager.c`, `src/mountfsd/mountwork.c`, `src/network/networkctl-config-file.c`, `src/notify/notify.c`, `src/nspawn/nspawn.c`, `src/nsresourced/nsresourced-manager.c`, `src/nsresourced/nsresourcework.c`, `src/oom/oomd-manager.c`, `src/repart/repart.c`, `src/resolve/resolvectl.c`, `src/resolve/test-resolved-dummy-server.c`, `src/rfkill/rfkill.c`, `src/run/run.c`, `src/shared/bus-util.c`, `src/shared/daemon-util.c`, `src/shared/daemon-util.h`, `src/shared/fdset.c`, `src/shared/hostname-setup.c`, `src/shared/machine-id-setup.c`, `src/shared/main-func.c`, `src/shared/tests.c`, `src/shutdown/shutdown.c`, `src/socket-activate/socket-activate.c`, `src/socket-proxy/socket-proxyd.c`, `src/stdio-bridge/stdio-bridge.c`, `src/systemctl/systemctl-compat-halt.c`, `src/systemctl/systemctl-is-system-running.c`, `src/systemctl/systemctl-util.c`, `src/sysupdate/sysupdate.c`, `src/test/test-blockdev-util.c`, `src/test/test-daemon.c`, `src/test/test-id128.c`, `src/test/test-load-fragment.c`, `src/test/test-notify-recv.c`, `src/test/test-process-util.c`, `src/test/test-unit-name.c`, `src/timesync/timesyncd-manager.c`, `src/udev/udev-manager-ctrl.c`, `src/udev/udev-worker.c`, `src/userdb/userdbd-manager.c`, `src/userdb/userwork.c`, `src/varlinkctl/varlinkctl.c`, `src/vmspawn/vmspawn.c`
+
+## src/systemd/sd-device.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_device` (type_alias, line 28) `typedef struct sd_device sd_device;`
+  - `sd_device_enumerator` (type_alias, line 30) `typedef struct sd_device_enumerator sd_device_enumerator;`
+  - `sd_device_monitor` (type_alias, line 31) `typedef struct sd_device_monitor sd_device_monitor;`
+  - `_SD_ENUM_TYPE_S64` (function, line 32) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_device_action_t)`
+  - `int` (function, line 48) `typedef int (*sd_device_monitor_handler_t)(sd_device_monitor *m, sd_device *device, void *userdata);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 52) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_device);`
+  - `sd_device_new_from_syspath` (function, line 54) `int sd_device_new_from_syspath(sd_device **ret, const char *syspath);`
+  - `sd_device_new_from_devnum` (function, line 56) `int sd_device_new_from_devnum(sd_device **ret, char type, dev_t devnum);`
+  - `sd_device_new_from_subsystem_sysname` (function, line 57) `int sd_device_new_from_subsystem_sysname(sd_device **ret, const char *subsystem, const char *sysname);`
+  - `sd_device_new_from_device_id` (function, line 58) `int sd_device_new_from_device_id(sd_device **ret, const char *id);`
+  - `sd_device_new_from_stat_rdev` (function, line 59) `int sd_device_new_from_stat_rdev(sd_device **ret, const struct stat *st);`
+  - `sd_device_new_from_devname` (function, line 60) `int sd_device_new_from_devname(sd_device **ret, const char *devname);`
+  - `sd_device_new_from_path` (function, line 61) `int sd_device_new_from_path(sd_device **ret, const char *path);`
+  - `sd_device_new_from_ifname` (function, line 62) `int sd_device_new_from_ifname(sd_device **ret, const char *ifname);`
+  - `sd_device_new_from_ifindex` (function, line 63) `int sd_device_new_from_ifindex(sd_device **ret, int ifindex);`
+  - `sd_device_new_child` (function, line 64) `int sd_device_new_child(sd_device **ret, sd_device *device, const char *suffix);`
+  - `sd_device_get_parent` (function, line 66) `int sd_device_get_parent(sd_device *device, sd_device **ret);`
+  - `sd_device_get_parent_with_subsystem_devtype` (function, line 68) `int sd_device_get_parent_with_subsystem_devtype(sd_device *device, const char *subsystem, const char *devtype, sd_device **ret);`
+  - `sd_device_get_syspath` (function, line 69) `int sd_device_get_syspath(sd_device *device, const char **ret);`
+  - `sd_device_get_subsystem` (function, line 71) `int sd_device_get_subsystem(sd_device *device, const char **ret);`
+  - `sd_device_get_driver_subsystem` (function, line 72) `int sd_device_get_driver_subsystem(sd_device *device, const char **ret);`
+  - `sd_device_get_devtype` (function, line 73) `int sd_device_get_devtype(sd_device *device, const char **ret);`
+  - `sd_device_get_devnum` (function, line 74) `int sd_device_get_devnum(sd_device *device, dev_t *devnum);`
+  - `sd_device_get_ifindex` (function, line 75) `int sd_device_get_ifindex(sd_device *device, int *ifindex);`
+  - `sd_device_get_driver` (function, line 76) `int sd_device_get_driver(sd_device *device, const char **ret);`
+  - `sd_device_get_devpath` (function, line 77) `int sd_device_get_devpath(sd_device *device, const char **ret);`
+  - `sd_device_get_devname` (function, line 78) `int sd_device_get_devname(sd_device *device, const char **ret);`
+  - `sd_device_get_sysname` (function, line 79) `int sd_device_get_sysname(sd_device *device, const char **ret);`
+  - `sd_device_get_sysnum` (function, line 80) `int sd_device_get_sysnum(sd_device *device, const char **ret);`
+  - `sd_device_get_action` (function, line 81) `int sd_device_get_action(sd_device *device, sd_device_action_t *ret);`
+  - `sd_device_get_seqnum` (function, line 82) `int sd_device_get_seqnum(sd_device *device, uint64_t *ret);`
+  - `sd_device_get_diskseq` (function, line 83) `int sd_device_get_diskseq(sd_device *device, uint64_t *ret);`
+  - `sd_device_get_device_id` (function, line 84) `int sd_device_get_device_id(sd_device *device, const char **ret);`
+  - `sd_device_get_is_initialized` (function, line 85) `int sd_device_get_is_initialized(sd_device *device);`
+  - `sd_device_get_usec_initialized` (function, line 87) `int sd_device_get_usec_initialized(sd_device *device, uint64_t *ret);`
+  - `sd_device_get_usec_since_initialized` (function, line 88) `int sd_device_get_usec_since_initialized(sd_device *device, uint64_t *ret);`
+  - `sd_device_get_tag_first` (function, line 89) `const char* sd_device_get_tag_first(sd_device *device);`
+  - `sd_device_get_tag_next` (function, line 91) `const char* sd_device_get_tag_next(sd_device *device);`
+  - `sd_device_get_current_tag_first` (function, line 92) `const char* sd_device_get_current_tag_first(sd_device *device);`
+  - `sd_device_get_current_tag_next` (function, line 93) `const char* sd_device_get_current_tag_next(sd_device *device);`
+  - `sd_device_get_devlink_first` (function, line 94) `const char* sd_device_get_devlink_first(sd_device *device);`
+  - `sd_device_get_devlink_next` (function, line 95) `const char* sd_device_get_devlink_next(sd_device *device);`
+  - `sd_device_get_property_first` (function, line 96) `const char* sd_device_get_property_first(sd_device *device, const char **value);`
+  - `sd_device_get_property_next` (function, line 97) `const char* sd_device_get_property_next(sd_device *device, const char **value);`
+  - `sd_device_get_sysattr_first` (function, line 98) `const char* sd_device_get_sysattr_first(sd_device *device);`
+  - `sd_device_get_sysattr_next` (function, line 99) `const char* sd_device_get_sysattr_next(sd_device *device);`
+  - `sd_device_get_child_first` (function, line 100) `sd_device* sd_device_get_child_first(sd_device *device, const char **ret_suffix);`
+  - `sd_device_get_child_next` (function, line 101) `sd_device* sd_device_get_child_next(sd_device *device, const char **ret_suffix);`
+  - `sd_device_has_tag` (function, line 102) `int sd_device_has_tag(sd_device *device, const char *tag);`
+  - `sd_device_has_current_tag` (function, line 104) `int sd_device_has_current_tag(sd_device *device, const char *tag);`
+  - `sd_device_get_property_value` (function, line 105) `int sd_device_get_property_value(sd_device *device, const char *key, const char **value);`
+  - `sd_device_get_trigger_uuid` (function, line 106) `int sd_device_get_trigger_uuid(sd_device *device, sd_id128_t *ret);`
+  - `sd_device_get_sysattr_value_with_size` (function, line 107) `int sd_device_get_sysattr_value_with_size(sd_device *device, const char *sysattr, const char **ret_value, size_t *ret_size);`
+  - `sd_device_get_sysattr_value` (function, line 108) `int sd_device_get_sysattr_value(sd_device *device, const char *sysattr, const char **ret_value);`
+  - `sd_device_set_sysattr_value` (function, line 109) `int sd_device_set_sysattr_value(sd_device *device, const char *sysattr, const char *value);`
+  - `sd_device_set_sysattr_valuef` (function, line 111) `int sd_device_set_sysattr_valuef(sd_device *device, const char *sysattr, const char *format, ...) _sd_printf_(3, 4);`
+  - `sd_device_trigger` (function, line 112) `int sd_device_trigger(sd_device *device, sd_device_action_t action);`
+  - `sd_device_trigger_with_uuid` (function, line 113) `int sd_device_trigger_with_uuid(sd_device *device, sd_device_action_t action, sd_id128_t *ret_uuid);`
+  - `sd_device_open` (function, line 114) `int sd_device_open(sd_device *device, int flags);`
+  - `sd_device_enumerator_new` (function, line 117) `int sd_device_enumerator_new(sd_device_enumerator **ret);`
+  - `sd_device_enumerator_get_device_first` (function, line 120) `sd_device* sd_device_enumerator_get_device_first(sd_device_enumerator *enumerator);`
+  - `sd_device_enumerator_get_device_next` (function, line 122) `sd_device* sd_device_enumerator_get_device_next(sd_device_enumerator *enumerator);`
+  - `sd_device_enumerator_get_subsystem_first` (function, line 123) `sd_device* sd_device_enumerator_get_subsystem_first(sd_device_enumerator *enumerator);`
+  - `sd_device_enumerator_get_subsystem_next` (function, line 124) `sd_device* sd_device_enumerator_get_subsystem_next(sd_device_enumerator *enumerator);`
+  - `sd_device_enumerator_add_match_subsystem` (function, line 125) `int sd_device_enumerator_add_match_subsystem(sd_device_enumerator *enumerator, const char *subsystem, int match);`
+  - `sd_device_enumerator_add_match_sysattr` (function, line 127) `int sd_device_enumerator_add_match_sysattr(sd_device_enumerator *enumerator, const char *sysattr, const char *value, int match);`
+  - `sd_device_enumerator_add_match_property` (function, line 128) `int sd_device_enumerator_add_match_property(sd_device_enumerator *enumerator, const char *property, const char *value);`
+  - `sd_device_enumerator_add_match_property_required` (function, line 129) `int sd_device_enumerator_add_match_property_required(sd_device_enumerator *enumerator, const char *property, const char *value);`
+  - `sd_device_enumerator_add_match_sysname` (function, line 130) `int sd_device_enumerator_add_match_sysname(sd_device_enumerator *enumerator, const char *sysname);`
+  - `sd_device_enumerator_add_nomatch_sysname` (function, line 131) `int sd_device_enumerator_add_nomatch_sysname(sd_device_enumerator *enumerator, const char *sysname);`
+  - `sd_device_enumerator_add_match_tag` (function, line 132) `int sd_device_enumerator_add_match_tag(sd_device_enumerator *enumerator, const char *tag);`
+  - `sd_device_enumerator_add_match_parent` (function, line 133) `int sd_device_enumerator_add_match_parent(sd_device_enumerator *enumerator, sd_device *parent);`
+  - `sd_device_enumerator_allow_uninitialized` (function, line 134) `int sd_device_enumerator_allow_uninitialized(sd_device_enumerator *enumerator);`
+  - `sd_device_enumerator_add_all_parents` (function, line 135) `int sd_device_enumerator_add_all_parents(sd_device_enumerator *enumerator);`
+  - `sd_device_monitor_new` (function, line 138) `int sd_device_monitor_new(sd_device_monitor **ret);`
+  - `sd_device_monitor_get_fd` (function, line 141) `int sd_device_monitor_get_fd(sd_device_monitor *m);`
+  - `sd_device_monitor_get_events` (function, line 143) `int sd_device_monitor_get_events(sd_device_monitor *m);`
+  - `sd_device_monitor_get_timeout` (function, line 144) `int sd_device_monitor_get_timeout(sd_device_monitor *m, uint64_t *ret);`
+  - `sd_device_monitor_set_receive_buffer_size` (function, line 145) `int sd_device_monitor_set_receive_buffer_size(sd_device_monitor *m, size_t size);`
+  - `sd_device_monitor_attach_event` (function, line 146) `int sd_device_monitor_attach_event(sd_device_monitor *m, sd_event *event);`
+  - `sd_device_monitor_detach_event` (function, line 147) `int sd_device_monitor_detach_event(sd_device_monitor *m);`
+  - `sd_device_monitor_get_event` (function, line 148) `sd_event* sd_device_monitor_get_event(sd_device_monitor *m);`
+  - `sd_device_monitor_get_event_source` (function, line 149) `sd_event_source* sd_device_monitor_get_event_source(sd_device_monitor *m);`
+  - `sd_device_monitor_set_description` (function, line 150) `int sd_device_monitor_set_description(sd_device_monitor *m, const char *description);`
+  - `sd_device_monitor_get_description` (function, line 151) `int sd_device_monitor_get_description(sd_device_monitor *m, const char **ret);`
+  - `sd_device_monitor_is_running` (function, line 152) `int sd_device_monitor_is_running(sd_device_monitor *m);`
+  - `sd_device_monitor_start` (function, line 153) `int sd_device_monitor_start(sd_device_monitor *m, sd_device_monitor_handler_t callback, void *userdata);`
+  - `sd_device_monitor_stop` (function, line 154) `int sd_device_monitor_stop(sd_device_monitor *m);`
+  - `sd_device_monitor_receive` (function, line 155) `int sd_device_monitor_receive(sd_device_monitor *m, sd_device **ret);`
+  - `sd_device_monitor_filter_add_match_subsystem_devtype` (function, line 156) `int sd_device_monitor_filter_add_match_subsystem_devtype(sd_device_monitor *m, const char *subsystem, const char *devtype);`
+  - `sd_device_monitor_filter_add_match_tag` (function, line 158) `int sd_device_monitor_filter_add_match_tag(sd_device_monitor *m, const char *tag);`
+  - `sd_device_monitor_filter_add_match_sysattr` (function, line 159) `int sd_device_monitor_filter_add_match_sysattr(sd_device_monitor *m, const char *sysattr, const char *value, int match);`
+  - `sd_device_monitor_filter_add_match_parent` (function, line 160) `int sd_device_monitor_filter_add_match_parent(sd_device_monitor *m, sd_device *device, int match);`
+  - `sd_device_monitor_filter_update` (function, line 161) `int sd_device_monitor_filter_update(sd_device_monitor *m);`
+  - `sd_device_monitor_filter_remove` (function, line 162) `int sd_device_monitor_filter_remove(sd_device_monitor *m);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 163) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_device, sd_device_unref);`
+  - `foosddevicehfoo` (macro, line 3) `#define foosddevicehfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-event.h`, `src/systemd/sd-id128.h`
+- Imported by: `man/sd_device_enumerator_add_match_parent-example.c`, `man/sd_device_enumerator_new-example.c`, `src/analyze/analyze-chid.c`, `src/backlight/backlight.c`, `src/bootctl/bootctl-install.c`, `src/core/swap.c`, `src/cryptenroll/cryptenroll.c`, `src/cryptsetup/cryptsetup.c`, `src/dissect/dissect.c`, `src/fsck/fsck.c`, `src/home/homework-luks.c`, `src/hostname/hostnamed.c`, `src/journal/journalctl-filter.c`, `src/journal/journald-kmsg.c`, `src/libsystemd/sd-device/device-enumerator.c`, `src/libsystemd/sd-device/device-filter.c`, `src/libsystemd/sd-device/device-internal.h`, `src/libsystemd/sd-device/device-monitor.c`, `src/libsystemd/sd-device/device-private.c`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/libsystemd/sd-device/sd-device.c`, `src/libsystemd/sd-device/test-device-util.c`, `src/libsystemd/sd-device/test-sd-device-monitor.c`, `src/libsystemd/sd-device/test-sd-device-thread.c`, `src/libudev/libudev-device.c`, `src/libudev/libudev-enumerate.c`, `src/libudev/libudev-monitor.c`, `src/login/logind-brightness.c`, `src/login/logind-core.c`, `src/login/logind-dbus.c`, `src/login/logind-session-dbus.c`, `src/login/logind-session-device.c`, `src/login/logind-session.c`, `src/login/logind.c`, `src/login/sysfs-show.c`, `src/mount/mount-tool.c`, `src/network/networkctl-config-file.c`, `src/network/networkctl-status-link.c`, `src/network/networkd-json.c`, `src/nspawn/nspawn-network.c`, `src/pcrlock/pcrlock.c`, `src/rfkill/rfkill.c`, `src/shared/battery-util.c`, `src/shared/blockdev-list.c`, `src/shared/blockdev-util.c`, `src/shared/dissect-image.c`, `src/shared/find-esp.c`, `src/shared/loop-util.c`, `src/shared/net-condition.c`, `src/shared/netif-naming-scheme.c`, `src/shared/netif-sriov.c`, `src/shared/netif-util.c`, `src/shared/pcrextend-util.c`, `src/shared/reread-partition-table.c`, `src/shared/tpm2-util.c`, `src/shutdown/detach-dm.c`, `src/shutdown/detach-loopback.c`, `src/shutdown/detach-md.c`, `src/sleep/battery-capacity.c`, `src/sleep/sleep.c`, `src/test/test-tables.c`, `src/udev/iocost/iocost.c`, `src/udev/net/link-config.c`, `src/udev/net/link-config.h`, `src/udev/test-udev-spawn.c`, `src/udev/udevadm-info.c`, `src/udev/udevadm-monitor.c`, `src/udev/udevadm-test.c`, `src/udev/udevadm-trigger.c`, `src/udev/udevadm-util.h`, `src/validatefs/validatefs.c`, `src/veritysetup/veritysetup.c`
+
+## src/systemd/sd-dhcp-client-id.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_dhcp_client_id` (type_alias, line 23) `typedef struct sd_dhcp_client_id sd_dhcp_client_id;`
+  - `sd_dhcp_duid` (type_alias, line 25) `typedef struct sd_dhcp_duid sd_dhcp_duid;`
+  - `sd_dhcp_client_id_new` (function, line 26) `int sd_dhcp_client_id_new(sd_dhcp_client_id **ret);`
+  - `sd_dhcp_client_id_free` (function, line 28) `sd_dhcp_client_id* sd_dhcp_client_id_free(sd_dhcp_client_id *client_id);`
+  - `sd_dhcp_client_id_clear` (function, line 30) `int sd_dhcp_client_id_clear(sd_dhcp_client_id *client_id);`
+  - `sd_dhcp_client_id_is_set` (function, line 32) `int sd_dhcp_client_id_is_set(const sd_dhcp_client_id *client_id);`
+  - `sd_dhcp_client_id_get` (function, line 34) `int sd_dhcp_client_id_get(const sd_dhcp_client_id *client_id, uint8_t *ret_type, const void **ret_data, size_t *ret_size);`
+  - `sd_dhcp_client_id_get_raw` (function, line 36) `int sd_dhcp_client_id_get_raw(const sd_dhcp_client_id *client_id, const void **ret_data, size_t *ret_size);`
+  - `sd_dhcp_client_id_set` (function, line 37) `int sd_dhcp_client_id_set( sd_dhcp_client_id *client_id, uint8_t type, const void *data, size_t data_size);`
+  - `sd_dhcp_client_id_set_raw` (function, line 43) `int sd_dhcp_client_id_set_raw( sd_dhcp_client_id *client_id, const void *data, size_t data_size);`
+  - `sd_dhcp_client_id_set_iaid_duid` (function, line 47) `int sd_dhcp_client_id_set_iaid_duid( sd_dhcp_client_id *client_id, uint32_t iaid, sd_dhcp_duid *duid);`
+  - `sd_dhcp_client_id_to_string` (function, line 51) `int sd_dhcp_client_id_to_string(const sd_dhcp_client_id *client_id, char **ret);`
+  - `sd_dhcp_client_id_to_string_from_raw` (function, line 53) `int sd_dhcp_client_id_to_string_from_raw(const void *data, size_t data_size, char **ret);`
+  - `foosddhcpclientidhfoo` (macro, line 3) `#define foosddhcpclientidhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-client-id-internal.h`, `src/network/networkctl-status-link.c`
+
+## src/systemd/sd-dhcp-client.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 28)
+  - `sd_device` (type_alias, line 29) `typedef struct sd_device sd_device;`
+  - `sd_dhcp_client_id` (type_alias, line 31) `typedef struct sd_dhcp_client_id sd_dhcp_client_id;`
+  - `sd_dhcp_lease` (type_alias, line 32) `typedef struct sd_dhcp_lease sd_dhcp_lease;`
+  - `sd_dhcp_option` (type_alias, line 33) `typedef struct sd_dhcp_option sd_dhcp_option;`
+  - `sd_event` (type_alias, line 34) `typedef struct sd_event sd_event;`
+  - `sd_dhcp_client` (type_alias, line 46) `typedef struct sd_dhcp_client sd_dhcp_client;`
+  - `int` (function, line 48) `typedef int (*sd_dhcp_client_callback_t)(sd_dhcp_client *client, int event, void *userdata);`
+  - `sd_dhcp_client_set_callback` (function, line 50) `int sd_dhcp_client_set_callback( sd_dhcp_client *client, sd_dhcp_client_callback_t cb, void *userdata);`
+  - `sd_dhcp_client_set_request_option` (function, line 54) `int sd_dhcp_client_set_request_option( sd_dhcp_client *client, uint8_t option);`
+  - `sd_dhcp_client_set_request_address` (function, line 58) `int sd_dhcp_client_set_request_address( sd_dhcp_client *client, const struct in_addr *last_address);`
+  - `sd_dhcp_client_set_request_broadcast` (function, line 61) `int sd_dhcp_client_set_request_broadcast( sd_dhcp_client *client, int broadcast);`
+  - `sd_dhcp_client_set_ifindex` (function, line 64) `int sd_dhcp_client_set_ifindex( sd_dhcp_client *client, int ifindex);`
+  - `sd_dhcp_client_set_ifname` (function, line 67) `int sd_dhcp_client_set_ifname( sd_dhcp_client *client, const char *ifname);`
+  - `sd_dhcp_client_get_ifname` (function, line 70) `int sd_dhcp_client_get_ifname(sd_dhcp_client *client, const char **ret);`
+  - `sd_dhcp_client_set_mac` (function, line 71) `int sd_dhcp_client_set_mac( sd_dhcp_client *client, const uint8_t *hw_addr, const uint8_t *bcast_addr, size_t addr_len, uint16_t arp_type);`
+  - `sd_dhcp_client_get_client_id` (function, line 77) `int sd_dhcp_client_get_client_id( sd_dhcp_client *client, const sd_dhcp_client_id **ret);`
+  - `sd_dhcp_client_set_client_id` (function, line 80) `int sd_dhcp_client_set_client_id( sd_dhcp_client *client, uint8_t type, const uint8_t *data, size_t data_len);`
+  - `sd_dhcp_client_set_iaid_duid_llt` (function, line 85) `__extension__ int sd_dhcp_client_set_iaid_duid_llt( sd_dhcp_client *client, bool iaid_set, uint32_t iaid, uint64_t llt_time);`
+  - `sd_dhcp_client_set_iaid_duid_ll` (function, line 90) `__extension__ int sd_dhcp_client_set_iaid_duid_ll( sd_dhcp_client *client, bool iaid_set, uint32_t iaid);`
+  - `sd_dhcp_client_set_iaid_duid_en` (function, line 94) `__extension__ int sd_dhcp_client_set_iaid_duid_en( sd_dhcp_client *client, bool iaid_set, uint32_t iaid);`
+  - `sd_dhcp_client_set_iaid_duid_uuid` (function, line 98) `__extension__ int sd_dhcp_client_set_iaid_duid_uuid( sd_dhcp_client *client, bool iaid_set, uint32_t iaid);`
+  - `sd_dhcp_client_set_iaid_duid_raw` (function, line 102) `__extension__ int sd_dhcp_client_set_iaid_duid_raw( sd_dhcp_client *client, bool iaid_set, uint32_t iaid, uint16_t duid_type, const uint8_t *duid_data, size_t duid_data_len);`
+  - `sd_dhcp_client_set_rapid_commit` (function, line 109) `__extension__ int sd_dhcp_client_set_rapid_commit( sd_dhcp_client *client, bool rapid_commit);`
+  - `sd_dhcp_client_set_mtu` (function, line 112) `int sd_dhcp_client_set_mtu( sd_dhcp_client *client, uint32_t mtu);`
+  - `sd_dhcp_client_set_max_attempts` (function, line 115) `int sd_dhcp_client_set_max_attempts( sd_dhcp_client *client, uint64_t max_attempts);`
+  - `sd_dhcp_client_set_client_port` (function, line 118) `int sd_dhcp_client_set_client_port( sd_dhcp_client *client, uint16_t port);`
+  - `sd_dhcp_client_set_port` (function, line 121) `int sd_dhcp_client_set_port( sd_dhcp_client *client, uint16_t port);`
+  - `sd_dhcp_client_set_hostname` (function, line 124) `int sd_dhcp_client_set_hostname( sd_dhcp_client *client, const char *hostname);`
+  - `sd_dhcp_client_set_vendor_class_identifier` (function, line 127) `int sd_dhcp_client_set_vendor_class_identifier( sd_dhcp_client *client, const char *vci);`
+  - `sd_dhcp_client_set_mud_url` (function, line 130) `int sd_dhcp_client_set_mud_url( sd_dhcp_client *client, const char *mudurl);`
+  - `sd_dhcp_client_set_user_class` (function, line 133) `int sd_dhcp_client_set_user_class( sd_dhcp_client *client, char * const *user_class);`
+  - `sd_dhcp_client_get_lease` (function, line 136) `int sd_dhcp_client_get_lease( sd_dhcp_client *client, sd_dhcp_lease **ret);`
+  - `sd_dhcp_client_set_service_type` (function, line 139) `int sd_dhcp_client_set_service_type( sd_dhcp_client *client, int type);`
+  - `sd_dhcp_client_set_socket_priority` (function, line 142) `int sd_dhcp_client_set_socket_priority( sd_dhcp_client *client, int socket_priority);`
+  - `sd_dhcp_client_set_fallback_lease_lifetime` (function, line 145) `int sd_dhcp_client_set_fallback_lease_lifetime( sd_dhcp_client *client, uint64_t fallback_lease_lifetime);`
+  - `sd_dhcp_client_set_bootp` (function, line 148) `int sd_dhcp_client_set_bootp( sd_dhcp_client *client, int bootp);`
+  - `sd_dhcp_client_set_send_release` (function, line 151) `int sd_dhcp_client_set_send_release(sd_dhcp_client *client, int enable);`
+  - `sd_dhcp_client_add_option` (function, line 152) `int sd_dhcp_client_add_option(sd_dhcp_client *client, sd_dhcp_option *v);`
+  - `sd_dhcp_client_add_vendor_option` (function, line 154) `int sd_dhcp_client_add_vendor_option(sd_dhcp_client *client, sd_dhcp_option *v);`
+  - `sd_dhcp_client_is_running` (function, line 155) `int sd_dhcp_client_is_running(sd_dhcp_client *client);`
+  - `sd_dhcp_client_stop` (function, line 157) `int sd_dhcp_client_stop(sd_dhcp_client *client);`
+  - `sd_dhcp_client_start` (function, line 158) `int sd_dhcp_client_start(sd_dhcp_client *client);`
+  - `sd_dhcp_client_send_decline` (function, line 159) `int sd_dhcp_client_send_decline(sd_dhcp_client *client);`
+  - `sd_dhcp_client_send_renew` (function, line 160) `int sd_dhcp_client_send_renew(sd_dhcp_client *client);`
+  - `sd_dhcp_client_set_ipv6_connectivity` (function, line 161) `int sd_dhcp_client_set_ipv6_connectivity(sd_dhcp_client *client, int have);`
+  - `sd_dhcp_client_interrupt_ipv6_only_mode` (function, line 162) `int sd_dhcp_client_interrupt_ipv6_only_mode(sd_dhcp_client *client);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 163) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_dhcp_client);`
+  - `sd_dhcp_client_new` (function, line 168) `int sd_dhcp_client_new(sd_dhcp_client **ret, int anonymize);`
+  - `sd_dhcp_client_attach_event` (function, line 169) `int sd_dhcp_client_attach_event( sd_dhcp_client *client, sd_event *event, int64_t priority);`
+  - `sd_dhcp_client_detach_event` (function, line 174) `int sd_dhcp_client_detach_event(sd_dhcp_client *client);`
+  - `sd_dhcp_client_get_event` (function, line 175) `sd_event* sd_dhcp_client_get_event(sd_dhcp_client *client);`
+  - `sd_dhcp_client_attach_device` (function, line 176) `int sd_dhcp_client_attach_device(sd_dhcp_client *client, sd_device *dev);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 177) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp_client, sd_dhcp_client_unref);`
+  - `foosddhcpclienthfoo` (macro, line 3) `#define foosddhcpclienthfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-client-internal.h`, `src/libsystemd-network/sd-dhcp-client.c`, `src/libsystemd-network/test-dhcp-client.c`, `src/network/networkd-dhcp-prefix-delegation.c`, `src/network/networkd-dhcp4-bus.c`, `src/network/networkd-ipv4acd.c`, `src/network/networkd-json.c`, `src/network/networkd-link.c`, `src/network/networkd-wwan.c`
+
+## src/systemd/sd-dhcp-duid.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_dhcp_duid` (type_alias, line 30) `typedef struct sd_dhcp_duid sd_dhcp_duid;`
+  - `sd_dhcp_duid_clear` (function, line 32) `int sd_dhcp_duid_clear(sd_dhcp_duid *duid);`
+  - `sd_dhcp_duid_is_set` (function, line 34) `int sd_dhcp_duid_is_set(const sd_dhcp_duid *duid);`
+  - `sd_dhcp_duid_get` (function, line 36) `int sd_dhcp_duid_get(const sd_dhcp_duid *duid, uint16_t *ret_type, const void **ret_data, size_t *ret_size);`
+  - `sd_dhcp_duid_get_raw` (function, line 38) `int sd_dhcp_duid_get_raw(const sd_dhcp_duid *duid, const void **ret_data, size_t *ret_size);`
+  - `sd_dhcp_duid_set` (function, line 39) `int sd_dhcp_duid_set( sd_dhcp_duid *duid, uint16_t duid_type, const void *data, size_t data_size);`
+  - `sd_dhcp_duid_set_raw` (function, line 45) `int sd_dhcp_duid_set_raw( sd_dhcp_duid *duid, const void *data, size_t data_size);`
+  - `sd_dhcp_duid_set_llt` (function, line 49) `int sd_dhcp_duid_set_llt( sd_dhcp_duid *duid, const void *hw_addr, size_t hw_addr_size, uint16_t arp_type, uint64_t usec);`
+  - `sd_dhcp_duid_set_ll` (function, line 55) `int sd_dhcp_duid_set_ll( sd_dhcp_duid *duid, const void *hw_addr, size_t hw_addr_size, uint16_t arp_type);`
+  - `sd_dhcp_duid_set_en` (function, line 60) `int sd_dhcp_duid_set_en(sd_dhcp_duid *duid);`
+  - `sd_dhcp_duid_set_uuid` (function, line 61) `int sd_dhcp_duid_set_uuid(sd_dhcp_duid *duid);`
+  - `sd_dhcp_duid_to_string` (function, line 62) `int sd_dhcp_duid_to_string(const sd_dhcp_duid *duid, char **ret);`
+  - `foosddhcpduidhfoo` (macro, line 3) `#define foosddhcpduidhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-duid-internal.h`
+
+## src/systemd/sd-dhcp-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 25)
+  - `in6_addr` (struct, line 26)
+  - `sd_dhcp_client_id` (type_alias, line 27) `typedef struct sd_dhcp_client_id sd_dhcp_client_id;`
+  - `sd_dhcp_lease` (type_alias, line 29) `typedef struct sd_dhcp_lease sd_dhcp_lease;`
+  - `sd_dhcp_route` (type_alias, line 30) `typedef struct sd_dhcp_route sd_dhcp_route;`
+  - `sd_dns_resolver` (type_alias, line 31) `typedef struct sd_dns_resolver sd_dns_resolver;`
+  - `_SD_ENUM_TYPE_S64` (function, line 34) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_dhcp_lease_server_type_t)`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 32) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_dhcp_lease);`
+  - `sd_dhcp_lease_get_address` (function, line 46) `int sd_dhcp_lease_get_address(sd_dhcp_lease *lease, struct in_addr *addr);`
+  - `sd_dhcp_lease_get_timestamp` (function, line 48) `int sd_dhcp_lease_get_timestamp(sd_dhcp_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp_lease_get_lifetime` (function, line 49) `int sd_dhcp_lease_get_lifetime(sd_dhcp_lease *lease, uint64_t *ret);`
+  - `sd_dhcp_lease_get_t1` (function, line 50) `int sd_dhcp_lease_get_t1(sd_dhcp_lease *lease, uint64_t *ret);`
+  - `sd_dhcp_lease_get_t2` (function, line 51) `int sd_dhcp_lease_get_t2(sd_dhcp_lease *lease, uint64_t *ret);`
+  - `sd_dhcp_lease_get_lifetime_timestamp` (function, line 52) `int sd_dhcp_lease_get_lifetime_timestamp(sd_dhcp_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp_lease_get_t1_timestamp` (function, line 53) `int sd_dhcp_lease_get_t1_timestamp(sd_dhcp_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp_lease_get_t2_timestamp` (function, line 54) `int sd_dhcp_lease_get_t2_timestamp(sd_dhcp_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp_lease_get_broadcast` (function, line 55) `int sd_dhcp_lease_get_broadcast(sd_dhcp_lease *lease, struct in_addr *addr);`
+  - `sd_dhcp_lease_get_netmask` (function, line 56) `int sd_dhcp_lease_get_netmask(sd_dhcp_lease *lease, struct in_addr *addr);`
+  - `sd_dhcp_lease_get_prefix` (function, line 57) `int sd_dhcp_lease_get_prefix(sd_dhcp_lease *lease, struct in_addr *ret_prefix, uint8_t *ret_prefixlen);`
+  - `sd_dhcp_lease_get_router` (function, line 58) `int sd_dhcp_lease_get_router(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_next_server` (function, line 59) `int sd_dhcp_lease_get_next_server(sd_dhcp_lease *lease, struct in_addr *addr);`
+  - `sd_dhcp_lease_get_server_identifier` (function, line 60) `int sd_dhcp_lease_get_server_identifier(sd_dhcp_lease *lease, struct in_addr *addr);`
+  - `sd_dhcp_lease_get_servers` (function, line 61) `int sd_dhcp_lease_get_servers(sd_dhcp_lease *lease, sd_dhcp_lease_server_type_t what, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_dns` (function, line 62) `int sd_dhcp_lease_get_dns(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_ntp` (function, line 63) `int sd_dhcp_lease_get_ntp(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_sip` (function, line 64) `int sd_dhcp_lease_get_sip(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_pop3` (function, line 65) `int sd_dhcp_lease_get_pop3(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_smtp` (function, line 66) `int sd_dhcp_lease_get_smtp(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_lpr` (function, line 67) `int sd_dhcp_lease_get_lpr(sd_dhcp_lease *lease, const struct in_addr **addr);`
+  - `sd_dhcp_lease_get_mtu` (function, line 68) `int sd_dhcp_lease_get_mtu(sd_dhcp_lease *lease, uint16_t *mtu);`
+  - `sd_dhcp_lease_get_domainname` (function, line 69) `int sd_dhcp_lease_get_domainname(sd_dhcp_lease *lease, const char **domainname);`
+  - `sd_dhcp_lease_get_search_domains` (function, line 70) `int sd_dhcp_lease_get_search_domains(sd_dhcp_lease *lease, char ***domains);`
+  - `sd_dhcp_lease_get_hostname` (function, line 71) `int sd_dhcp_lease_get_hostname(sd_dhcp_lease *lease, const char **hostname);`
+  - `sd_dhcp_lease_get_root_path` (function, line 72) `int sd_dhcp_lease_get_root_path(sd_dhcp_lease *lease, const char **root_path);`
+  - `sd_dhcp_lease_get_captive_portal` (function, line 73) `int sd_dhcp_lease_get_captive_portal(sd_dhcp_lease *lease, const char **ret);`
+  - `sd_dhcp_lease_get_dnr` (function, line 74) `int sd_dhcp_lease_get_dnr(sd_dhcp_lease *lease, sd_dns_resolver **ret_resolvers);`
+  - `sd_dhcp_lease_get_static_routes` (function, line 75) `int sd_dhcp_lease_get_static_routes(sd_dhcp_lease *lease, sd_dhcp_route ***ret);`
+  - `sd_dhcp_lease_get_classless_routes` (function, line 76) `int sd_dhcp_lease_get_classless_routes(sd_dhcp_lease *lease, sd_dhcp_route ***ret);`
+  - `sd_dhcp_lease_get_vendor_specific` (function, line 77) `int sd_dhcp_lease_get_vendor_specific(sd_dhcp_lease *lease, const void **data, size_t *data_len);`
+  - `sd_dhcp_lease_get_client_id` (function, line 78) `int sd_dhcp_lease_get_client_id(sd_dhcp_lease *lease, const sd_dhcp_client_id **ret);`
+  - `sd_dhcp_lease_get_timezone` (function, line 79) `int sd_dhcp_lease_get_timezone(sd_dhcp_lease *lease, const char **ret);`
+  - `sd_dhcp_lease_get_6rd` (function, line 80) `int sd_dhcp_lease_get_6rd( sd_dhcp_lease *lease, uint8_t *ret_ipv4masklen, uint8_t *ret_prefixlen, struct in6_addr *ret_prefix, const struct in_addr **ret_br_addresses, size_t *ret_n_br_addresses);`
+  - `sd_dhcp_lease_has_6rd` (function, line 87) `int sd_dhcp_lease_has_6rd(sd_dhcp_lease *lease);`
+  - `sd_dhcp_route_get_destination` (function, line 88) `int sd_dhcp_route_get_destination(sd_dhcp_route *route, struct in_addr *destination);`
+  - `sd_dhcp_route_get_destination_prefix_length` (function, line 90) `int sd_dhcp_route_get_destination_prefix_length(sd_dhcp_route *route, uint8_t *length);`
+  - `sd_dhcp_route_get_gateway` (function, line 91) `int sd_dhcp_route_get_gateway(sd_dhcp_route *route, struct in_addr *gateway);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 92) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp_lease, sd_dhcp_lease_unref);`
+  - `foosddhcpleasehfoo` (macro, line 3) `#define foosddhcpleasehfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-lease-internal.h`, `src/libsystemd-network/dhcp-server-internal.h`, `src/libsystemd-network/sd-dhcp-lease.c`, `src/libsystemd-network/test-dhcp-client.c`, `src/network/networkctl-dump-util.c`, `src/network/networkctl-status-link.c`, `src/network/networkd-network.h`, `src/network/test-network-tables.c`, `src/systemd/sd-dhcp-server.h`
+
+## src/systemd/sd-dhcp-option.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_dhcp_option` (type_alias, line 24) `typedef struct sd_dhcp_option sd_dhcp_option;`
+  - `sd_dhcp_option_new` (function, line 26) `int sd_dhcp_option_new(uint8_t option, const void *data, size_t length, sd_dhcp_option **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 29) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp_option, sd_dhcp_option_unref);`
+  - `foosddhcpoptionhfoo` (macro, line 3) `#define foosddhcpoptionhfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-dhcp-protocol.h`
+- Imported by: `src/libsystemd-network/dhcp-option.h`
+
+## src/systemd/sd-dhcp-protocol.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcpprotocolhfoo` (macro, line 3) `#define foosddhcpprotocolhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-protocol.h`, `src/network/networkd-dhcp4.c`, `src/systemd/sd-dhcp-option.h`
+
+## src/systemd/sd-dhcp-server-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_dhcp_server_lease` (type_alias, line 23) `typedef struct sd_dhcp_server_lease sd_dhcp_server_lease;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 25) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_dhcp_server_lease);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 27) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp_server_lease, sd_dhcp_server_lease_unref);`
+  - `foosddhcpserverleasehfoo` (macro, line 3) `#define foosddhcpserverleasehfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp-server-lease-internal.h`
+
+## src/systemd/sd-dhcp-server.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_event` (type_alias, line 27) `typedef struct sd_event sd_event;`
+  - `sd_dhcp_option` (type_alias, line 29) `typedef struct sd_dhcp_option sd_dhcp_option;`
+  - `sd_dhcp_server` (type_alias, line 30) `typedef struct sd_dhcp_server sd_dhcp_server;`
+  - `sd_dhcp_server_new` (function, line 35) `int sd_dhcp_server_new(sd_dhcp_server **ret, int ifindex);`
+  - `sd_dhcp_server_set_ifname` (function, line 37) `int sd_dhcp_server_set_ifname(sd_dhcp_server *server, const char *ifname);`
+  - `sd_dhcp_server_get_ifname` (function, line 39) `int sd_dhcp_server_get_ifname(sd_dhcp_server *server, const char **ret);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 40) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_dhcp_server);`
+  - `sd_dhcp_server_attach_event` (function, line 42) `int sd_dhcp_server_attach_event(sd_dhcp_server *server, sd_event *event, int64_t priority);`
+  - `sd_dhcp_server_detach_event` (function, line 44) `int sd_dhcp_server_detach_event(sd_dhcp_server *server);`
+  - `sd_dhcp_server_get_event` (function, line 45) `sd_event *sd_dhcp_server_get_event(sd_dhcp_server *server);`
+  - `void` (function, line 46) `typedef void (*sd_dhcp_server_callback_t)(sd_dhcp_server *server, uint64_t event, void *userdata);`
+  - `sd_dhcp_server_set_callback` (function, line 48) `int sd_dhcp_server_set_callback(sd_dhcp_server *server, sd_dhcp_server_callback_t cb, void *userdata);`
+  - `sd_dhcp_server_is_running` (function, line 50) `int sd_dhcp_server_is_running(sd_dhcp_server *server);`
+  - `sd_dhcp_server_start` (function, line 52) `int sd_dhcp_server_start(sd_dhcp_server *server);`
+  - `sd_dhcp_server_stop` (function, line 54) `int sd_dhcp_server_stop(sd_dhcp_server *server);`
+  - `sd_dhcp_server_configure_pool` (function, line 55) `int sd_dhcp_server_configure_pool(sd_dhcp_server *server, const struct in_addr *address, unsigned char prefixlen, uint32_t offset, uint32_t size);`
+  - `sd_dhcp_server_set_boot_server_address` (function, line 57) `int sd_dhcp_server_set_boot_server_address(sd_dhcp_server *server, const struct in_addr *address);`
+  - `sd_dhcp_server_set_boot_server_name` (function, line 59) `int sd_dhcp_server_set_boot_server_name(sd_dhcp_server *server, const char *name);`
+  - `sd_dhcp_server_set_boot_filename` (function, line 60) `int sd_dhcp_server_set_boot_filename(sd_dhcp_server *server, const char *filename);`
+  - `sd_dhcp_server_set_bind_to_interface` (function, line 61) `int sd_dhcp_server_set_bind_to_interface(sd_dhcp_server *server, int enabled);`
+  - `sd_dhcp_server_set_timezone` (function, line 62) `int sd_dhcp_server_set_timezone(sd_dhcp_server *server, const char *tz);`
+  - `sd_dhcp_server_set_domain_name` (function, line 63) `int sd_dhcp_server_set_domain_name(sd_dhcp_server *server, const char *domain_name);`
+  - `sd_dhcp_server_set_router` (function, line 64) `int sd_dhcp_server_set_router(sd_dhcp_server *server, const struct in_addr *router);`
+  - `sd_dhcp_server_set_servers` (function, line 65) `int sd_dhcp_server_set_servers( sd_dhcp_server *server, sd_dhcp_lease_server_type_t what, const struct in_addr addresses[], size_t n_addresses);`
+  - `sd_dhcp_server_set_lpr` (function, line 71) `int sd_dhcp_server_set_lpr(sd_dhcp_server *server, const struct in_addr lpr[], size_t n);`
+  - `sd_dhcp_server_set_dns` (function, line 73) `int sd_dhcp_server_set_dns(sd_dhcp_server *server, const struct in_addr dns[], size_t n);`
+  - `sd_dhcp_server_set_ntp` (function, line 74) `int sd_dhcp_server_set_ntp(sd_dhcp_server *server, const struct in_addr ntp[], size_t n);`
+  - `sd_dhcp_server_set_sip` (function, line 75) `int sd_dhcp_server_set_sip(sd_dhcp_server *server, const struct in_addr sip[], size_t n);`
+  - `sd_dhcp_server_set_pop3` (function, line 76) `int sd_dhcp_server_set_pop3(sd_dhcp_server *server, const struct in_addr pop3[], size_t n);`
+  - `sd_dhcp_server_set_smtp` (function, line 77) `int sd_dhcp_server_set_smtp(sd_dhcp_server *server, const struct in_addr smtp[], size_t n);`
+  - `sd_dhcp_server_add_option` (function, line 78) `int sd_dhcp_server_add_option(sd_dhcp_server *server, sd_dhcp_option *v);`
+  - `sd_dhcp_server_add_vendor_option` (function, line 80) `int sd_dhcp_server_add_vendor_option(sd_dhcp_server *server, sd_dhcp_option *v);`
+  - `sd_dhcp_server_set_static_lease` (function, line 81) `int sd_dhcp_server_set_static_lease( sd_dhcp_server *server, const struct in_addr *address, uint8_t *client_id, size_t client_id_size, const char *hostname);`
+  - `sd_dhcp_server_set_lease_file` (function, line 87) `int sd_dhcp_server_set_lease_file(sd_dhcp_server *server, int dir_fd, const char *path);`
+  - `sd_dhcp_server_set_max_lease_time` (function, line 88) `int sd_dhcp_server_set_max_lease_time(sd_dhcp_server *server, uint64_t t);`
+  - `sd_dhcp_server_set_default_lease_time` (function, line 90) `int sd_dhcp_server_set_default_lease_time(sd_dhcp_server *server, uint64_t t);`
+  - `sd_dhcp_server_set_ipv6_only_preferred_usec` (function, line 91) `int sd_dhcp_server_set_ipv6_only_preferred_usec(sd_dhcp_server *server, uint64_t t);`
+  - `sd_dhcp_server_set_rapid_commit` (function, line 92) `int sd_dhcp_server_set_rapid_commit(sd_dhcp_server *server, int enabled);`
+  - `sd_dhcp_server_forcerenew` (function, line 93) `int sd_dhcp_server_forcerenew(sd_dhcp_server *server);`
+  - `sd_dhcp_server_is_in_relay_mode` (function, line 95) `int sd_dhcp_server_is_in_relay_mode(sd_dhcp_server *server);`
+  - `sd_dhcp_server_set_relay_target` (function, line 97) `int sd_dhcp_server_set_relay_target(sd_dhcp_server *server, const struct in_addr* address);`
+  - `sd_dhcp_server_set_relay_agent_information` (function, line 98) `int sd_dhcp_server_set_relay_agent_information(sd_dhcp_server *server, const char* circuit_id, const char* remote_id);`
+  - `sd_dhcp_server_get_lease_address_by_name` (function, line 99) `int sd_dhcp_server_get_lease_address_by_name(sd_dhcp_server *server, const char *name, struct in_addr *ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 101) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp_server, sd_dhcp_server_unref);`
+  - `foosddhcpserverhfoo` (macro, line 3) `#define foosddhcpserverhfoo`
+- Depends on: `src/include/override/netinet/in.h`, `src/systemd/_sd-common.h`, `src/systemd/sd-dhcp-lease.h`
+- Imported by: `src/libsystemd-network/dhcp-server-internal.h`, `src/libsystemd-network/sd-dhcp-server.c`, `src/libsystemd-network/test-dhcp-server.c`, `src/network/networkd-dhcp-server.c`, `src/network/networkd-link-bus.c`, `src/network/networkd-link-varlink.c`, `src/network/networkd-link.c`, `src/network/networkd-resolve-hook.c`
+
+## src/systemd/sd-dhcp6-client.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 26)
+  - `sd_dhcp_duid` (type_alias, line 27) `typedef struct sd_dhcp_duid sd_dhcp_duid;`
+  - `sd_dhcp6_option` (type_alias, line 29) `typedef struct sd_dhcp6_option sd_dhcp6_option;`
+  - `sd_dhcp6_lease` (type_alias, line 30) `typedef struct sd_dhcp6_lease sd_dhcp6_lease;`
+  - `sd_device` (type_alias, line 31) `typedef struct sd_device sd_device;`
+  - `sd_event` (type_alias, line 32) `typedef struct sd_event sd_event;`
+  - `sd_dhcp6_client` (type_alias, line 41) `typedef struct sd_dhcp6_client sd_dhcp6_client;`
+  - `void` (function, line 43) `typedef void (*sd_dhcp6_client_callback_t)(sd_dhcp6_client *client, int event, void *userdata);`
+  - `sd_dhcp6_client_set_callback` (function, line 45) `int sd_dhcp6_client_set_callback( sd_dhcp6_client *client, sd_dhcp6_client_callback_t cb, void *userdata);`
+  - `sd_dhcp6_client_set_ifindex` (function, line 49) `int sd_dhcp6_client_set_ifindex( sd_dhcp6_client *client, int ifindex);`
+  - `sd_dhcp6_client_set_ifname` (function, line 53) `int sd_dhcp6_client_set_ifname( sd_dhcp6_client *client, const char *ifname);`
+  - `sd_dhcp6_client_get_ifname` (function, line 56) `int sd_dhcp6_client_get_ifname(sd_dhcp6_client *client, const char **ret);`
+  - `sd_dhcp6_client_set_local_address` (function, line 57) `int sd_dhcp6_client_set_local_address( sd_dhcp6_client *client, const struct in6_addr *local_address);`
+  - `sd_dhcp6_client_set_mac` (function, line 60) `int sd_dhcp6_client_set_mac( sd_dhcp6_client *client, const uint8_t *addr, size_t addr_len, uint16_t arp_type);`
+  - `sd_dhcp6_client_set_duid_llt` (function, line 65) `int sd_dhcp6_client_set_duid_llt(sd_dhcp6_client *client, uint64_t llt_time);`
+  - `sd_dhcp6_client_set_duid_ll` (function, line 66) `int sd_dhcp6_client_set_duid_ll(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_set_duid_en` (function, line 67) `int sd_dhcp6_client_set_duid_en(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_set_duid_uuid` (function, line 68) `int sd_dhcp6_client_set_duid_uuid(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_set_duid_raw` (function, line 69) `int sd_dhcp6_client_set_duid_raw(sd_dhcp6_client *client, uint16_t duid_type, const uint8_t *duid, size_t duid_len);`
+  - `sd_dhcp6_client_set_duid` (function, line 70) `int sd_dhcp6_client_set_duid(sd_dhcp6_client *client, const sd_dhcp_duid *duid);`
+  - `sd_dhcp6_client_get_duid` (function, line 71) `int sd_dhcp6_client_get_duid(sd_dhcp6_client *client, const sd_dhcp_duid **ret);`
+  - `sd_dhcp6_client_get_duid_as_string` (function, line 72) `int sd_dhcp6_client_get_duid_as_string(sd_dhcp6_client *client, char **ret);`
+  - `sd_dhcp6_client_set_iaid` (function, line 73) `int sd_dhcp6_client_set_iaid( sd_dhcp6_client *client, uint32_t iaid);`
+  - `sd_dhcp6_client_get_iaid` (function, line 76) `int sd_dhcp6_client_get_iaid( sd_dhcp6_client *client, uint32_t *iaid);`
+  - `sd_dhcp6_client_set_fqdn` (function, line 79) `int sd_dhcp6_client_set_fqdn( sd_dhcp6_client *client, const char *fqdn);`
+  - `sd_dhcp6_client_set_information_request` (function, line 82) `int sd_dhcp6_client_set_information_request( sd_dhcp6_client *client, int enabled);`
+  - `sd_dhcp6_client_get_information_request` (function, line 85) `int sd_dhcp6_client_get_information_request( sd_dhcp6_client *client, int *enabled);`
+  - `sd_dhcp6_client_set_request_option` (function, line 88) `int sd_dhcp6_client_set_request_option( sd_dhcp6_client *client, uint16_t option);`
+  - `sd_dhcp6_client_set_request_mud_url` (function, line 91) `int sd_dhcp6_client_set_request_mud_url( sd_dhcp6_client *client, const char *mudurl);`
+  - `sd_dhcp6_client_set_request_user_class` (function, line 94) `int sd_dhcp6_client_set_request_user_class( sd_dhcp6_client *client, char * const *user_class);`
+  - `sd_dhcp6_client_set_request_vendor_class` (function, line 97) `int sd_dhcp6_client_set_request_vendor_class( sd_dhcp6_client *client, char * const *vendor_class);`
+  - `sd_dhcp6_client_set_prefix_delegation_hint` (function, line 100) `int sd_dhcp6_client_set_prefix_delegation_hint( sd_dhcp6_client *client, uint8_t prefixlen, const struct in6_addr *pd_prefix);`
+  - `sd_dhcp6_client_get_prefix_delegation` (function, line 104) `int sd_dhcp6_client_get_prefix_delegation(sd_dhcp6_client *client, int *delegation);`
+  - `sd_dhcp6_client_set_prefix_delegation` (function, line 106) `int sd_dhcp6_client_set_prefix_delegation(sd_dhcp6_client *client, int delegation);`
+  - `sd_dhcp6_client_get_address_request` (function, line 108) `int sd_dhcp6_client_get_address_request(sd_dhcp6_client *client, int *request);`
+  - `sd_dhcp6_client_set_address_request` (function, line 110) `int sd_dhcp6_client_set_address_request(sd_dhcp6_client *client, int request);`
+  - `sd_dhcp6_client_add_vendor_option` (function, line 112) `int sd_dhcp6_client_add_vendor_option(sd_dhcp6_client *client, sd_dhcp6_option *v);`
+  - `sd_dhcp6_client_set_rapid_commit` (function, line 114) `int sd_dhcp6_client_set_rapid_commit(sd_dhcp6_client *client, int enable);`
+  - `sd_dhcp6_client_set_send_release` (function, line 115) `int sd_dhcp6_client_set_send_release(sd_dhcp6_client *client, int enable);`
+  - `sd_dhcp6_client_get_lease` (function, line 116) `int sd_dhcp6_client_get_lease( sd_dhcp6_client *client, sd_dhcp6_lease **ret);`
+  - `sd_dhcp6_client_add_option` (function, line 120) `int sd_dhcp6_client_add_option(sd_dhcp6_client *client, sd_dhcp6_option *v);`
+  - `sd_dhcp6_client_stop` (function, line 122) `int sd_dhcp6_client_stop(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_start` (function, line 124) `int sd_dhcp6_client_start(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_is_running` (function, line 125) `int sd_dhcp6_client_is_running(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_attach_event` (function, line 126) `int sd_dhcp6_client_attach_event( sd_dhcp6_client *client, sd_event *event, int64_t priority);`
+  - `sd_dhcp6_client_detach_event` (function, line 130) `int sd_dhcp6_client_detach_event(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_get_event` (function, line 131) `sd_event *sd_dhcp6_client_get_event(sd_dhcp6_client *client);`
+  - `sd_dhcp6_client_attach_device` (function, line 132) `int sd_dhcp6_client_attach_device(sd_dhcp6_client *client, sd_device *dev);`
+  - `sd_dhcp6_client_new` (function, line 134) `int sd_dhcp6_client_new(sd_dhcp6_client **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 135) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp6_client, sd_dhcp6_client_unref);`
+  - `foosddhcp6clienthfoo` (macro, line 3) `#define foosddhcp6clienthfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp6-client-internal.h`, `src/libsystemd-network/dhcp6-internal.h`, `src/libsystemd-network/dhcp6-option.c`, `src/libsystemd-network/fuzz-dhcp6-client.c`, `src/libsystemd-network/sd-dhcp6-client.c`, `src/libsystemd-network/test-dhcp6-client.c`, `src/network/networkd-dhcp-prefix-delegation.c`, `src/network/networkd-json.c`, `src/network/networkd-link.c`, `src/network/networkd-wwan.c`
+
+## src/systemd/sd-dhcp6-lease.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 27)
+  - `sd_dhcp6_lease` (type_alias, line 28) `typedef struct sd_dhcp6_lease sd_dhcp6_lease;`
+  - `sd_dhcp6_option` (type_alias, line 30) `typedef struct sd_dhcp6_option sd_dhcp6_option;`
+  - `sd_dns_resolver` (type_alias, line 31) `typedef struct sd_dns_resolver sd_dns_resolver;`
+  - `sd_dhcp6_lease_get_timestamp` (function, line 32) `int sd_dhcp6_lease_get_timestamp(sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_t1` (function, line 34) `int sd_dhcp6_lease_get_t1(sd_dhcp6_lease *lease, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_t1_timestamp` (function, line 35) `int sd_dhcp6_lease_get_t1_timestamp(sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_t2` (function, line 36) `int sd_dhcp6_lease_get_t2(sd_dhcp6_lease *lease, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_t2_timestamp` (function, line 37) `int sd_dhcp6_lease_get_t2_timestamp(sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_valid_lifetime` (function, line 38) `int sd_dhcp6_lease_get_valid_lifetime(sd_dhcp6_lease *lease, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_valid_lifetime_timestamp` (function, line 39) `int sd_dhcp6_lease_get_valid_lifetime_timestamp(sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret);`
+  - `sd_dhcp6_lease_get_server_address` (function, line 40) `int sd_dhcp6_lease_get_server_address(sd_dhcp6_lease *lease, struct in6_addr *ret);`
+  - `sd_dhcp6_lease_address_iterator_reset` (function, line 41) `int sd_dhcp6_lease_address_iterator_reset(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_address_iterator_next` (function, line 43) `int sd_dhcp6_lease_address_iterator_next(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_get_address` (function, line 44) `int sd_dhcp6_lease_get_address( sd_dhcp6_lease *lease, struct in6_addr *ret);`
+  - `sd_dhcp6_lease_get_address_lifetime` (function, line 47) `int sd_dhcp6_lease_get_address_lifetime( sd_dhcp6_lease *lease, uint64_t *ret_lifetime_preferred, uint64_t *ret_lifetime_valid);`
+  - `sd_dhcp6_lease_get_address_lifetime_timestamp` (function, line 51) `int sd_dhcp6_lease_get_address_lifetime_timestamp( sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret_lifetime_preferred, uint64_t *ret_lifetime_valid);`
+  - `sd_dhcp6_lease_has_address` (function, line 56) `int sd_dhcp6_lease_has_address(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_pd_iterator_reset` (function, line 57) `int sd_dhcp6_lease_pd_iterator_reset(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_pd_iterator_next` (function, line 59) `int sd_dhcp6_lease_pd_iterator_next(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_get_pd_prefix` (function, line 60) `int sd_dhcp6_lease_get_pd_prefix( sd_dhcp6_lease *lease, struct in6_addr *ret_prefix, uint8_t *ret_prefix_length);`
+  - `sd_dhcp6_lease_get_pd_lifetime` (function, line 64) `int sd_dhcp6_lease_get_pd_lifetime( sd_dhcp6_lease *lease, uint64_t *ret_lifetime_preferred, uint64_t *ret_lifetime_valid);`
+  - `sd_dhcp6_lease_get_pd_lifetime_timestamp` (function, line 68) `int sd_dhcp6_lease_get_pd_lifetime_timestamp( sd_dhcp6_lease *lease, clockid_t clock, uint64_t *ret_lifetime_preferred, uint64_t *ret_lifetime_valid);`
+  - `sd_dhcp6_lease_has_pd_prefix` (function, line 73) `int sd_dhcp6_lease_has_pd_prefix(sd_dhcp6_lease *lease);`
+  - `sd_dhcp6_lease_get_dns` (function, line 74) `int sd_dhcp6_lease_get_dns(sd_dhcp6_lease *lease, const struct in6_addr **ret);`
+  - `sd_dhcp6_lease_get_dnr` (function, line 76) `int sd_dhcp6_lease_get_dnr(sd_dhcp6_lease *lease, sd_dns_resolver **ret);`
+  - `sd_dhcp6_lease_get_domains` (function, line 77) `int sd_dhcp6_lease_get_domains(sd_dhcp6_lease *lease, char ***ret);`
+  - `sd_dhcp6_lease_get_ntp_addrs` (function, line 78) `int sd_dhcp6_lease_get_ntp_addrs(sd_dhcp6_lease *lease, const struct in6_addr **ret);`
+  - `sd_dhcp6_lease_get_ntp_fqdn` (function, line 79) `int sd_dhcp6_lease_get_ntp_fqdn(sd_dhcp6_lease *lease, char ***ret);`
+  - `sd_dhcp6_lease_get_sip_addrs` (function, line 80) `int sd_dhcp6_lease_get_sip_addrs(sd_dhcp6_lease *lease, const struct in6_addr **ret);`
+  - `sd_dhcp6_lease_get_sip_domains` (function, line 81) `int sd_dhcp6_lease_get_sip_domains(sd_dhcp6_lease *lease, char ***ret);`
+  - `sd_dhcp6_lease_get_fqdn` (function, line 82) `int sd_dhcp6_lease_get_fqdn(sd_dhcp6_lease *lease, const char **ret);`
+  - `sd_dhcp6_lease_get_captive_portal` (function, line 83) `int sd_dhcp6_lease_get_captive_portal(sd_dhcp6_lease *lease, const char **ret);`
+  - `sd_dhcp6_lease_get_vendor_options` (function, line 84) `int sd_dhcp6_lease_get_vendor_options(sd_dhcp6_lease *lease, sd_dhcp6_option ***ret);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 85) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_dhcp6_lease);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 87) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp6_lease, sd_dhcp6_lease_unref);`
+  - `foosddhcp6leasehfoo` (macro, line 3) `#define foosddhcp6leasehfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dhcp6-lease-internal.h`, `src/network/networkd-dhcp-common.c`, `src/network/networkd-link.c`, `src/network/networkd-state-file.c`
+
+## src/systemd/sd-dhcp6-option.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_dhcp6_option` (type_alias, line 24) `typedef struct sd_dhcp6_option sd_dhcp6_option;`
+  - `sd_dhcp6_option_new` (function, line 26) `int sd_dhcp6_option_new(uint16_t option, const void *data, size_t length, uint32_t enterprise_identifier, sd_dhcp6_option **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 29) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_dhcp6_option, sd_dhcp6_option_unref);`
+  - `foosddhcp6optionhfoo` (macro, line 3) `#define foosddhcp6optionhfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-dhcp6-protocol.h`
+- Imported by: `src/libsystemd-network/dhcp6-option.c`, `src/libsystemd-network/dhcp6-option.h`, `src/libsystemd-network/sd-dhcp6-client.c`, `src/libsystemd-network/sd-dhcp6-lease.c`, `src/network/networkd-dhcp-common.c`
+
+## src/systemd/sd-dhcp6-protocol.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosddhcp6protocolhfoo` (macro, line 3) `#define foosddhcp6protocolhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/test-dhcp6-client.c`, `src/network/networkd-dhcp6.c`, `src/systemd/sd-dhcp6-option.h`
+
+## src/systemd/sd-dlopen.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: MIT-0
+- Language: h
+- Symbols:
+  - `dlopen` (function, line 46) `* declaring optional shared library dependencies that are loaded via * dlopen() at runtime. Package managers and build systems can read * these notes to discover runtime dependencies not visible in EL`
+  - `foosddlopenhfoo` (macro, line 3) `#define foosddlopenhfoo`
+  - `_SD_PASTE_INNER` (macro, line 31) `#  define _SD_PASTE_INNER(a, b)`
+  - `_SD_PASTE` (macro, line 32) `#  define _SD_PASTE(a, b)`
+  - `_SD_UNIQ` (macro, line 37) `#    define _SD_UNIQ`
+  - `_SD_UNIQ` (macro, line 39) `#    define _SD_UNIQ`
+  - `SD_ELF_NOTE_DLOPEN_VENDOR` (macro, line 59) `#define SD_ELF_NOTE_DLOPEN_VENDOR`
+  - `SD_ELF_NOTE_DLOPEN_TYPE` (macro, line 61) `#define SD_ELF_NOTE_DLOPEN_TYPE`
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED` (macro, line 62) `#define SD_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED`
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED` (macro, line 63) `#define SD_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED`
+  - `SD_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED` (macro, line 64) `#define SD_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED`
+  - `_SD_ELF_NOTE_DLOPEN` (macro, line 65) `#define _SD_ELF_NOTE_DLOPEN(json, variable_name)`
+  - `_SD_SONAME_ARRAY1` (macro, line 82) `#define _SD_SONAME_ARRAY1(a)`
+  - `_SD_SONAME_ARRAY2` (macro, line 84) `#define _SD_SONAME_ARRAY2(a, b)`
+  - `_SD_SONAME_ARRAY3` (macro, line 85) `#define _SD_SONAME_ARRAY3(a, b, c)`
+  - `_SD_SONAME_ARRAY4` (macro, line 86) `#define _SD_SONAME_ARRAY4(a, b, c, d)`
+  - `_SD_SONAME_ARRAY5` (macro, line 87) `#define _SD_SONAME_ARRAY5(a, b, c, d, e)`
+  - `_SD_SONAME_ARRAY_GET` (macro, line 88) `#define _SD_SONAME_ARRAY_GET(_1,_2,_3,_4,_5,NAME,...)`
+  - `_SD_SONAME_ARRAY` (macro, line 89) `#define _SD_SONAME_ARRAY(...)`
+  - `SD_ELF_NOTE_DLOPEN` (macro, line 90) `#define SD_ELF_NOTE_DLOPEN(feature, description, priority, ...)`
+- Imported by: `src/basic/compress.c`, `src/basic/gcrypt-util.c`, `src/locale/xkbcommon-util.c`, `src/shared/acl-util.c`, `src/shared/apparmor-util.c`, `src/shared/blkid-util.c`, `src/shared/bpf-dlopen.c`, `src/shared/cryptsetup-util.c`, `src/shared/elf-util.c`, `src/shared/idn-util.c`, `src/shared/libarchive-util.c`, `src/shared/libaudit-util.c`, `src/shared/libcrypt-util.c`, `src/shared/libfido2-util.c`, `src/shared/libmount-util.c`, `src/shared/module-util.c`, `src/shared/pam-util.c`, `src/shared/password-quality-util-passwdqc.c`, `src/shared/password-quality-util-pwquality.c`, `src/shared/pcre2-util.c`, `src/shared/pkcs11-util.c`, `src/shared/qrcode-util.c`, `src/shared/seccomp-util.c`, `src/shared/selinux-util.c`, `src/shared/tpm2-util.c`
+
+## src/systemd/sd-dns-resolver.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `sd_dns_alpn_flags` (enum, line 30)
+  - `sd_dns_resolver` (type_alias, line 26) `typedef struct sd_dns_resolver sd_dns_resolver;`
+  - `sd_dns_resolver_get_priority` (function, line 44) `int sd_dns_resolver_get_priority(sd_dns_resolver *res, uint16_t *ret_priority);`
+  - `sd_dns_resolver_get_adn` (function, line 46) `int sd_dns_resolver_get_adn(sd_dns_resolver *res, const char **ret_adn);`
+  - `sd_dns_resolver_get_inet_addresses` (function, line 47) `int sd_dns_resolver_get_inet_addresses(sd_dns_resolver *res, const struct in_addr **ret_addrs, size_t *ret_n_addrs);`
+  - `sd_dns_resolver_get_inet6_addresses` (function, line 48) `int sd_dns_resolver_get_inet6_addresses(sd_dns_resolver *res, const struct in6_addr **ret_addrs, size_t *ret_n_addrs);`
+  - `sd_dns_resolver_get_alpn` (function, line 49) `int sd_dns_resolver_get_alpn(sd_dns_resolver *res, sd_dns_alpn_flags *ret_alpn);`
+  - `sd_dns_resolver_get_port` (function, line 50) `int sd_dns_resolver_get_port(sd_dns_resolver *res, uint16_t *ret_port);`
+  - `sd_dns_resolver_get_dohpath` (function, line 51) `int sd_dns_resolver_get_dohpath(sd_dns_resolver *res, const char **ret_dohpath);`
+  - `sd_dns_resolver_unref` (function, line 52) `sd_dns_resolver *sd_dns_resolver_unref(sd_dns_resolver *res);`
+  - `foosddnsresolverhfoo` (macro, line 3) `#define foosddnsresolverhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/dns-resolver-internal.h`, `src/libsystemd-network/ndisc-option.h`
+
+## src/systemd/sd-event.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_event` (type_alias, line 42) `typedef struct sd_event sd_event;`
+  - `sd_event_source` (type_alias, line 44) `typedef struct sd_event_source sd_event_source;`
+  - `sd_event_child_handler_t` (type_alias, line 78) `typedef void* sd_event_child_handler_t;`
+  - `sd_event_destroy_t` (type_alias, line 81) `typedef _sd_destroy_t sd_event_destroy_t;`
+  - `int` (function, line 70) `typedef int (*sd_event_handler_t)(sd_event_source *s, void *userdata);`
+  - `sd_event_default` (function, line 82) `int sd_event_default(sd_event **ret);`
+  - `sd_event_new` (function, line 84) `int sd_event_new(sd_event **ret);`
+  - `sd_event_add_io` (function, line 87) `int sd_event_add_io(sd_event *e, sd_event_source **ret, int fd, uint32_t events, sd_event_io_handler_t callback, void *userdata);`
+  - `sd_event_add_time` (function, line 89) `int sd_event_add_time(sd_event *e, sd_event_source **ret, clockid_t clock, uint64_t usec, uint64_t accuracy, sd_event_time_handler_t callback, void *userdata);`
+  - `sd_event_add_time_relative` (function, line 90) `int sd_event_add_time_relative(sd_event *e, sd_event_source **ret, clockid_t clock, uint64_t usec, uint64_t accuracy, sd_event_time_handler_t callback, void *userdata);`
+  - `sd_event_add_signal` (function, line 91) `int sd_event_add_signal(sd_event *e, sd_event_source **ret, int sig, sd_event_signal_handler_t callback, void *userdata);`
+  - `sd_event_add_child` (function, line 92) `int sd_event_add_child(sd_event *e, sd_event_source **ret, pid_t pid, int options, sd_event_child_handler_t callback, void *userdata);`
+  - `sd_event_add_child_pidfd` (function, line 93) `int sd_event_add_child_pidfd(sd_event *e, sd_event_source **ret, int pidfd, int options, sd_event_child_handler_t callback, void *userdata);`
+  - `sd_event_add_inotify` (function, line 94) `int sd_event_add_inotify(sd_event *e, sd_event_source **ret, const char *path, uint32_t mask, sd_event_inotify_handler_t callback, void *userdata);`
+  - `sd_event_add_inotify_fd` (function, line 95) `int sd_event_add_inotify_fd(sd_event *e, sd_event_source **ret, int fd, uint32_t mask, sd_event_inotify_handler_t callback, void *userdata);`
+  - `sd_event_add_defer` (function, line 96) `int sd_event_add_defer(sd_event *e, sd_event_source **ret, sd_event_handler_t callback, void *userdata);`
+  - `sd_event_add_post` (function, line 97) `int sd_event_add_post(sd_event *e, sd_event_source **ret, sd_event_handler_t callback, void *userdata);`
+  - `sd_event_add_exit` (function, line 98) `int sd_event_add_exit(sd_event *e, sd_event_source **ret, sd_event_handler_t callback, void *userdata);`
+  - `sd_event_add_memory_pressure` (function, line 99) `int sd_event_add_memory_pressure(sd_event *e, sd_event_source **ret, sd_event_handler_t callback, void *userdata);`
+  - `sd_event_prepare` (function, line 100) `int sd_event_prepare(sd_event *e);`
+  - `sd_event_wait` (function, line 102) `int sd_event_wait(sd_event *e, uint64_t timeout);`
+  - `sd_event_dispatch` (function, line 103) `int sd_event_dispatch(sd_event *e);`
+  - `sd_event_run` (function, line 104) `int sd_event_run(sd_event *e, uint64_t timeout);`
+  - `sd_event_loop` (function, line 105) `int sd_event_loop(sd_event *e);`
+  - `sd_event_exit` (function, line 106) `int sd_event_exit(sd_event *e, int code);`
+  - `sd_event_now` (function, line 107) `int sd_event_now(sd_event *e, clockid_t clock, uint64_t *ret);`
+  - `sd_event_get_fd` (function, line 109) `int sd_event_get_fd(sd_event *e);`
+  - `sd_event_get_state` (function, line 111) `int sd_event_get_state(sd_event *e);`
+  - `sd_event_get_tid` (function, line 112) `int sd_event_get_tid(sd_event *e, pid_t *ret);`
+  - `sd_event_get_exit_code` (function, line 113) `int sd_event_get_exit_code(sd_event *e, int *ret);`
+  - `sd_event_set_watchdog` (function, line 114) `int sd_event_set_watchdog(sd_event *e, int b);`
+  - `sd_event_get_watchdog` (function, line 115) `int sd_event_get_watchdog(sd_event *e);`
+  - `sd_event_get_iteration` (function, line 116) `int sd_event_get_iteration(sd_event *e, uint64_t *ret);`
+  - `sd_event_set_signal_exit` (function, line 117) `int sd_event_set_signal_exit(sd_event *e, int b);`
+  - `sd_event_set_exit_on_idle` (function, line 118) `int sd_event_set_exit_on_idle(sd_event *e, int b);`
+  - `sd_event_get_exit_on_idle` (function, line 119) `int sd_event_get_exit_on_idle(sd_event *e);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 120) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_event_source);`
+  - `sd_event_source_disable_unref` (function, line 122) `sd_event_source* sd_event_source_disable_unref(sd_event_source *s);`
+  - `sd_event_source_get_event` (function, line 123) `sd_event* sd_event_source_get_event(sd_event_source *s);`
+  - `sd_event_source_get_userdata` (function, line 125) `void* sd_event_source_get_userdata(sd_event_source *s);`
+  - `sd_event_source_set_userdata` (function, line 126) `void* sd_event_source_set_userdata(sd_event_source *s, void *userdata);`
+  - `sd_event_source_set_description` (function, line 127) `int sd_event_source_set_description(sd_event_source *s, const char *description);`
+  - `sd_event_source_get_description` (function, line 129) `int sd_event_source_get_description(sd_event_source *s, const char **ret);`
+  - `sd_event_source_set_prepare` (function, line 130) `int sd_event_source_set_prepare(sd_event_source *s, sd_event_handler_t callback);`
+  - `sd_event_source_get_pending` (function, line 131) `int sd_event_source_get_pending(sd_event_source *s);`
+  - `sd_event_source_get_priority` (function, line 132) `int sd_event_source_get_priority(sd_event_source *s, int64_t *ret);`
+  - `sd_event_source_set_priority` (function, line 133) `int sd_event_source_set_priority(sd_event_source *s, int64_t priority);`
+  - `sd_event_source_get_enabled` (function, line 134) `int sd_event_source_get_enabled(sd_event_source *s, int *ret);`
+  - `sd_event_source_set_enabled` (function, line 135) `int sd_event_source_set_enabled(sd_event_source *s, int enabled);`
+  - `sd_event_source_get_io_fd` (function, line 136) `int sd_event_source_get_io_fd(sd_event_source *s);`
+  - `sd_event_source_set_io_fd` (function, line 137) `int sd_event_source_set_io_fd(sd_event_source *s, int fd);`
+  - `sd_event_source_get_io_fd_own` (function, line 138) `int sd_event_source_get_io_fd_own(sd_event_source *s);`
+  - `sd_event_source_set_io_fd_own` (function, line 139) `int sd_event_source_set_io_fd_own(sd_event_source *s, int own);`
+  - `sd_event_source_get_io_events` (function, line 140) `int sd_event_source_get_io_events(sd_event_source *s, uint32_t *ret);`
+  - `sd_event_source_set_io_events` (function, line 141) `int sd_event_source_set_io_events(sd_event_source *s, uint32_t events);`
+  - `sd_event_source_get_io_revents` (function, line 142) `int sd_event_source_get_io_revents(sd_event_source *s, uint32_t *ret);`
+  - `sd_event_source_get_time` (function, line 143) `int sd_event_source_get_time(sd_event_source *s, uint64_t *ret);`
+  - `sd_event_source_set_time` (function, line 144) `int sd_event_source_set_time(sd_event_source *s, uint64_t usec);`
+  - `sd_event_source_set_time_relative` (function, line 145) `int sd_event_source_set_time_relative(sd_event_source *s, uint64_t usec);`
+  - `sd_event_source_get_time_accuracy` (function, line 146) `int sd_event_source_get_time_accuracy(sd_event_source *s, uint64_t *ret);`
+  - `sd_event_source_set_time_accuracy` (function, line 147) `int sd_event_source_set_time_accuracy(sd_event_source *s, uint64_t usec);`
+  - `sd_event_source_get_time_clock` (function, line 148) `int sd_event_source_get_time_clock(sd_event_source *s, clockid_t *ret);`
+  - `sd_event_source_get_signal` (function, line 149) `int sd_event_source_get_signal(sd_event_source *s);`
+  - `sd_event_source_get_child_pid` (function, line 150) `int sd_event_source_get_child_pid(sd_event_source *s, pid_t *ret);`
+  - `sd_event_source_get_child_pidfd` (function, line 151) `int sd_event_source_get_child_pidfd(sd_event_source *s);`
+  - `sd_event_source_get_child_pidfd_own` (function, line 152) `int sd_event_source_get_child_pidfd_own(sd_event_source *s);`
+  - `sd_event_source_set_child_pidfd_own` (function, line 153) `int sd_event_source_set_child_pidfd_own(sd_event_source *s, int own);`
+  - `sd_event_source_get_child_process_own` (function, line 154) `int sd_event_source_get_child_process_own(sd_event_source *s);`
+  - `sd_event_source_set_child_process_own` (function, line 155) `int sd_event_source_set_child_process_own(sd_event_source *s, int own);`
+  - `sd_event_source_send_child_signal` (function, line 157) `int sd_event_source_send_child_signal(sd_event_source *s, int sig, const siginfo_t *si, unsigned flags);`
+  - `sd_event_source_get_inotify_mask` (function, line 161) `int sd_event_source_get_inotify_mask(sd_event_source *s, uint32_t *ret);`
+  - `sd_event_source_get_inotify_path` (function, line 162) `int sd_event_source_get_inotify_path(sd_event_source *s, const char **ret);`
+  - `sd_event_source_set_memory_pressure_type` (function, line 163) `int sd_event_source_set_memory_pressure_type(sd_event_source *s, const char *ty);`
+  - `sd_event_source_set_memory_pressure_period` (function, line 164) `int sd_event_source_set_memory_pressure_period(sd_event_source *s, uint64_t threshold_usec, uint64_t window_usec);`
+  - `sd_event_source_set_destroy_callback` (function, line 165) `int sd_event_source_set_destroy_callback(sd_event_source *s, sd_event_destroy_t callback);`
+  - `sd_event_source_get_destroy_callback` (function, line 166) `int sd_event_source_get_destroy_callback(sd_event_source *s, sd_event_destroy_t *ret);`
+  - `sd_event_source_get_floating` (function, line 167) `int sd_event_source_get_floating(sd_event_source *s);`
+  - `sd_event_source_set_floating` (function, line 168) `int sd_event_source_set_floating(sd_event_source *s, int b);`
+  - `sd_event_source_get_exit_on_failure` (function, line 169) `int sd_event_source_get_exit_on_failure(sd_event_source *s);`
+  - `sd_event_source_set_exit_on_failure` (function, line 170) `int sd_event_source_set_exit_on_failure(sd_event_source *s, int b);`
+  - `sd_event_source_set_ratelimit` (function, line 171) `int sd_event_source_set_ratelimit(sd_event_source *s, uint64_t interval_usec, unsigned burst);`
+  - `sd_event_source_get_ratelimit` (function, line 172) `int sd_event_source_get_ratelimit(sd_event_source *s, uint64_t *ret_interval_usec, unsigned *ret_burst);`
+  - `sd_event_source_is_ratelimited` (function, line 173) `int sd_event_source_is_ratelimited(sd_event_source *s);`
+  - `sd_event_source_set_ratelimit_expire_callback` (function, line 174) `int sd_event_source_set_ratelimit_expire_callback(sd_event_source *s, sd_event_handler_t callback);`
+  - `sd_event_source_leave_ratelimit` (function, line 175) `int sd_event_source_leave_ratelimit(sd_event_source *s);`
+  - `sd_event_trim_memory` (function, line 176) `int sd_event_trim_memory(void);`
+  - `foosdeventhfoo` (macro, line 3) `#define foosdeventhfoo`
+  - `SD_EVENT_DEFAULT` (macro, line 40) `#define SD_EVENT_DEFAULT`
+  - `SD_EVENT_SIGNAL_PROCMASK` (macro, line 68) `#define SD_EVENT_SIGNAL_PROCMASK`
+- Depends on: `src/include/override/signal.h`, `src/include/override/sys/wait.h`, `src/systemd/_sd-common.h`
+- Imported by: `man/event-quick-child.c`, `man/glib-event-glue.c`, `man/inotify-watch-tmp.c`, `src/busctl/busctl.c`, `src/core/manager.h`, `src/cryptsetup/cryptsetup.c`, `src/home/homed-home-bus.c`, `src/home/homed-manager-bus.c`, `src/home/homed-manager.c`, `src/home/homed.c`, `src/home/homework-luks.c`, `src/hostname/hostnamed.c`, `src/import/curl-util.c`, `src/import/export-raw.c`, `src/import/export-tar.c`, `src/import/export.c`, `src/import/import-common.c`, `src/import/import-raw.c`, `src/import/import-tar.c`, `src/import/import.c`, `src/import/importctl.c`, `src/import/pull-oci.c`, `src/import/pull-raw.c`, `src/import/pull-tar.c`, `src/import/pull.c`, `src/journal-remote/journal-remote-main.c`, `src/journal-remote/journal-remote-parse.c`, `src/journal-remote/journal-remote.c`, `src/journal-remote/journal-upload-journal.c`, `src/journal-remote/journal-upload.c`, `src/journal/fuzz-journald-stream.c`, `src/journal/fuzz-journald-util.c`, `src/journal/journalctl-show.c`, `src/journal/journald-audit.c`, `src/journal/journald-config.c`, `src/journal/journald-kmsg.c`, `src/journal/journald-native.c`, `src/journal/journald-stream.c`, `src/journal/journald-syslog.c`, `src/journal/journald.c`, `src/libsystemd-network/fuzz-dhcp6-client.c`, `src/libsystemd-network/fuzz-lldp-rx.c`, `src/libsystemd-network/fuzz-ndisc-rs.c`, `src/libsystemd-network/ndisc-internal.h`, `src/libsystemd-network/sd-dhcp-server-lease.c`, `src/libsystemd-network/sd-dhcp-server.c`, `src/libsystemd-network/sd-lldp-tx.c`, `src/libsystemd-network/test-acd.c`, `src/libsystemd-network/test-dhcp-client.c`, `src/libsystemd-network/test-dhcp-server.c`, `src/libsystemd-network/test-dhcp6-client.c`, `src/libsystemd-network/test-ipv4ll-manual.c`, `src/libsystemd-network/test-ipv4ll.c`, `src/libsystemd-network/test-lldp-rx.c`, `src/libsystemd-network/test-ndisc-ra.c`, `src/libsystemd/sd-bus/sd-bus.c`, `src/libsystemd/sd-bus/test-bus-track.c`, `src/libsystemd/sd-bus/test-bus-watch-bind.c`, `src/libsystemd/sd-device/device-monitor.c`, `src/libsystemd/sd-device/test-sd-device-monitor.c`, `src/libsystemd/sd-device/test-sd-device.c`, `src/libsystemd/sd-event/event-source.h`, `src/libsystemd/sd-event/event-util.c`, `src/libsystemd/sd-event/event-util.h`, `src/libsystemd/sd-event/sd-event.c`, `src/libsystemd/sd-event/test-event.c`, `src/libsystemd/sd-journal/journal-file.c`, `src/libsystemd/sd-netlink/sd-netlink.c`, `src/libsystemd/sd-netlink/test-netlink.c`, `src/libsystemd/sd-resolve/sd-resolve.c`, `src/libsystemd/sd-varlink/sd-varlink.c`, `src/locale/localed.c`, `src/login/logind-brightness.c`, `src/login/logind-button.c`, `src/login/logind-inhibit.c`, `src/login/logind-session.c`, `src/login/logind-user.c`, `src/login/logind-utmp.c`, `src/login/logind-varlink.c`, `src/login/logind.c`, `src/machine/machine.c`, `src/machine/machinectl.c`, `src/machine/machined-core.c`, `src/machine/machined-varlink.c`, `src/machine/machined.c`, `src/machine/operation.c`, `src/mountfsd/mountfsd.c`, `src/mountfsd/mountwork.c`, `src/mute-console/mute-console.c`, `src/network/networkd-address.c`, `src/network/networkd-ipv4ll.c`, `src/network/networkd-manager-varlink.c`, `src/network/networkd-manager.c`, `src/network/networkd-speed-meter.c`, `src/network/networkd.c`, `src/network/wait-online/wait-online-manager.c`, `src/network/wait-online/wait-online.c`, `src/notify/notify.c`, `src/nspawn/nspawn.c`, `src/nsresourced/nsresourced.c`, `src/nsresourced/nsresourcework.c`, `src/oom/oomd-manager.c`, `src/oom/oomd.c`, `src/portable/portabled-image.c`, `src/portable/portabled-operation.c`, `src/portable/portabled.c`, `src/report/report.c`, `src/resolve/resolvectl.c`, `src/resolve/resolved-dns-scope.c`, `src/resolve/resolved-dns-server.c`, `src/resolve/resolved-dns-stream.c`, `src/resolve/resolved-dns-stub.c`, `src/resolve/resolved-dns-transaction.c`, `src/resolve/resolved-etc-hosts.c`, `src/resolve/resolved-hook.c`, `src/resolve/resolved-llmnr.c`, `src/resolve/resolved-mdns.c`, `src/resolve/resolved-socket-graveyard.c`, `src/resolve/resolved-varlink.c`, `src/resolve/resolved.c`, `src/resolve/test-dns-query.c`, `src/resolve/test-resolved-dummy-server.c`, `src/resolve/test-resolved-link.c`, `src/resolve/test-resolved-stream.c`, `src/run/run.c`, `src/shared/bus-polkit.c`, `src/shared/bus-util.c`, `src/shared/common-signal.c`, `src/shared/journal-file-util.c`, `src/shared/notify-recv.c`, `src/shared/ptyfwd.c`, `src/shared/socket-forward.c`, `src/shared/udev-util.c`, `src/shared/userdb.c`, `src/socket-proxy/socket-proxyd.c`, `src/storagetm/storagetm.c`, `src/systemctl/systemctl-is-system-running.c`, `src/systemd/sd-bus.h`, `src/systemd/sd-device.h`, `src/systemd/sd-varlink.h`, `src/sysupdate/updatectl.c`, `src/test/test-execute.c`, `src/test/test-mempress.c`, `src/test/test-varlink-idl.c`, `src/test/test-varlink.c`, `src/timedate/timedatectl.c`, `src/timedate/timedated.c`, `src/timesync/timesyncd.c`, `src/timesync/wait-sync.c`, `src/udev/udev-ctrl.c`, `src/udev/udev-manager-ctrl.c`, `src/udev/udev-manager.h`, `src/udev/udev-spawn.c`, `src/udev/udev-worker.c`, `src/udev/udevadm-monitor.c`, `src/udev/udevadm-settle.c`, `src/udev/udevadm-trigger.c`, `src/udev/udevadm-wait.c`, `src/userdb/userdbd.c`, `src/vmspawn/vmspawn.c`
+
+## src/systemd/sd-gpt.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdgpthfoo` (macro, line 3) `#define foosdgpthfoo`
+  - `SD_GPT_ROOT_ALPHA` (macro, line 24) `#define SD_GPT_ROOT_ALPHA`
+  - `SD_GPT_ROOT_ARC` (macro, line 26) `#define SD_GPT_ROOT_ARC`
+  - `SD_GPT_ROOT_ARM` (macro, line 27) `#define SD_GPT_ROOT_ARM`
+  - `SD_GPT_ROOT_ARM64` (macro, line 28) `#define SD_GPT_ROOT_ARM64`
+  - `SD_GPT_ROOT_IA64` (macro, line 29) `#define SD_GPT_ROOT_IA64`
+  - `SD_GPT_ROOT_LOONGARCH64` (macro, line 30) `#define SD_GPT_ROOT_LOONGARCH64`
+  - `SD_GPT_ROOT_MIPS` (macro, line 31) `#define SD_GPT_ROOT_MIPS`
+  - `SD_GPT_ROOT_MIPS64` (macro, line 32) `#define SD_GPT_ROOT_MIPS64`
+  - `SD_GPT_ROOT_MIPS_LE` (macro, line 33) `#define SD_GPT_ROOT_MIPS_LE`
+  - `SD_GPT_ROOT_MIPS64_LE` (macro, line 34) `#define SD_GPT_ROOT_MIPS64_LE`
+  - `SD_GPT_ROOT_PARISC` (macro, line 35) `#define SD_GPT_ROOT_PARISC`
+  - `SD_GPT_ROOT_PPC` (macro, line 36) `#define SD_GPT_ROOT_PPC`
+  - `SD_GPT_ROOT_PPC64` (macro, line 37) `#define SD_GPT_ROOT_PPC64`
+  - `SD_GPT_ROOT_PPC64_LE` (macro, line 38) `#define SD_GPT_ROOT_PPC64_LE`
+  - `SD_GPT_ROOT_RISCV32` (macro, line 39) `#define SD_GPT_ROOT_RISCV32`
+  - `SD_GPT_ROOT_RISCV64` (macro, line 40) `#define SD_GPT_ROOT_RISCV64`
+  - `SD_GPT_ROOT_S390` (macro, line 41) `#define SD_GPT_ROOT_S390`
+  - `SD_GPT_ROOT_S390X` (macro, line 42) `#define SD_GPT_ROOT_S390X`
+  - `SD_GPT_ROOT_TILEGX` (macro, line 43) `#define SD_GPT_ROOT_TILEGX`
+  - `SD_GPT_ROOT_X86` (macro, line 44) `#define SD_GPT_ROOT_X86`
+  - `SD_GPT_ROOT_X86_64` (macro, line 45) `#define SD_GPT_ROOT_X86_64`
+  - `SD_GPT_USR_ALPHA` (macro, line 46) `#define SD_GPT_USR_ALPHA`
+  - `SD_GPT_USR_ARC` (macro, line 47) `#define SD_GPT_USR_ARC`
+  - `SD_GPT_USR_ARM` (macro, line 48) `#define SD_GPT_USR_ARM`
+  - `SD_GPT_USR_ARM64` (macro, line 49) `#define SD_GPT_USR_ARM64`
+  - `SD_GPT_USR_IA64` (macro, line 50) `#define SD_GPT_USR_IA64`
+  - `SD_GPT_USR_LOONGARCH64` (macro, line 51) `#define SD_GPT_USR_LOONGARCH64`
+  - `SD_GPT_USR_MIPS` (macro, line 52) `#define SD_GPT_USR_MIPS`
+  - `SD_GPT_USR_MIPS64` (macro, line 53) `#define SD_GPT_USR_MIPS64`
+  - `SD_GPT_USR_MIPS_LE` (macro, line 54) `#define SD_GPT_USR_MIPS_LE`
+  - `SD_GPT_USR_MIPS64_LE` (macro, line 55) `#define SD_GPT_USR_MIPS64_LE`
+  - `SD_GPT_USR_PARISC` (macro, line 56) `#define SD_GPT_USR_PARISC`
+  - `SD_GPT_USR_PPC` (macro, line 57) `#define SD_GPT_USR_PPC`
+  - `SD_GPT_USR_PPC64` (macro, line 58) `#define SD_GPT_USR_PPC64`
+  - `SD_GPT_USR_PPC64_LE` (macro, line 59) `#define SD_GPT_USR_PPC64_LE`
+  - `SD_GPT_USR_RISCV32` (macro, line 60) `#define SD_GPT_USR_RISCV32`
+  - `SD_GPT_USR_RISCV64` (macro, line 61) `#define SD_GPT_USR_RISCV64`
+  - `SD_GPT_USR_S390` (macro, line 62) `#define SD_GPT_USR_S390`
+  - `SD_GPT_USR_S390X` (macro, line 63) `#define SD_GPT_USR_S390X`
+  - `SD_GPT_USR_TILEGX` (macro, line 64) `#define SD_GPT_USR_TILEGX`
+  - `SD_GPT_USR_X86` (macro, line 65) `#define SD_GPT_USR_X86`
+  - `SD_GPT_USR_X86_64` (macro, line 66) `#define SD_GPT_USR_X86_64`
+  - `SD_GPT_ROOT_ALPHA_VERITY` (macro, line 70) `#define SD_GPT_ROOT_ALPHA_VERITY`
+  - `SD_GPT_ROOT_ARC_VERITY` (macro, line 71) `#define SD_GPT_ROOT_ARC_VERITY`
+  - `SD_GPT_ROOT_ARM_VERITY` (macro, line 72) `#define SD_GPT_ROOT_ARM_VERITY`
+  - `SD_GPT_ROOT_ARM64_VERITY` (macro, line 73) `#define SD_GPT_ROOT_ARM64_VERITY`
+  - `SD_GPT_ROOT_IA64_VERITY` (macro, line 74) `#define SD_GPT_ROOT_IA64_VERITY`
+  - `SD_GPT_ROOT_LOONGARCH64_VERITY` (macro, line 75) `#define SD_GPT_ROOT_LOONGARCH64_VERITY`
+  - `SD_GPT_ROOT_MIPS_VERITY` (macro, line 76) `#define SD_GPT_ROOT_MIPS_VERITY`
+  - `SD_GPT_ROOT_MIPS64_VERITY` (macro, line 77) `#define SD_GPT_ROOT_MIPS64_VERITY`
+  - `SD_GPT_ROOT_MIPS_LE_VERITY` (macro, line 78) `#define SD_GPT_ROOT_MIPS_LE_VERITY`
+  - `SD_GPT_ROOT_MIPS64_LE_VERITY` (macro, line 79) `#define SD_GPT_ROOT_MIPS64_LE_VERITY`
+  - `SD_GPT_ROOT_PARISC_VERITY` (macro, line 80) `#define SD_GPT_ROOT_PARISC_VERITY`
+  - `SD_GPT_ROOT_PPC64_LE_VERITY` (macro, line 81) `#define SD_GPT_ROOT_PPC64_LE_VERITY`
+  - `SD_GPT_ROOT_PPC64_VERITY` (macro, line 82) `#define SD_GPT_ROOT_PPC64_VERITY`
+  - `SD_GPT_ROOT_PPC_VERITY` (macro, line 83) `#define SD_GPT_ROOT_PPC_VERITY`
+  - `SD_GPT_ROOT_RISCV32_VERITY` (macro, line 84) `#define SD_GPT_ROOT_RISCV32_VERITY`
+  - `SD_GPT_ROOT_RISCV64_VERITY` (macro, line 85) `#define SD_GPT_ROOT_RISCV64_VERITY`
+  - `SD_GPT_ROOT_S390_VERITY` (macro, line 86) `#define SD_GPT_ROOT_S390_VERITY`
+  - `SD_GPT_ROOT_S390X_VERITY` (macro, line 87) `#define SD_GPT_ROOT_S390X_VERITY`
+  - `SD_GPT_ROOT_TILEGX_VERITY` (macro, line 88) `#define SD_GPT_ROOT_TILEGX_VERITY`
+  - `SD_GPT_ROOT_X86_64_VERITY` (macro, line 89) `#define SD_GPT_ROOT_X86_64_VERITY`
+  - `SD_GPT_ROOT_X86_VERITY` (macro, line 90) `#define SD_GPT_ROOT_X86_VERITY`
+  - `SD_GPT_USR_ALPHA_VERITY` (macro, line 91) `#define SD_GPT_USR_ALPHA_VERITY`
+  - `SD_GPT_USR_ARC_VERITY` (macro, line 92) `#define SD_GPT_USR_ARC_VERITY`
+  - `SD_GPT_USR_ARM_VERITY` (macro, line 93) `#define SD_GPT_USR_ARM_VERITY`
+  - `SD_GPT_USR_ARM64_VERITY` (macro, line 94) `#define SD_GPT_USR_ARM64_VERITY`
+  - `SD_GPT_USR_IA64_VERITY` (macro, line 95) `#define SD_GPT_USR_IA64_VERITY`
+  - `SD_GPT_USR_LOONGARCH64_VERITY` (macro, line 96) `#define SD_GPT_USR_LOONGARCH64_VERITY`
+  - `SD_GPT_USR_MIPS_VERITY` (macro, line 97) `#define SD_GPT_USR_MIPS_VERITY`
+  - `SD_GPT_USR_MIPS64_VERITY` (macro, line 98) `#define SD_GPT_USR_MIPS64_VERITY`
+  - `SD_GPT_USR_MIPS_LE_VERITY` (macro, line 99) `#define SD_GPT_USR_MIPS_LE_VERITY`
+  - `SD_GPT_USR_MIPS64_LE_VERITY` (macro, line 100) `#define SD_GPT_USR_MIPS64_LE_VERITY`
+  - `SD_GPT_USR_PARISC_VERITY` (macro, line 101) `#define SD_GPT_USR_PARISC_VERITY`
+  - `SD_GPT_USR_PPC64_LE_VERITY` (macro, line 102) `#define SD_GPT_USR_PPC64_LE_VERITY`
+  - `SD_GPT_USR_PPC64_VERITY` (macro, line 103) `#define SD_GPT_USR_PPC64_VERITY`
+  - `SD_GPT_USR_PPC_VERITY` (macro, line 104) `#define SD_GPT_USR_PPC_VERITY`
+  - `SD_GPT_USR_RISCV32_VERITY` (macro, line 105) `#define SD_GPT_USR_RISCV32_VERITY`
+  - `SD_GPT_USR_RISCV64_VERITY` (macro, line 106) `#define SD_GPT_USR_RISCV64_VERITY`
+  - `SD_GPT_USR_S390_VERITY` (macro, line 107) `#define SD_GPT_USR_S390_VERITY`
+  - `SD_GPT_USR_S390X_VERITY` (macro, line 108) `#define SD_GPT_USR_S390X_VERITY`
+  - `SD_GPT_USR_TILEGX_VERITY` (macro, line 109) `#define SD_GPT_USR_TILEGX_VERITY`
+  - `SD_GPT_USR_X86_64_VERITY` (macro, line 110) `#define SD_GPT_USR_X86_64_VERITY`
+  - `SD_GPT_USR_X86_VERITY` (macro, line 111) `#define SD_GPT_USR_X86_VERITY`
+  - `SD_GPT_ROOT_ALPHA_VERITY_SIG` (macro, line 114) `#define SD_GPT_ROOT_ALPHA_VERITY_SIG`
+  - `SD_GPT_ROOT_ARC_VERITY_SIG` (macro, line 115) `#define SD_GPT_ROOT_ARC_VERITY_SIG`
+  - `SD_GPT_ROOT_ARM_VERITY_SIG` (macro, line 116) `#define SD_GPT_ROOT_ARM_VERITY_SIG`
+  - `SD_GPT_ROOT_ARM64_VERITY_SIG` (macro, line 117) `#define SD_GPT_ROOT_ARM64_VERITY_SIG`
+  - `SD_GPT_ROOT_IA64_VERITY_SIG` (macro, line 118) `#define SD_GPT_ROOT_IA64_VERITY_SIG`
+  - `SD_GPT_ROOT_LOONGARCH64_VERITY_SIG` (macro, line 119) `#define SD_GPT_ROOT_LOONGARCH64_VERITY_SIG`
+  - `SD_GPT_ROOT_MIPS_VERITY_SIG` (macro, line 120) `#define SD_GPT_ROOT_MIPS_VERITY_SIG`
+  - `SD_GPT_ROOT_MIPS64_VERITY_SIG` (macro, line 121) `#define SD_GPT_ROOT_MIPS64_VERITY_SIG`
+  - `SD_GPT_ROOT_MIPS_LE_VERITY_SIG` (macro, line 122) `#define SD_GPT_ROOT_MIPS_LE_VERITY_SIG`
+  - `SD_GPT_ROOT_MIPS64_LE_VERITY_SIG` (macro, line 123) `#define SD_GPT_ROOT_MIPS64_LE_VERITY_SIG`
+  - `SD_GPT_ROOT_PARISC_VERITY_SIG` (macro, line 124) `#define SD_GPT_ROOT_PARISC_VERITY_SIG`
+  - `SD_GPT_ROOT_PPC64_LE_VERITY_SIG` (macro, line 125) `#define SD_GPT_ROOT_PPC64_LE_VERITY_SIG`
+  - `SD_GPT_ROOT_PPC64_VERITY_SIG` (macro, line 126) `#define SD_GPT_ROOT_PPC64_VERITY_SIG`
+  - `SD_GPT_ROOT_PPC_VERITY_SIG` (macro, line 127) `#define SD_GPT_ROOT_PPC_VERITY_SIG`
+  - `SD_GPT_ROOT_RISCV32_VERITY_SIG` (macro, line 128) `#define SD_GPT_ROOT_RISCV32_VERITY_SIG`
+  - `SD_GPT_ROOT_RISCV64_VERITY_SIG` (macro, line 129) `#define SD_GPT_ROOT_RISCV64_VERITY_SIG`
+  - `SD_GPT_ROOT_S390_VERITY_SIG` (macro, line 130) `#define SD_GPT_ROOT_S390_VERITY_SIG`
+  - `SD_GPT_ROOT_S390X_VERITY_SIG` (macro, line 131) `#define SD_GPT_ROOT_S390X_VERITY_SIG`
+  - `SD_GPT_ROOT_TILEGX_VERITY_SIG` (macro, line 132) `#define SD_GPT_ROOT_TILEGX_VERITY_SIG`
+  - `SD_GPT_ROOT_X86_64_VERITY_SIG` (macro, line 133) `#define SD_GPT_ROOT_X86_64_VERITY_SIG`
+  - `SD_GPT_ROOT_X86_VERITY_SIG` (macro, line 134) `#define SD_GPT_ROOT_X86_VERITY_SIG`
+  - `SD_GPT_USR_ALPHA_VERITY_SIG` (macro, line 135) `#define SD_GPT_USR_ALPHA_VERITY_SIG`
+  - `SD_GPT_USR_ARC_VERITY_SIG` (macro, line 136) `#define SD_GPT_USR_ARC_VERITY_SIG`
+  - `SD_GPT_USR_ARM_VERITY_SIG` (macro, line 137) `#define SD_GPT_USR_ARM_VERITY_SIG`
+  - `SD_GPT_USR_ARM64_VERITY_SIG` (macro, line 138) `#define SD_GPT_USR_ARM64_VERITY_SIG`
+  - `SD_GPT_USR_IA64_VERITY_SIG` (macro, line 139) `#define SD_GPT_USR_IA64_VERITY_SIG`
+  - `SD_GPT_USR_LOONGARCH64_VERITY_SIG` (macro, line 140) `#define SD_GPT_USR_LOONGARCH64_VERITY_SIG`
+  - `SD_GPT_USR_MIPS_VERITY_SIG` (macro, line 141) `#define SD_GPT_USR_MIPS_VERITY_SIG`
+  - `SD_GPT_USR_MIPS64_VERITY_SIG` (macro, line 142) `#define SD_GPT_USR_MIPS64_VERITY_SIG`
+  - `SD_GPT_USR_MIPS_LE_VERITY_SIG` (macro, line 143) `#define SD_GPT_USR_MIPS_LE_VERITY_SIG`
+  - `SD_GPT_USR_MIPS64_LE_VERITY_SIG` (macro, line 144) `#define SD_GPT_USR_MIPS64_LE_VERITY_SIG`
+  - `SD_GPT_USR_PARISC_VERITY_SIG` (macro, line 145) `#define SD_GPT_USR_PARISC_VERITY_SIG`
+  - `SD_GPT_USR_PPC64_LE_VERITY_SIG` (macro, line 146) `#define SD_GPT_USR_PPC64_LE_VERITY_SIG`
+  - `SD_GPT_USR_PPC64_VERITY_SIG` (macro, line 147) `#define SD_GPT_USR_PPC64_VERITY_SIG`
+  - `SD_GPT_USR_PPC_VERITY_SIG` (macro, line 148) `#define SD_GPT_USR_PPC_VERITY_SIG`
+  - `SD_GPT_USR_RISCV32_VERITY_SIG` (macro, line 149) `#define SD_GPT_USR_RISCV32_VERITY_SIG`
+  - `SD_GPT_USR_RISCV64_VERITY_SIG` (macro, line 150) `#define SD_GPT_USR_RISCV64_VERITY_SIG`
+  - `SD_GPT_USR_S390_VERITY_SIG` (macro, line 151) `#define SD_GPT_USR_S390_VERITY_SIG`
+  - `SD_GPT_USR_S390X_VERITY_SIG` (macro, line 152) `#define SD_GPT_USR_S390X_VERITY_SIG`
+  - `SD_GPT_USR_TILEGX_VERITY_SIG` (macro, line 153) `#define SD_GPT_USR_TILEGX_VERITY_SIG`
+  - `SD_GPT_USR_X86_64_VERITY_SIG` (macro, line 154) `#define SD_GPT_USR_X86_64_VERITY_SIG`
+  - `SD_GPT_USR_X86_VERITY_SIG` (macro, line 155) `#define SD_GPT_USR_X86_VERITY_SIG`
+  - `SD_GPT_ESP` (macro, line 156) `#define SD_GPT_ESP`
+  - `SD_GPT_ESP_STR` (macro, line 158) `#define SD_GPT_ESP_STR`
+  - `SD_GPT_XBOOTLDR` (macro, line 159) `#define SD_GPT_XBOOTLDR`
+  - `SD_GPT_XBOOTLDR_STR` (macro, line 160) `#define SD_GPT_XBOOTLDR_STR`
+  - `SD_GPT_SWAP` (macro, line 161) `#define SD_GPT_SWAP`
+  - `SD_GPT_SWAP_STR` (macro, line 162) `#define SD_GPT_SWAP_STR`
+  - `SD_GPT_HOME` (macro, line 163) `#define SD_GPT_HOME`
+  - `SD_GPT_HOME_STR` (macro, line 164) `#define SD_GPT_HOME_STR`
+  - `SD_GPT_SRV` (macro, line 165) `#define SD_GPT_SRV`
+  - `SD_GPT_SRV_STR` (macro, line 166) `#define SD_GPT_SRV_STR`
+  - `SD_GPT_VAR` (macro, line 167) `#define SD_GPT_VAR`
+  - `SD_GPT_VAR_STR` (macro, line 168) `#define SD_GPT_VAR_STR`
+  - `SD_GPT_TMP` (macro, line 169) `#define SD_GPT_TMP`
+  - `SD_GPT_TMP_STR` (macro, line 170) `#define SD_GPT_TMP_STR`
+  - `SD_GPT_USER_HOME` (macro, line 171) `#define SD_GPT_USER_HOME`
+  - `SD_GPT_USER_HOME_STR` (macro, line 172) `#define SD_GPT_USER_HOME_STR`
+  - `SD_GPT_LINUX_GENERIC` (macro, line 173) `#define SD_GPT_LINUX_GENERIC`
+  - `SD_GPT_LINUX_GENERIC_STR` (macro, line 174) `#define SD_GPT_LINUX_GENERIC_STR`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 178) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 179) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 180) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 181) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 182) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 183) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 186) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 187) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 188) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 189) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 190) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 191) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 194) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_SECONDARY` (macro, line 195) `#  define SD_GPT_ROOT_SECONDARY`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 196) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_SECONDARY_VERITY` (macro, line 197) `#  define SD_GPT_ROOT_SECONDARY_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 198) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_SECONDARY_VERITY_SIG` (macro, line 199) `#  define SD_GPT_ROOT_SECONDARY_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 200) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_SECONDARY` (macro, line 201) `#  define SD_GPT_USR_SECONDARY`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 202) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_SECONDARY_VERITY` (macro, line 203) `#  define SD_GPT_USR_SECONDARY_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 204) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_SECONDARY_VERITY_SIG` (macro, line 205) `#  define SD_GPT_USR_SECONDARY_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 207) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 208) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 209) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 210) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 211) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 212) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 215) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 216) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 217) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 218) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 219) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 220) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 223) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 224) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 225) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 226) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 227) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 228) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 231) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 232) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 233) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 234) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 235) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 236) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 238) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 239) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 240) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 241) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 242) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 243) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 246) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 247) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 248) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 249) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 250) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 251) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 253) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 254) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 255) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 256) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 257) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 258) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 261) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 262) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 263) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 264) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 265) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 266) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 269) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 270) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 271) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 272) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 273) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 274) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 276) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 277) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 278) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 279) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 280) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 281) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 283) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 284) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 285) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 286) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 287) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 288) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 291) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 292) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 293) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 294) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 295) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 296) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 298) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 299) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 300) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 301) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 302) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 303) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 306) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 307) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 308) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 309) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 310) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 311) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 314) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 315) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 316) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 317) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 318) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 319) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 322) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 323) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 324) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 325) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 326) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 327) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 330) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_SECONDARY` (macro, line 331) `#  define SD_GPT_ROOT_SECONDARY`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 332) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_SECONDARY_VERITY` (macro, line 333) `#  define SD_GPT_ROOT_SECONDARY_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 334) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_ROOT_SECONDARY_VERITY_SIG` (macro, line 335) `#  define SD_GPT_ROOT_SECONDARY_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 336) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_SECONDARY` (macro, line 337) `#  define SD_GPT_USR_SECONDARY`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 338) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_SECONDARY_VERITY` (macro, line 339) `#  define SD_GPT_USR_SECONDARY_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 340) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_SECONDARY_VERITY_SIG` (macro, line 341) `#  define SD_GPT_USR_SECONDARY_VERITY_SIG`
+  - `SD_GPT_ROOT_NATIVE` (macro, line 343) `#  define SD_GPT_ROOT_NATIVE`
+  - `SD_GPT_ROOT_NATIVE_VERITY` (macro, line 344) `#  define SD_GPT_ROOT_NATIVE_VERITY`
+  - `SD_GPT_ROOT_NATIVE_VERITY_SIG` (macro, line 345) `#  define SD_GPT_ROOT_NATIVE_VERITY_SIG`
+  - `SD_GPT_USR_NATIVE` (macro, line 346) `#  define SD_GPT_USR_NATIVE`
+  - `SD_GPT_USR_NATIVE_VERITY` (macro, line 347) `#  define SD_GPT_USR_NATIVE_VERITY`
+  - `SD_GPT_USR_NATIVE_VERITY_SIG` (macro, line 348) `#  define SD_GPT_USR_NATIVE_VERITY_SIG`
+  - `SD_GPT_FLAG_REQUIRED_PARTITION` (macro, line 352) `#define SD_GPT_FLAG_REQUIRED_PARTITION`
+  - `SD_GPT_FLAG_NO_BLOCK_IO_PROTOCOL` (macro, line 353) `#define SD_GPT_FLAG_NO_BLOCK_IO_PROTOCOL`
+  - `SD_GPT_FLAG_LEGACY_BIOS_BOOTABLE` (macro, line 354) `#define SD_GPT_FLAG_LEGACY_BIOS_BOOTABLE`
+  - `SD_GPT_FLAG_READ_ONLY` (macro, line 362) `#define SD_GPT_FLAG_READ_ONLY`
+  - `SD_GPT_FLAG_NO_AUTO` (macro, line 363) `#define SD_GPT_FLAG_NO_AUTO`
+  - `SD_GPT_FLAG_GROWFS` (macro, line 364) `#define SD_GPT_FLAG_GROWFS`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-id128.h`
+- Imported by: `src/home/homed-manager.c`, `src/home/homework-luks.c`, `src/shared/find-esp.c`, `src/shared/gpt.h`
+
+## src/systemd/sd-hwdb.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_hwdb` (type_alias, line 23) `typedef struct sd_hwdb sd_hwdb;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 25) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_hwdb);`
+  - `sd_hwdb_new` (function, line 27) `int sd_hwdb_new(sd_hwdb **ret);`
+  - `sd_hwdb_new_from_path` (function, line 29) `int sd_hwdb_new_from_path(const char *path, sd_hwdb **ret);`
+  - `sd_hwdb_get` (function, line 30) `int sd_hwdb_get(sd_hwdb *hwdb, const char *modalias, const char *key, const char **value);`
+  - `sd_hwdb_seek` (function, line 32) `int sd_hwdb_seek(sd_hwdb *hwdb, const char *modalias);`
+  - `sd_hwdb_enumerate` (function, line 34) `int sd_hwdb_enumerate(sd_hwdb *hwdb, const char **key, const char **value);`
+  - `foosdhwdbhfoo` (macro, line 3) `#define foosdhwdbhfoo`
+  - `SD_HWDB_FOREACH_PROPERTY` (macro, line 37) `#define SD_HWDB_FOREACH_PROPERTY(hwdb, modalias, key, value)`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `man/hwdb-usb-device.c`, `src/libsystemd/sd-hwdb/sd-hwdb.c`, `src/libudev/libudev-hwdb.c`, `src/network/networkctl-dump-util.c`, `src/network/networkctl-status-link.c`, `src/shared/hwdb-util.h`, `src/test/test-sd-hwdb.c`, `src/udev/udev-builtin-hwdb.c`
+
+## src/systemd/sd-id128.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_id128` (union, line 30)
+  - `sd_id128_equal` (function, line 117) `static __inline__ int sd_id128_equal(sd_id128_t a, sd_id128_t b)`
+  - `sd_id128_is_null` (function, line 123) `static __inline__ int sd_id128_is_null(sd_id128_t a)`
+  - `sd_id128_is_allf` (function, line 127) `static __inline__ int sd_id128_is_allf(sd_id128_t a)`
+  - `sd_id128_in_setv` (function, line 134) `static __inline__ int sd_id128_in_setv(sd_id128_t a, va_list ap)`
+  - `sd_id128_in_set_sentinel` (function, line 146) `static __inline__ int sd_id128_in_set_sentinel(sd_id128_t a, ...)`
+  - `sd_id128_to_string` (function, line 37) `char* sd_id128_to_string(sd_id128_t id, char s[_SD_ARRAY_STATIC SD_ID128_STRING_MAX]);`
+  - `sd_id128_to_uuid_string` (function, line 39) `char* sd_id128_to_uuid_string(sd_id128_t id, char s[_SD_ARRAY_STATIC SD_ID128_UUID_STRING_MAX]);`
+  - `sd_id128_from_string` (function, line 40) `int sd_id128_from_string(const char *s, sd_id128_t *ret);`
+  - `sd_id128_randomize` (function, line 44) `int sd_id128_randomize(sd_id128_t *ret);`
+  - `sd_id128_get_machine` (function, line 46) `int sd_id128_get_machine(sd_id128_t *ret);`
+  - `sd_id128_get_boot` (function, line 48) `int sd_id128_get_boot(sd_id128_t *ret);`
+  - `sd_id128_get_invocation` (function, line 49) `int sd_id128_get_invocation(sd_id128_t *ret);`
+  - `sd_id128_get_app_specific` (function, line 50) `int sd_id128_get_app_specific(sd_id128_t base, sd_id128_t app_id, sd_id128_t *ret);`
+  - `sd_id128_get_machine_app_specific` (function, line 52) `int sd_id128_get_machine_app_specific(sd_id128_t app_id, sd_id128_t *ret);`
+  - `sd_id128_get_boot_app_specific` (function, line 53) `int sd_id128_get_boot_app_specific(sd_id128_t app_id, sd_id128_t *ret);`
+  - `sd_id128_get_invocation_app_specific` (function, line 54) `int sd_id128_get_invocation_app_specific(sd_id128_t app_id, sd_id128_t *ret);`
+  - `sd_id128_string_equal` (function, line 121) `int sd_id128_string_equal(const char *s, sd_id128_t id);`
+  - `va_start` (function, line 150) `va_start(ap, a);`
+  - `va_end` (function, line 153) `va_end(ap);`
+  - `foosdid128hfoo` (macro, line 3) `#define foosdid128hfoo`
+  - `SD_ID128_STRING_MAX` (macro, line 34) `#define SD_ID128_STRING_MAX`
+  - `SD_ID128_UUID_STRING_MAX` (macro, line 36) `#define SD_ID128_UUID_STRING_MAX`
+  - `SD_ID128_TO_STRING` (macro, line 41) `#define SD_ID128_TO_STRING(id)`
+  - `SD_ID128_TO_UUID_STRING` (macro, line 43) `#define SD_ID128_TO_UUID_STRING(id)`
+  - `SD_ID128_ARRAY` (macro, line 55) `#define SD_ID128_ARRAY(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15)`
+  - `SD_ID128_MAKE` (macro, line 59) `#define SD_ID128_MAKE(v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15)`
+  - `SD_ID128_FORMAT_STR` (macro, line 67) `#define SD_ID128_FORMAT_STR`
+  - `SD_ID128_FORMAT_VAL` (macro, line 69) `#define SD_ID128_FORMAT_VAL(x)`
+  - `SD_ID128_UUID_FORMAT_STR` (macro, line 74) `#define SD_ID128_UUID_FORMAT_STR`
+  - `SD_ID128_CONST_STR` (macro, line 75) `#define SD_ID128_CONST_STR(x)`
+  - `SD_ID128_MAKE_STR` (macro, line 111) `#define SD_ID128_MAKE_STR(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p)`
+  - `SD_ID128_MAKE_UUID_STR` (macro, line 114) `#define SD_ID128_MAKE_UUID_STR(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p)`
+  - `SD_ID128_NULL` (macro, line 131) `#define SD_ID128_NULL`
+  - `SD_ID128_ALLF` (macro, line 133) `#define SD_ID128_ALLF`
+  - `sd_id128_in_set` (macro, line 157) `#define sd_id128_in_set(a, ...)`
+- Depends on: `src/include/musl/string.h`, `src/systemd/_sd-common.h`
+- Imported by: `man/id128-app-specific.c`, `src/basic/efivars.h`, `src/basic/syslog-util.c`, `src/basic/unit-name.c`, `src/core/dbus.c`, `src/core/execute.h`, `src/core/unit.c`, `src/core/unit.h`, `src/coredump/coredump-submit.c`, `src/firstboot/firstboot.c`, `src/gpt-auto-generator/gpt-auto-generator.c`, `src/hibernate-resume/hibernate-resume-config.h`, `src/home/homed-manager.c`, `src/home/homework-luks.c`, `src/home/homework.h`, `src/hostname/hostnamectl.c`, `src/import/pull-common.c`, `src/journal/journald-context.h`, `src/journal/journald-stream.h`, `src/libsystemd-network/dhcp-duid-internal.h`, `src/libsystemd-network/sd-dhcp-server.c`, `src/libsystemd-network/sd-ipv4ll.c`, `src/libsystemd-network/sd-lldp-tx.c`, `src/libsystemd/sd-bus/bus-internal.h`, `src/libsystemd/sd-bus/test-bus-watch-bind.c`, `src/libsystemd/sd-device/sd-device.c`, `src/libsystemd/sd-event/sd-event.c`, `src/libsystemd/sd-id128/id128-util.h`, `src/libsystemd/sd-id128/sd-id128.c`, `src/libsystemd/sd-journal/catalog.c`, `src/libsystemd/sd-journal/journal-def.h`, `src/libsystemd/sd-journal/journal-vacuum.c`, `src/libsystemd/sd-journal/test-journal-interleaving.c`, `src/machine/machine.h`, `src/machine/machined-dbus.c`, `src/network/networkd-address-generation.c`, `src/nspawn/nspawn-network.c`, `src/nspawn/nspawn-settings.h`, `src/nspawn/nspawn-stub-pid1.h`, `src/nspawn/nspawn.c`, `src/random-seed/random-seed-tool.c`, `src/repart/repart.c`, `src/resolve/resolved-dns-stub.c`, `src/resolve/test-dns-packet.c`, `src/shared/blkid-util.c`, `src/shared/boot-entry.h`, `src/shared/btrfs-util.h`, `src/shared/bus-util.c`, `src/shared/condition.c`, `src/shared/conf-parser.c`, `src/shared/creds-util.c`, `src/shared/creds-util.h`, `src/shared/discover-image.h`, `src/shared/dissect-image.c`, `src/shared/dissect-image.h`, `src/shared/efi-api.h`, `src/shared/find-esp.c`, `src/shared/format-table.c`, `src/shared/gpt.h`, `src/shared/id128-print.c`, `src/shared/id128-print.h`, `src/shared/journal-importer.h`, `src/shared/logs-show.c`, `src/shared/logs-show.h`, `src/shared/machine-id-setup.c`, `src/shared/machine-id-setup.h`, `src/shared/mkfs-util.h`, `src/shared/netif-util.c`, `src/shared/osc-context.h`, `src/shared/pcrextend-util.c`, `src/shared/serialize.c`, `src/shared/specifier.c`, `src/shared/udev-util.c`, `src/shared/unit-file.c`, `src/shared/user-record.h`, `src/sleep/sleep.c`, `src/systemd/sd-bus.h`, `src/systemd/sd-device.h`, `src/systemd/sd-gpt.h`, `src/systemd/sd-journal.h`, `src/systemd/sd-json.h`, `src/systemd/sd-messages.h`, `src/sysupdate/sysupdate-instance.h`, `src/sysupdate/sysupdate-partition.h`, `src/sysupdate/sysupdate-transfer.c`, `src/sysupdate/sysupdate-transfer.h`, `src/test/test-condition.c`, `src/test/test-id128.c`, `src/test/test-load-fragment.c`, `src/test/test-namespace.c`, `src/test/test-specifier.c`, `src/test/test-sysctl-util.c`, `src/test/test-tests.c`, `src/test/test-unit-name.c`, `src/udev/udev-node.c`, `src/veritysetup/veritysetup-generator.c`, `src/vmspawn/vmspawn-register.c`, `src/vmspawn/vmspawn.c`
+
+## src/systemd/sd-ipv4acd.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 27)
+  - `in_addr` (struct, line 28)
+  - `sd_event` (type_alias, line 29) `typedef struct sd_event sd_event;`
+  - `sd_ipv4acd` (type_alias, line 37) `typedef struct sd_ipv4acd sd_ipv4acd;`
+  - `void` (function, line 39) `typedef void (*sd_ipv4acd_callback_t)(sd_ipv4acd *acd, int event, void *userdata);`
+  - `int` (function, line 40) `typedef int (*sd_ipv4acd_check_mac_callback_t)(sd_ipv4acd *acd, const struct ether_addr *mac, void *userdata);`
+  - `sd_ipv4acd_detach_event` (function, line 41) `int sd_ipv4acd_detach_event(sd_ipv4acd *acd);`
+  - `sd_ipv4acd_attach_event` (function, line 43) `int sd_ipv4acd_attach_event(sd_ipv4acd *acd, sd_event *event, int64_t priority);`
+  - `sd_ipv4acd_get_address` (function, line 44) `int sd_ipv4acd_get_address(sd_ipv4acd *acd, struct in_addr *address);`
+  - `sd_ipv4acd_set_callback` (function, line 45) `int sd_ipv4acd_set_callback(sd_ipv4acd *acd, sd_ipv4acd_callback_t cb, void *userdata);`
+  - `sd_ipv4acd_set_check_mac_callback` (function, line 46) `int sd_ipv4acd_set_check_mac_callback(sd_ipv4acd *acd, sd_ipv4acd_check_mac_callback_t cb, void *userdata);`
+  - `sd_ipv4acd_set_mac` (function, line 47) `int sd_ipv4acd_set_mac(sd_ipv4acd *acd, const struct ether_addr *addr);`
+  - `sd_ipv4acd_set_ifindex` (function, line 48) `int sd_ipv4acd_set_ifindex(sd_ipv4acd *acd, int ifindex);`
+  - `sd_ipv4acd_get_ifindex` (function, line 49) `int sd_ipv4acd_get_ifindex(sd_ipv4acd *acd);`
+  - `sd_ipv4acd_set_ifname` (function, line 50) `int sd_ipv4acd_set_ifname(sd_ipv4acd *acd, const char *ifname);`
+  - `sd_ipv4acd_get_ifname` (function, line 51) `int sd_ipv4acd_get_ifname(sd_ipv4acd *acd, const char **ret);`
+  - `sd_ipv4acd_set_timeout` (function, line 52) `int sd_ipv4acd_set_timeout(sd_ipv4acd *acd, uint64_t usec);`
+  - `sd_ipv4acd_set_address` (function, line 53) `int sd_ipv4acd_set_address(sd_ipv4acd *acd, const struct in_addr *address);`
+  - `sd_ipv4acd_is_running` (function, line 54) `int sd_ipv4acd_is_running(sd_ipv4acd *acd);`
+  - `sd_ipv4acd_is_bound` (function, line 55) `int sd_ipv4acd_is_bound(sd_ipv4acd *acd);`
+  - `sd_ipv4acd_start` (function, line 56) `__extension__ int sd_ipv4acd_start(sd_ipv4acd *acd, bool reset_conflicts);`
+  - `sd_ipv4acd_stop` (function, line 57) `int sd_ipv4acd_stop(sd_ipv4acd *acd);`
+  - `sd_ipv4acd_new` (function, line 59) `int sd_ipv4acd_new(sd_ipv4acd **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 60) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_ipv4acd, sd_ipv4acd_unref);`
+  - `foosdipv4acdfoo` (macro, line 3) `#define foosdipv4acdfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/sd-ipv4acd.c`, `src/libsystemd-network/sd-ipv4ll.c`, `src/libsystemd-network/test-acd.c`, `src/network/networkd-ipv4acd.c`
+
+## src/systemd/sd-ipv4ll.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in_addr` (struct, line 27)
+  - `sd_event` (type_alias, line 28) `typedef struct sd_event sd_event;`
+  - `sd_ipv4ll` (type_alias, line 36) `typedef struct sd_ipv4ll sd_ipv4ll;`
+  - `void` (function, line 38) `typedef void (*sd_ipv4ll_callback_t)(sd_ipv4ll *ll, int event, void *userdata);`
+  - `int` (function, line 39) `typedef int (*sd_ipv4ll_check_mac_callback_t)(sd_ipv4ll *ll, const struct ether_addr *mac, void *userdata);`
+  - `sd_ipv4ll_detach_event` (function, line 40) `int sd_ipv4ll_detach_event(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_attach_event` (function, line 42) `int sd_ipv4ll_attach_event(sd_ipv4ll *ll, sd_event *event, int64_t priority);`
+  - `sd_ipv4ll_get_address` (function, line 43) `int sd_ipv4ll_get_address(sd_ipv4ll *ll, struct in_addr *address);`
+  - `sd_ipv4ll_set_callback` (function, line 44) `int sd_ipv4ll_set_callback(sd_ipv4ll *ll, sd_ipv4ll_callback_t cb, void *userdata);`
+  - `sd_ipv4ll_set_check_mac_callback` (function, line 45) `int sd_ipv4ll_set_check_mac_callback(sd_ipv4ll *ll, sd_ipv4ll_check_mac_callback_t cb, void *userdata);`
+  - `sd_ipv4ll_set_mac` (function, line 46) `int sd_ipv4ll_set_mac(sd_ipv4ll *ll, const struct ether_addr *addr);`
+  - `sd_ipv4ll_set_timeout` (function, line 47) `int sd_ipv4ll_set_timeout(sd_ipv4ll *ll, uint64_t usec);`
+  - `sd_ipv4ll_set_ifindex` (function, line 48) `int sd_ipv4ll_set_ifindex(sd_ipv4ll *ll, int ifindex);`
+  - `sd_ipv4ll_get_ifindex` (function, line 49) `int sd_ipv4ll_get_ifindex(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_set_ifname` (function, line 50) `int sd_ipv4ll_set_ifname(sd_ipv4ll *ll, const char *ifname);`
+  - `sd_ipv4ll_get_ifname` (function, line 51) `int sd_ipv4ll_get_ifname(sd_ipv4ll *ll, const char **ret);`
+  - `sd_ipv4ll_set_address` (function, line 52) `int sd_ipv4ll_set_address(sd_ipv4ll *ll, const struct in_addr *address);`
+  - `sd_ipv4ll_set_address_seed` (function, line 53) `int sd_ipv4ll_set_address_seed(sd_ipv4ll *ll, uint64_t seed);`
+  - `sd_ipv4ll_is_running` (function, line 54) `int sd_ipv4ll_is_running(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_restart` (function, line 55) `int sd_ipv4ll_restart(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_start` (function, line 56) `int sd_ipv4ll_start(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_stop` (function, line 57) `int sd_ipv4ll_stop(sd_ipv4ll *ll);`
+  - `sd_ipv4ll_new` (function, line 59) `int sd_ipv4ll_new(sd_ipv4ll **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 60) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_ipv4ll, sd_ipv4ll_unref);`
+  - `foosdipv4llfoo` (macro, line 3) `#define foosdipv4llfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/sd-ipv4ll.c`, `src/libsystemd-network/test-ipv4ll-manual.c`, `src/libsystemd-network/test-ipv4ll.c`, `src/network/networkd-dhcp4.c`, `src/network/networkd-ipv4ll.c`, `src/network/networkd-link.c`
+
+## src/systemd/sd-journal.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_journal` (type_alias, line 59) `typedef struct sd_journal sd_journal;`
+  - `sd_journal_print` (function, line 31) `int sd_journal_print(int priority, const char *format, ...) _sd_printf_(2, 3);`
+  - `sd_journal_printv` (function, line 32) `int sd_journal_printv(int priority, const char *format, va_list ap) _sd_printf_(2, 0);`
+  - `sd_journal_sendv` (function, line 34) `int sd_journal_sendv(const struct iovec *iov, int n);`
+  - `sd_journal_perror` (function, line 35) `int sd_journal_perror(const char *message);`
+  - `sd_journal_print_with_location` (function, line 38) `int sd_journal_print_with_location(int priority, const char *file, const char *line, const char *func, const char *format, ...) _sd_printf_(5, 6);`
+  - `sd_journal_printv_with_location` (function, line 39) `int sd_journal_printv_with_location(int priority, const char *file, const char *line, const char *func, const char *format, va_list ap) _sd_printf_(5, 0);`
+  - `sd_journal_sendv_with_location` (function, line 41) `int sd_journal_sendv_with_location(const char *file, const char *line, const char *func, const struct iovec *iov, int n);`
+  - `sd_journal_perror_with_location` (function, line 42) `int sd_journal_perror_with_location(const char *file, const char *line, const char *func, const char *message);`
+  - `sd_journal_stream_fd` (function, line 54) `int sd_journal_stream_fd(const char *identifier, int priority, int level_prefix);`
+  - `sd_journal_stream_fd_with_namespace` (function, line 56) `int sd_journal_stream_fd_with_namespace(const char *name_space, const char *identifier, int priority, int level_prefix);`
+  - `sd_journal_open` (function, line 83) `int sd_journal_open(sd_journal **ret, int flags);`
+  - `sd_journal_open_namespace` (function, line 85) `int sd_journal_open_namespace(sd_journal **ret, const char *name_space, int flags);`
+  - `sd_journal_open_directory` (function, line 86) `int sd_journal_open_directory(sd_journal **ret, const char *path, int flags);`
+  - `sd_journal_open_directory_fd` (function, line 87) `int sd_journal_open_directory_fd(sd_journal **ret, int fd, int flags);`
+  - `sd_journal_open_files` (function, line 88) `int sd_journal_open_files(sd_journal **ret, const char **paths, int flags);`
+  - `sd_journal_open_files_fd` (function, line 89) `int sd_journal_open_files_fd(sd_journal **ret, int fds[], unsigned n_fds, int flags);`
+  - `sd_journal_close` (function, line 91) `void sd_journal_close(sd_journal *j);`
+  - `sd_journal_previous` (function, line 92) `int sd_journal_previous(sd_journal *j);`
+  - `sd_journal_next` (function, line 94) `int sd_journal_next(sd_journal *j);`
+  - `sd_journal_step_one` (function, line 95) `int sd_journal_step_one(sd_journal *j, int advanced);`
+  - `sd_journal_previous_skip` (function, line 96) `int sd_journal_previous_skip(sd_journal *j, uint64_t skip);`
+  - `sd_journal_next_skip` (function, line 98) `int sd_journal_next_skip(sd_journal *j, uint64_t skip);`
+  - `sd_journal_get_realtime_usec` (function, line 99) `int sd_journal_get_realtime_usec(sd_journal *j, uint64_t *ret);`
+  - `sd_journal_get_monotonic_usec` (function, line 101) `int sd_journal_get_monotonic_usec(sd_journal *j, uint64_t *ret_monotonic, sd_id128_t *ret_boot_id);`
+  - `sd_journal_get_seqnum` (function, line 102) `int sd_journal_get_seqnum(sd_journal *j, uint64_t *ret_seqnum, sd_id128_t *ret_seqnum_id);`
+  - `sd_journal_set_data_threshold` (function, line 103) `int sd_journal_set_data_threshold(sd_journal *j, size_t sz);`
+  - `sd_journal_get_data_threshold` (function, line 105) `int sd_journal_get_data_threshold(sd_journal *j, size_t *sz);`
+  - `sd_journal_get_data` (function, line 106) `int sd_journal_get_data(sd_journal *j, const char *field, const void **ret_data, size_t *ret_size);`
+  - `sd_journal_enumerate_data` (function, line 108) `int sd_journal_enumerate_data(sd_journal *j, const void **ret_data, size_t *ret_size);`
+  - `sd_journal_enumerate_available_data` (function, line 109) `int sd_journal_enumerate_available_data(sd_journal *j, const void **ret_data, size_t *ret_size);`
+  - `sd_journal_restart_data` (function, line 110) `void sd_journal_restart_data(sd_journal *j);`
+  - `sd_journal_add_match` (function, line 111) `int sd_journal_add_match(sd_journal *j, const void *data, size_t size);`
+  - `sd_journal_add_disjunction` (function, line 113) `int sd_journal_add_disjunction(sd_journal *j);`
+  - `sd_journal_add_conjunction` (function, line 114) `int sd_journal_add_conjunction(sd_journal *j);`
+  - `sd_journal_flush_matches` (function, line 115) `void sd_journal_flush_matches(sd_journal *j);`
+  - `sd_journal_seek_head` (function, line 116) `int sd_journal_seek_head(sd_journal *j);`
+  - `sd_journal_seek_tail` (function, line 118) `int sd_journal_seek_tail(sd_journal *j);`
+  - `sd_journal_seek_monotonic_usec` (function, line 119) `int sd_journal_seek_monotonic_usec(sd_journal *j, sd_id128_t boot_id, uint64_t usec);`
+  - `sd_journal_seek_realtime_usec` (function, line 120) `int sd_journal_seek_realtime_usec(sd_journal *j, uint64_t usec);`
+  - `sd_journal_seek_cursor` (function, line 121) `int sd_journal_seek_cursor(sd_journal *j, const char *cursor);`
+  - `sd_journal_get_cursor` (function, line 122) `int sd_journal_get_cursor(sd_journal *j, char **ret);`
+  - `sd_journal_test_cursor` (function, line 124) `int sd_journal_test_cursor(sd_journal *j, const char *cursor);`
+  - `sd_journal_get_cutoff_realtime_usec` (function, line 125) `int sd_journal_get_cutoff_realtime_usec(sd_journal *j, uint64_t *from, uint64_t *to);`
+  - `sd_journal_get_cutoff_monotonic_usec` (function, line 127) `int sd_journal_get_cutoff_monotonic_usec(sd_journal *j, sd_id128_t boot_id, uint64_t *from, uint64_t *to);`
+  - `sd_journal_get_usage` (function, line 128) `int sd_journal_get_usage(sd_journal *j, uint64_t *ret_bytes);`
+  - `sd_journal_query_unique` (function, line 130) `int sd_journal_query_unique(sd_journal *j, const char *field);`
+  - `sd_journal_enumerate_unique` (function, line 132) `int sd_journal_enumerate_unique(sd_journal *j, const void **ret_data, size_t *ret_size);`
+  - `sd_journal_enumerate_available_unique` (function, line 133) `int sd_journal_enumerate_available_unique(sd_journal *j, const void **ret_data, size_t *ret_size);`
+  - `sd_journal_restart_unique` (function, line 134) `void sd_journal_restart_unique(sd_journal *j);`
+  - `sd_journal_enumerate_fields` (function, line 135) `int sd_journal_enumerate_fields(sd_journal *j, const char **ret);`
+  - `sd_journal_restart_fields` (function, line 137) `void sd_journal_restart_fields(sd_journal *j);`
+  - `sd_journal_get_fd` (function, line 138) `int sd_journal_get_fd(sd_journal *j);`
+  - `sd_journal_get_events` (function, line 140) `int sd_journal_get_events(sd_journal *j);`
+  - `sd_journal_get_timeout` (function, line 141) `int sd_journal_get_timeout(sd_journal *j, uint64_t *timeout_usec);`
+  - `sd_journal_process` (function, line 142) `int sd_journal_process(sd_journal *j);`
+  - `sd_journal_wait` (function, line 143) `int sd_journal_wait(sd_journal *j, uint64_t timeout_usec);`
+  - `sd_journal_reliable_fd` (function, line 144) `int sd_journal_reliable_fd(sd_journal *j);`
+  - `sd_journal_get_catalog` (function, line 145) `int sd_journal_get_catalog(sd_journal *j, char **ret);`
+  - `sd_journal_get_catalog_for_message_id` (function, line 147) `int sd_journal_get_catalog_for_message_id(sd_id128_t id, char **ret);`
+  - `sd_journal_has_runtime_files` (function, line 148) `int sd_journal_has_runtime_files(sd_journal *j);`
+  - `sd_journal_has_persistent_files` (function, line 150) `int sd_journal_has_persistent_files(sd_journal *j);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 173) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_journal, sd_journal_close);`
+  - `foosdjournalhfoo` (macro, line 3) `#define foosdjournalhfoo`
+  - `sd_journal_print` (macro, line 46) `#define sd_journal_print(priority, ...)`
+  - `sd_journal_printv` (macro, line 48) `#define sd_journal_printv(priority, format, ap)`
+  - `sd_journal_send` (macro, line 49) `#define sd_journal_send(...)`
+  - `sd_journal_sendv` (macro, line 50) `#define sd_journal_sendv(iovec, n)`
+  - `sd_journal_perror` (macro, line 51) `#define sd_journal_perror(message)`
+  - `SD_JOURNAL_FOREACH` (macro, line 153) `#define SD_JOURNAL_FOREACH(j)`
+  - `SD_JOURNAL_FOREACH_BACKWARDS` (macro, line 158) `#define SD_JOURNAL_FOREACH_BACKWARDS(j)`
+  - `SD_JOURNAL_FOREACH_DATA` (macro, line 163) `#define SD_JOURNAL_FOREACH_DATA(j, data, l)`
+  - `SD_JOURNAL_FOREACH_UNIQUE` (macro, line 167) `#define SD_JOURNAL_FOREACH_UNIQUE(j, data, l)`
+  - `SD_JOURNAL_FOREACH_FIELD` (macro, line 171) `#define SD_JOURNAL_FOREACH_FIELD(j, field)`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-id128.h`
+- Imported by: `man/journal-enumerate-fields.c`, `man/journal-iterate-foreach.c`, `man/journal-iterate-poll.c`, `man/journal-iterate-unique.c`, `man/journal-iterate-wait.c`, `man/journal-stream-fd.c`, `man/logcontrol-example.c`, `src/coredump/coredump-backtrace.c`, `src/coredump/coredump-submit.c`, `src/coredump/coredumpctl.c`, `src/journal-remote/fuzz-journal-remote.c`, `src/journal-remote/journal-gatewayd.c`, `src/journal-remote/journal-upload-journal.c`, `src/journal/bsod.c`, `src/journal/cat.c`, `src/journal/journalctl-filter.c`, `src/journal/journalctl-misc.c`, `src/journal/journalctl-show.c`, `src/journal/journalctl-varlink-server.c`, `src/journal/journalctl-varlink.c`, `src/journal/journalctl.c`, `src/journal/journald-manager.c`, `src/libsystemd/sd-journal/journal-send.c`, `src/libsystemd/sd-journal/sd-journal.c`, `src/libsystemd/sd-journal/test-journal-enum.c`, `src/libsystemd/sd-journal/test-journal-flush.c`, `src/libsystemd/sd-journal/test-journal-init.c`, `src/libsystemd/sd-journal/test-journal-interleaving.c`, `src/libsystemd/sd-journal/test-journal-match.c`, `src/libsystemd/sd-journal/test-journal-send.c`, `src/libsystemd/sd-journal/test-journal-stream.c`, `src/login/loginctl.c`, `src/machine/machinectl.c`, `src/network/networkctl-journal.c`, `src/pstore/pstore.c`, `src/shared/journal-util.c`, `src/shared/journal-util.h`, `src/shared/logs-show.c`, `src/systemctl/systemctl-show.c`
+
+## src/systemd/sd-json.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_json_dispatch_field` (struct, line 300)
+  - `sd_json_variant` (type_alias, line 54) `typedef struct sd_json_variant sd_json_variant;`
+  - `_SD_ENUM_TYPE_S64` (function, line 56) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_variant_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 133) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_format_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 182) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_json_parse_flags_t)`
+  - `sd_json_format_enabled` (function, line 342) `static __inline__ int sd_json_format_enabled(sd_json_format_flags_t flags)`
+  - `sd_json_variant_new_string` (function, line 71) `int sd_json_variant_new_string(sd_json_variant **ret, const char *s);`
+  - `sd_json_variant_new_stringn` (function, line 73) `int sd_json_variant_new_stringn(sd_json_variant **ret, const char *s, size_t n);`
+  - `sd_json_variant_new_base64` (function, line 74) `int sd_json_variant_new_base64(sd_json_variant **ret, const void *p, size_t n);`
+  - `sd_json_variant_new_base32hex` (function, line 75) `int sd_json_variant_new_base32hex(sd_json_variant **ret, const void *p, size_t n);`
+  - `sd_json_variant_new_hex` (function, line 76) `int sd_json_variant_new_hex(sd_json_variant **ret, const void *p, size_t n);`
+  - `sd_json_variant_new_octescape` (function, line 77) `int sd_json_variant_new_octescape(sd_json_variant **ret, const void *p, size_t n);`
+  - `sd_json_variant_new_integer` (function, line 78) `int sd_json_variant_new_integer(sd_json_variant **ret, int64_t i);`
+  - `sd_json_variant_new_unsigned` (function, line 79) `int sd_json_variant_new_unsigned(sd_json_variant **ret, uint64_t u);`
+  - `sd_json_variant_new_real` (function, line 80) `int sd_json_variant_new_real(sd_json_variant **ret, double d);`
+  - `sd_json_variant_new_boolean` (function, line 81) `int sd_json_variant_new_boolean(sd_json_variant **ret, int b);`
+  - `sd_json_variant_new_array` (function, line 82) `int sd_json_variant_new_array(sd_json_variant **ret, sd_json_variant **array, size_t n);`
+  - `sd_json_variant_new_array_bytes` (function, line 83) `int sd_json_variant_new_array_bytes(sd_json_variant **ret, const void *p, size_t n);`
+  - `sd_json_variant_new_array_strv` (function, line 84) `int sd_json_variant_new_array_strv(sd_json_variant **ret, char **l);`
+  - `sd_json_variant_new_object` (function, line 85) `int sd_json_variant_new_object(sd_json_variant **ret, sd_json_variant **array, size_t n);`
+  - `sd_json_variant_new_null` (function, line 86) `int sd_json_variant_new_null(sd_json_variant **ret);`
+  - `sd_json_variant_new_id128` (function, line 87) `int sd_json_variant_new_id128(sd_json_variant **ret, sd_id128_t id);`
+  - `sd_json_variant_new_uuid` (function, line 88) `int sd_json_variant_new_uuid(sd_json_variant **ret, sd_id128_t id);`
+  - `sd_json_variant_ref` (function, line 89) `sd_json_variant* sd_json_variant_ref(sd_json_variant *v);`
+  - `sd_json_variant_unref` (function, line 91) `sd_json_variant* sd_json_variant_unref(sd_json_variant *v);`
+  - `sd_json_variant_unref_many` (function, line 92) `void sd_json_variant_unref_many(sd_json_variant **array, size_t n);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 93) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_json_variant, sd_json_variant_unref);`
+  - `sd_json_variant_string` (function, line 95) `const char* sd_json_variant_string(sd_json_variant *v);`
+  - `sd_json_variant_integer` (function, line 97) `int64_t sd_json_variant_integer(sd_json_variant *v);`
+  - `sd_json_variant_unsigned` (function, line 98) `uint64_t sd_json_variant_unsigned(sd_json_variant *v);`
+  - `sd_json_variant_real` (function, line 99) `double sd_json_variant_real(sd_json_variant *v);`
+  - `sd_json_variant_boolean` (function, line 100) `int sd_json_variant_boolean(sd_json_variant *v);`
+  - `sd_json_variant_type` (function, line 101) `sd_json_variant_type_t sd_json_variant_type(sd_json_variant *v);`
+  - `sd_json_variant_has_type` (function, line 103) `int sd_json_variant_has_type(sd_json_variant *v, sd_json_variant_type_t type);`
+  - `sd_json_variant_is_string` (function, line 104) `int sd_json_variant_is_string(sd_json_variant *v);`
+  - `sd_json_variant_is_integer` (function, line 106) `int sd_json_variant_is_integer(sd_json_variant *v);`
+  - `sd_json_variant_is_unsigned` (function, line 107) `int sd_json_variant_is_unsigned(sd_json_variant *v);`
+  - `sd_json_variant_is_real` (function, line 108) `int sd_json_variant_is_real(sd_json_variant *v);`
+  - `sd_json_variant_is_number` (function, line 109) `int sd_json_variant_is_number(sd_json_variant *v);`
+  - `sd_json_variant_is_boolean` (function, line 110) `int sd_json_variant_is_boolean(sd_json_variant *v);`
+  - `sd_json_variant_is_array` (function, line 111) `int sd_json_variant_is_array(sd_json_variant *v);`
+  - `sd_json_variant_is_object` (function, line 112) `int sd_json_variant_is_object(sd_json_variant *v);`
+  - `sd_json_variant_is_null` (function, line 113) `int sd_json_variant_is_null(sd_json_variant *v);`
+  - `sd_json_variant_is_negative` (function, line 114) `int sd_json_variant_is_negative(sd_json_variant *v);`
+  - `sd_json_variant_is_blank_object` (function, line 116) `int sd_json_variant_is_blank_object(sd_json_variant *v);`
+  - `sd_json_variant_is_blank_array` (function, line 117) `int sd_json_variant_is_blank_array(sd_json_variant *v);`
+  - `sd_json_variant_is_normalized` (function, line 118) `int sd_json_variant_is_normalized(sd_json_variant *v);`
+  - `sd_json_variant_is_sorted` (function, line 119) `int sd_json_variant_is_sorted(sd_json_variant *v);`
+  - `sd_json_variant_elements` (function, line 120) `size_t sd_json_variant_elements(sd_json_variant *v);`
+  - `sd_json_variant_by_index` (function, line 122) `sd_json_variant* sd_json_variant_by_index(sd_json_variant *v, size_t index);`
+  - `sd_json_variant_by_key` (function, line 123) `sd_json_variant* sd_json_variant_by_key(sd_json_variant *v, const char *key);`
+  - `sd_json_variant_by_key_full` (function, line 124) `sd_json_variant* sd_json_variant_by_key_full(sd_json_variant *v, const char *key, sd_json_variant **ret_key);`
+  - `sd_json_variant_equal` (function, line 125) `int sd_json_variant_equal(sd_json_variant *a, sd_json_variant *b);`
+  - `sd_json_variant_sensitive` (function, line 127) `void sd_json_variant_sensitive(sd_json_variant *v);`
+  - `sd_json_variant_is_sensitive` (function, line 129) `int sd_json_variant_is_sensitive(sd_json_variant *v);`
+  - `sd_json_variant_is_sensitive_recursive` (function, line 130) `int sd_json_variant_is_sensitive_recursive(sd_json_variant *v);`
+  - `sd_json_variant_get_source` (function, line 131) `int sd_json_variant_get_source(sd_json_variant *v, const char **ret_source, unsigned *ret_line, unsigned *ret_column);`
+  - `sd_json_variant_format` (function, line 149) `int sd_json_variant_format(sd_json_variant *v, sd_json_format_flags_t flags, char **ret);`
+  - `sd_json_variant_dump` (function, line 151) `int sd_json_variant_dump(sd_json_variant *v, sd_json_format_flags_t flags, FILE *f, const char *prefix);`
+  - `sd_json_variant_filter` (function, line 152) `int sd_json_variant_filter(sd_json_variant **v, char **to_remove);`
+  - `sd_json_variant_set_field` (function, line 154) `int sd_json_variant_set_field(sd_json_variant **v, const char *field, sd_json_variant *value);`
+  - `sd_json_variant_set_fieldb` (function, line 156) `int sd_json_variant_set_fieldb(sd_json_variant **v, const char *field, ...);`
+  - `sd_json_variant_set_field_id128` (function, line 160) `int sd_json_variant_set_field_id128(sd_json_variant **v, const char *field, sd_id128_t value);`
+  - `sd_json_variant_set_field_uuid` (function, line 161) `int sd_json_variant_set_field_uuid(sd_json_variant **v, const char *field, sd_id128_t value);`
+  - `sd_json_variant_set_field_integer` (function, line 162) `int sd_json_variant_set_field_integer(sd_json_variant **v, const char *field, int64_t value);`
+  - `sd_json_variant_set_field_unsigned` (function, line 163) `int sd_json_variant_set_field_unsigned(sd_json_variant **v, const char *field, uint64_t value);`
+  - `sd_json_variant_set_field_boolean` (function, line 164) `int sd_json_variant_set_field_boolean(sd_json_variant **v, const char *field, int b);`
+  - `sd_json_variant_set_field_strv` (function, line 165) `int sd_json_variant_set_field_strv(sd_json_variant **v, const char *field, char **l);`
+  - `sd_json_variant_find` (function, line 166) `sd_json_variant* sd_json_variant_find(sd_json_variant *haystack, sd_json_variant *needle);`
+  - `sd_json_variant_append_array` (function, line 168) `int sd_json_variant_append_array(sd_json_variant **v, sd_json_variant *element);`
+  - `sd_json_variant_append_arrayb` (function, line 170) `int sd_json_variant_append_arrayb(sd_json_variant **v, ...);`
+  - `sd_json_variant_merge_object` (function, line 174) `int sd_json_variant_merge_object(sd_json_variant **v, sd_json_variant *m);`
+  - `sd_json_variant_merge_objectb` (function, line 176) `int sd_json_variant_merge_objectb(sd_json_variant **v, ...);`
+  - `sd_json_variant_normalize` (function, line 181) `int sd_json_variant_normalize(sd_json_variant **v);`
+  - `sd_json_parse_with_source` (function, line 189) `int sd_json_parse_with_source(const char *string, const char *source, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `sd_json_parse_with_source_continue` (function, line 191) `int sd_json_parse_with_source_continue(const char **p, const char *source, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `sd_json_parse` (function, line 192) `int sd_json_parse(const char *string, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `sd_json_parse_continue` (function, line 193) `int sd_json_parse_continue(const char **p, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `sd_json_parse_file_at` (function, line 194) `int sd_json_parse_file_at(FILE *f, int dir_fd, const char *path, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `sd_json_parse_file` (function, line 195) `int sd_json_parse_file(FILE *f, const char *path, sd_json_parse_flags_t flags, sd_json_variant **ret, unsigned *reterr_line, unsigned *reterr_column);`
+  - `int` (function, line 225) `typedef int (*sd_json_build_callback_t)(sd_json_variant **ret, const char *name, void *userdata);`
+  - `sd_json_build` (function, line 275) `int sd_json_build(sd_json_variant **ret, ...);`
+  - `sd_json_dispatch_full` (function, line 307) `int sd_json_dispatch_full(sd_json_variant *v, const sd_json_dispatch_field table[], sd_json_dispatch_callback_t bad, sd_json_dispatch_flags_t flags, void *userdata, const char **reterr_bad_field);`
+  - `sd_json_dispatch` (function, line 309) `int sd_json_dispatch(sd_json_variant *v, const sd_json_dispatch_field table[], sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_string` (function, line 310) `int sd_json_dispatch_string(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_const_string` (function, line 312) `int sd_json_dispatch_const_string(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_strv` (function, line 313) `int sd_json_dispatch_strv(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_stdbool` (function, line 314) `int sd_json_dispatch_stdbool(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_intbool` (function, line 315) `int sd_json_dispatch_intbool(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_tristate` (function, line 316) `int sd_json_dispatch_tristate(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_variant` (function, line 317) `int sd_json_dispatch_variant(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_variant_noref` (function, line 318) `int sd_json_dispatch_variant_noref(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_int64` (function, line 319) `int sd_json_dispatch_int64(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_uint64` (function, line 320) `int sd_json_dispatch_uint64(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_uint32` (function, line 321) `int sd_json_dispatch_uint32(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_int32` (function, line 322) `int sd_json_dispatch_int32(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_uint16` (function, line 323) `int sd_json_dispatch_uint16(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_int16` (function, line 324) `int sd_json_dispatch_int16(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_int8` (function, line 325) `int sd_json_dispatch_int8(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_uint8` (function, line 326) `int sd_json_dispatch_uint8(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_double` (function, line 327) `int sd_json_dispatch_double(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_uid_gid` (function, line 328) `int sd_json_dispatch_uid_gid(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_id128` (function, line 329) `int sd_json_dispatch_id128(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_signal` (function, line 330) `int sd_json_dispatch_signal(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_dispatch_unsupported` (function, line 331) `int sd_json_dispatch_unsupported(const char *name, sd_json_variant *variant, sd_json_dispatch_flags_t flags, void *userdata);`
+  - `sd_json_variant_strv` (function, line 335) `int sd_json_variant_strv(sd_json_variant *v, char ***ret);`
+  - `sd_json_variant_unbase64` (function, line 337) `int sd_json_variant_unbase64(sd_json_variant *v, void **ret, size_t *ret_size);`
+  - `sd_json_variant_unhex` (function, line 338) `int sd_json_variant_unhex(sd_json_variant *v, void **ret, size_t *ret_size);`
+  - `sd_json_variant_type_to_string` (function, line 339) `const char* sd_json_variant_type_to_string(sd_json_variant_type_t i);`
+  - `sd_json_variant_type_from_string` (function, line 341) `sd_json_variant_type_t sd_json_variant_type_from_string(const char *s);`
+  - `foosdjsonhfoo` (macro, line 3) `#define foosdjsonhfoo`
+  - `sd_json_variant_set_fieldbo` (macro, line 157) `#define sd_json_variant_set_fieldbo(v, field, ...)`
+  - `sd_json_variant_append_arraybo` (macro, line 171) `#define sd_json_variant_append_arraybo(v, ...)`
+  - `sd_json_variant_merge_objectbo` (macro, line 177) `#define sd_json_variant_merge_objectbo(v, ...)`
+  - `SD_JSON_BUILD_STRING` (macro, line 227) `#define SD_JSON_BUILD_STRING(s)`
+  - `SD_JSON_BUILD_INTEGER` (macro, line 229) `#define SD_JSON_BUILD_INTEGER(i)`
+  - `SD_JSON_BUILD_UNSIGNED` (macro, line 230) `#define SD_JSON_BUILD_UNSIGNED(u)`
+  - `SD_JSON_BUILD_REAL` (macro, line 231) `#define SD_JSON_BUILD_REAL(d)`
+  - `SD_JSON_BUILD_BOOLEAN` (macro, line 232) `#define SD_JSON_BUILD_BOOLEAN(b)`
+  - `SD_JSON_BUILD_ARRAY` (macro, line 233) `#define SD_JSON_BUILD_ARRAY(...)`
+  - `SD_JSON_BUILD_EMPTY_ARRAY` (macro, line 234) `#define SD_JSON_BUILD_EMPTY_ARRAY`
+  - `SD_JSON_BUILD_OBJECT` (macro, line 235) `#define SD_JSON_BUILD_OBJECT(...)`
+  - `SD_JSON_BUILD_EMPTY_OBJECT` (macro, line 236) `#define SD_JSON_BUILD_EMPTY_OBJECT`
+  - `SD_JSON_BUILD_PAIR` (macro, line 237) `#define SD_JSON_BUILD_PAIR(n, ...)`
+  - `SD_JSON_BUILD_PAIR_CONDITION` (macro, line 238) `#define SD_JSON_BUILD_PAIR_CONDITION(c, n, ...)`
+  - `SD_JSON_BUILD_NULL` (macro, line 239) `#define SD_JSON_BUILD_NULL`
+  - `SD_JSON_BUILD_VARIANT` (macro, line 240) `#define SD_JSON_BUILD_VARIANT(v)`
+  - `SD_JSON_BUILD_VARIANT_ARRAY` (macro, line 241) `#define SD_JSON_BUILD_VARIANT_ARRAY(v, n)`
+  - `SD_JSON_BUILD_LITERAL` (macro, line 242) `#define SD_JSON_BUILD_LITERAL(l)`
+  - `SD_JSON_BUILD_STRV` (macro, line 243) `#define SD_JSON_BUILD_STRV(l)`
+  - `SD_JSON_BUILD_BASE64` (macro, line 244) `#define SD_JSON_BUILD_BASE64(p, n)`
+  - `SD_JSON_BUILD_BASE32HEX` (macro, line 245) `#define SD_JSON_BUILD_BASE32HEX(p, n)`
+  - `SD_JSON_BUILD_HEX` (macro, line 246) `#define SD_JSON_BUILD_HEX(p, n)`
+  - `SD_JSON_BUILD_OCTESCAPE` (macro, line 247) `#define SD_JSON_BUILD_OCTESCAPE(p, n)`
+  - `SD_JSON_BUILD_BYTE_ARRAY` (macro, line 248) `#define SD_JSON_BUILD_BYTE_ARRAY(v, n)`
+  - `SD_JSON_BUILD_ID128` (macro, line 249) `#define SD_JSON_BUILD_ID128(id)`
+  - `SD_JSON_BUILD_UUID` (macro, line 250) `#define SD_JSON_BUILD_UUID(id)`
+  - `SD_JSON_BUILD_CALLBACK` (macro, line 251) `#define SD_JSON_BUILD_CALLBACK(c, u)`
+  - `SD_JSON_BUILD_PAIR_STRING` (macro, line 252) `#define SD_JSON_BUILD_PAIR_STRING(name, s)`
+  - `SD_JSON_BUILD_PAIR_INTEGER` (macro, line 254) `#define SD_JSON_BUILD_PAIR_INTEGER(name, i)`
+  - `SD_JSON_BUILD_PAIR_UNSIGNED` (macro, line 255) `#define SD_JSON_BUILD_PAIR_UNSIGNED(name, u)`
+  - `SD_JSON_BUILD_PAIR_REAL` (macro, line 256) `#define SD_JSON_BUILD_PAIR_REAL(name, d)`
+  - `SD_JSON_BUILD_PAIR_BOOLEAN` (macro, line 257) `#define SD_JSON_BUILD_PAIR_BOOLEAN(name, b)`
+  - `SD_JSON_BUILD_PAIR_ARRAY` (macro, line 258) `#define SD_JSON_BUILD_PAIR_ARRAY(name, ...)`
+  - `SD_JSON_BUILD_PAIR_EMPTY_ARRAY` (macro, line 259) `#define SD_JSON_BUILD_PAIR_EMPTY_ARRAY(name)`
+  - `SD_JSON_BUILD_PAIR_OBJECT` (macro, line 260) `#define SD_JSON_BUILD_PAIR_OBJECT(name, ...)`
+  - `SD_JSON_BUILD_PAIR_EMPTY_OBJECT` (macro, line 261) `#define SD_JSON_BUILD_PAIR_EMPTY_OBJECT(name)`
+  - `SD_JSON_BUILD_PAIR_NULL` (macro, line 262) `#define SD_JSON_BUILD_PAIR_NULL(name)`
+  - `SD_JSON_BUILD_PAIR_VARIANT` (macro, line 263) `#define SD_JSON_BUILD_PAIR_VARIANT(name, v)`
+  - `SD_JSON_BUILD_PAIR_VARIANT_ARRAY` (macro, line 264) `#define SD_JSON_BUILD_PAIR_VARIANT_ARRAY(name, v, n)`
+  - `SD_JSON_BUILD_PAIR_LITERAL` (macro, line 265) `#define SD_JSON_BUILD_PAIR_LITERAL(name, l)`
+  - `SD_JSON_BUILD_PAIR_STRV` (macro, line 266) `#define SD_JSON_BUILD_PAIR_STRV(name, l)`
+  - `SD_JSON_BUILD_PAIR_BASE64` (macro, line 267) `#define SD_JSON_BUILD_PAIR_BASE64(name, p, n)`
+  - `SD_JSON_BUILD_PAIR_BASE32HEX` (macro, line 268) `#define SD_JSON_BUILD_PAIR_BASE32HEX(name, p, n)`
+  - `SD_JSON_BUILD_PAIR_HEX` (macro, line 269) `#define SD_JSON_BUILD_PAIR_HEX(name, p, n)`
+  - `SD_JSON_BUILD_PAIR_OCTESCAPE` (macro, line 270) `#define SD_JSON_BUILD_PAIR_OCTESCAPE(name, p, n)`
+  - `SD_JSON_BUILD_PAIR_BYTE_ARRAY` (macro, line 271) `#define SD_JSON_BUILD_PAIR_BYTE_ARRAY(name, v, n)`
+  - `SD_JSON_BUILD_PAIR_ID128` (macro, line 272) `#define SD_JSON_BUILD_PAIR_ID128(name, id)`
+  - `SD_JSON_BUILD_PAIR_UUID` (macro, line 273) `#define SD_JSON_BUILD_PAIR_UUID(name, id)`
+  - `SD_JSON_BUILD_PAIR_CALLBACK` (macro, line 274) `#define SD_JSON_BUILD_PAIR_CALLBACK(name, c, u)`
+  - `sd_json_buildo` (macro, line 277) `#define sd_json_buildo(ret, ...)`
+  - `sd_json_dispatch_uint` (macro, line 332) `#define sd_json_dispatch_uint`
+  - `sd_json_dispatch_int` (macro, line 334) `#define sd_json_dispatch_int`
+- Depends on: `src/include/musl/stdio.h`, `src/include/override/fcntl.h`, `src/systemd/_sd-common.h`, `src/systemd/sd-id128.h`
+- Imported by: `src/analyze/analyze-dlopen-metadata.c`, `src/analyze/analyze-inspect-elf.c`, `src/analyze/analyze-security.c`, `src/analyze/analyze.c`, `src/bootctl/bootctl-reboot-to-firmware.c`, `src/busctl/busctl.c`, `src/core/varlink-cgroup.c`, `src/core/varlink-execute.c`, `src/core/varlink-metrics.c`, `src/core/varlink-unit.c`, `src/coredump/coredumpctl.c`, `src/creds/creds.c`, `src/cryptenroll/cryptenroll-list.c`, `src/cryptenroll/cryptenroll-tpm2.c`, `src/cryptsetup/cryptsetup-pkcs11.c`, `src/cryptsetup/cryptsetup-tokens/cryptsetup-token-systemd-fido2.c`, `src/cryptsetup/cryptsetup-tokens/cryptsetup-token-systemd-pkcs11.c`, `src/cryptsetup/cryptsetup-tokens/luks2-pkcs11.c`, `src/cryptsetup/cryptsetup-tokens/luks2-tpm2.c`, `src/cryptsetup/cryptsetup.c`, `src/factory-reset/factory-reset-tool.c`, `src/fuzz/fuzz-bootspec.c`, `src/fuzz/fuzz-json.c`, `src/fuzz/fuzz-user-record.c`, `src/hibernate-resume/hibernate-resume-config.c`, `src/home/homectl-pkcs11.c`, `src/home/homed-bus.c`, `src/home/user-record-util.c`, `src/hostname/hostnamectl.c`, `src/hostname/hostnamed.c`, `src/import/import-generator.c`, `src/import/oci-util.c`, `src/import/pull-oci.c`, `src/journal/journalctl-authenticate.c`, `src/libsystemd-network/fuzz-lldp-rx.c`, `src/libsystemd-network/sd-lldp-rx.c`, `src/libsystemd-network/test-lldp-rx.c`, `src/libsystemd/sd-json/json-util.h`, `src/libsystemd/sd-json/sd-json.c`, `src/machine/image-varlink.c`, `src/machine/machine-varlink.c`, `src/machine/machined-resolve-hook.c`, `src/measure/measure-tool.c`, `src/network/networkctl-link-info.c`, `src/network/networkctl.c`, `src/network/networkd-resolve-hook.c`, `src/network/wait-online/wait-online-manager.c`, `src/nspawn/nspawn-bind-user.c`, `src/nspawn/nspawn-oci.c`, `src/nsresourced/userns-registry.c`, `src/oom/oomd-manager.c`, `src/pcrextend/pcrextend.c`, `src/pcrlock/pcrlock.c`, `src/repart/repart.c`, `src/resolve/fuzz-resource-record.c`, `src/resolve/resolvectl.c`, `src/resolve/resolved-dns-cache.c`, `src/resolve/resolved-dns-scope.c`, `src/resolve/resolved-dns-search-domain.c`, `src/resolve/resolved-static-records.c`, `src/resolve/test-dns-cache.c`, `src/resolve/test-dns-rr.c`, `src/resolve/test-resolved-packet.c`, `src/run/run.c`, `src/shared/bootspec.c`, `src/shared/bus-polkit.h`, `src/shared/creds-util.c`, `src/shared/cryptsetup-fido2.c`, `src/shared/cryptsetup-tpm2.c`, `src/shared/cryptsetup-util.c`, `src/shared/discover-image.c`, `src/shared/dissect-image.c`, `src/shared/dns-answer.c`, `src/shared/dns-configuration.c`, `src/shared/dns-question.h`, `src/shared/elf-util.c`, `src/shared/factory-reset.c`, `src/shared/format-table.h`, `src/shared/logs-show.c`, `src/shared/nss-util.c`, `src/shared/output-mode.c`, `src/shared/resolve-hook-util.h`, `src/shared/swtpm-util.c`, `src/shared/user-record-nss.c`, `src/shared/userdb-dropin.c`, `src/sleep/sleep.c`, `src/sysext/sysext.c`, `src/systemd/sd-bus.h`, `src/systemd/sd-lldp-tx.h`, `src/systemd/sd-varlink-idl.h`, `src/systemd/sd-varlink.h`, `src/sysupdate/sysupdated.c`, `src/sysupdate/updatectl.c`, `src/test/test-json.c`, `src/test/test-parse-argument.c`, `src/test/test-user-record.c`, `src/test/test-varlink.c`, `src/udev/udev-rules.c`, `src/udev/udevadm-info.c`, `src/udev/udevadm-test.c`, `src/vmspawn/vmspawn-register.c`, `src/vmspawn/vmspawn-util.c`
+
+## src/systemd/sd-lldp-rx.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 25)
+  - `sd_event` (type_alias, line 26) `typedef struct sd_event sd_event;`
+  - `sd_lldp_rx` (type_alias, line 28) `typedef struct sd_lldp_rx sd_lldp_rx;`
+  - `sd_lldp_neighbor` (type_alias, line 29) `typedef struct sd_lldp_neighbor sd_lldp_neighbor;`
+  - `_SD_ENUM_TYPE_S64` (function, line 30) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_lldp_rx_event_t)`
+  - `void` (function, line 40) `typedef void (*sd_lldp_rx_callback_t)(sd_lldp_rx *lldp_rx, sd_lldp_rx_event_t event, sd_lldp_neighbor *n, void *userdata);`
+  - `sd_lldp_rx_new` (function, line 42) `int sd_lldp_rx_new(sd_lldp_rx **ret);`
+  - `sd_lldp_rx_start` (function, line 45) `int sd_lldp_rx_start(sd_lldp_rx *lldp_rx);`
+  - `sd_lldp_rx_stop` (function, line 47) `int sd_lldp_rx_stop(sd_lldp_rx *lldp_rx);`
+  - `sd_lldp_rx_is_running` (function, line 48) `int sd_lldp_rx_is_running(sd_lldp_rx *lldp_rx);`
+  - `sd_lldp_rx_attach_event` (function, line 49) `int sd_lldp_rx_attach_event(sd_lldp_rx *lldp_rx, sd_event *event, int64_t priority);`
+  - `sd_lldp_rx_detach_event` (function, line 51) `int sd_lldp_rx_detach_event(sd_lldp_rx *lldp_rx);`
+  - `sd_lldp_rx_get_event` (function, line 52) `sd_event *sd_lldp_rx_get_event(sd_lldp_rx *lldp_rx);`
+  - `sd_lldp_rx_set_callback` (function, line 53) `int sd_lldp_rx_set_callback(sd_lldp_rx *lldp_rx, sd_lldp_rx_callback_t cb, void *userdata);`
+  - `sd_lldp_rx_set_ifindex` (function, line 55) `int sd_lldp_rx_set_ifindex(sd_lldp_rx *lldp_rx, int ifindex);`
+  - `sd_lldp_rx_set_ifname` (function, line 56) `int sd_lldp_rx_set_ifname(sd_lldp_rx *lldp_rx, const char *ifname);`
+  - `sd_lldp_rx_get_ifname` (function, line 57) `int sd_lldp_rx_get_ifname(sd_lldp_rx *lldp_rx, const char **ret);`
+  - `sd_lldp_rx_set_neighbors_max` (function, line 60) `int sd_lldp_rx_set_neighbors_max(sd_lldp_rx *lldp_rx, uint64_t m);`
+  - `sd_lldp_rx_match_capabilities` (function, line 61) `int sd_lldp_rx_match_capabilities(sd_lldp_rx *lldp_rx, uint16_t mask);`
+  - `sd_lldp_rx_set_filter_address` (function, line 62) `int sd_lldp_rx_set_filter_address(sd_lldp_rx *lldp_rx, const struct ether_addr *address);`
+  - `sd_lldp_rx_get_neighbors` (function, line 63) `int sd_lldp_rx_get_neighbors(sd_lldp_rx *lldp_rx, sd_lldp_neighbor ***ret);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 65) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_lldp_neighbor);`
+  - `sd_lldp_neighbor_get_source_address` (function, line 69) `int sd_lldp_neighbor_get_source_address(sd_lldp_neighbor *n, struct ether_addr* address);`
+  - `sd_lldp_neighbor_get_destination_address` (function, line 70) `int sd_lldp_neighbor_get_destination_address(sd_lldp_neighbor *n, struct ether_addr* address);`
+  - `sd_lldp_neighbor_get_timestamp` (function, line 71) `int sd_lldp_neighbor_get_timestamp(sd_lldp_neighbor *n, clockid_t clock, uint64_t *ret);`
+  - `sd_lldp_neighbor_get_chassis_id` (function, line 74) `int sd_lldp_neighbor_get_chassis_id(sd_lldp_neighbor *n, uint8_t *type, const void **ret, size_t *size);`
+  - `sd_lldp_neighbor_get_chassis_id_as_string` (function, line 75) `int sd_lldp_neighbor_get_chassis_id_as_string(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_port_id` (function, line 76) `int sd_lldp_neighbor_get_port_id(sd_lldp_neighbor *n, uint8_t *type, const void **ret, size_t *size);`
+  - `sd_lldp_neighbor_get_port_id_as_string` (function, line 77) `int sd_lldp_neighbor_get_port_id_as_string(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_ttl` (function, line 78) `int sd_lldp_neighbor_get_ttl(sd_lldp_neighbor *n, uint16_t *ret_sec);`
+  - `sd_lldp_neighbor_get_system_name` (function, line 79) `int sd_lldp_neighbor_get_system_name(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_system_description` (function, line 80) `int sd_lldp_neighbor_get_system_description(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_port_description` (function, line 81) `int sd_lldp_neighbor_get_port_description(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_mud_url` (function, line 82) `int sd_lldp_neighbor_get_mud_url(sd_lldp_neighbor *n, const char **ret);`
+  - `sd_lldp_neighbor_get_system_capabilities` (function, line 83) `int sd_lldp_neighbor_get_system_capabilities(sd_lldp_neighbor *n, uint16_t *ret);`
+  - `sd_lldp_neighbor_get_enabled_capabilities` (function, line 84) `int sd_lldp_neighbor_get_enabled_capabilities(sd_lldp_neighbor *n, uint16_t *ret);`
+  - `sd_lldp_neighbor_get_port_vlan_id` (function, line 85) `int sd_lldp_neighbor_get_port_vlan_id(sd_lldp_neighbor *n, uint16_t *ret);`
+  - `sd_lldp_neighbor_tlv_rewind` (function, line 89) `int sd_lldp_neighbor_tlv_rewind(sd_lldp_neighbor *n);`
+  - `sd_lldp_neighbor_tlv_next` (function, line 90) `int sd_lldp_neighbor_tlv_next(sd_lldp_neighbor *n);`
+  - `sd_lldp_neighbor_tlv_get_type` (function, line 91) `int sd_lldp_neighbor_tlv_get_type(sd_lldp_neighbor *n, uint8_t *type);`
+  - `sd_lldp_neighbor_tlv_is_type` (function, line 92) `int sd_lldp_neighbor_tlv_is_type(sd_lldp_neighbor *n, uint8_t type);`
+  - `sd_lldp_neighbor_tlv_get_oui` (function, line 93) `int sd_lldp_neighbor_tlv_get_oui(sd_lldp_neighbor *n, uint8_t oui[_SD_ARRAY_STATIC 3], uint8_t *subtype);`
+  - `sd_lldp_neighbor_tlv_is_oui` (function, line 94) `int sd_lldp_neighbor_tlv_is_oui(sd_lldp_neighbor *n, const uint8_t oui[_SD_ARRAY_STATIC 3], uint8_t subtype);`
+  - `sd_lldp_neighbor_tlv_get_raw` (function, line 95) `int sd_lldp_neighbor_tlv_get_raw(sd_lldp_neighbor *n, const void **ret, size_t *size);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 96) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_lldp_rx, sd_lldp_rx_unref);`
+  - `foosdlldprxhfoo` (macro, line 3) `#define foosdlldprxhfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-lldp.h`
+- Imported by: `src/libsystemd-network/fuzz-lldp-rx.c`, `src/libsystemd-network/lldp-neighbor.h`, `src/libsystemd-network/lldp-rx-internal.h`, `src/libsystemd-network/sd-lldp-rx.c`, `src/libsystemd-network/test-lldp-rx.c`, `src/network/networkd-link.c`, `src/network/networkd-lldp-rx.c`
+
+## src/systemd/sd-lldp-tx.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `sd_event` (type_alias, line 27) `typedef struct sd_event sd_event;`
+  - `sd_lldp_tx` (type_alias, line 29) `typedef struct sd_lldp_tx sd_lldp_tx;`
+  - `_SD_ENUM_TYPE_S64` (function, line 30) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_lldp_multicast_mode_t)`
+  - `sd_lldp_tx_new` (function, line 39) `int sd_lldp_tx_new(sd_lldp_tx **ret);`
+  - `sd_lldp_tx_start` (function, line 42) `int sd_lldp_tx_start(sd_lldp_tx *lldp_tx);`
+  - `sd_lldp_tx_stop` (function, line 44) `int sd_lldp_tx_stop(sd_lldp_tx *lldp_tx);`
+  - `sd_lldp_tx_is_running` (function, line 45) `int sd_lldp_tx_is_running(sd_lldp_tx *lldp_tx);`
+  - `sd_lldp_tx_attach_event` (function, line 46) `int sd_lldp_tx_attach_event(sd_lldp_tx *lldp_tx, sd_event *event, int64_t priority);`
+  - `sd_lldp_tx_detach_event` (function, line 48) `int sd_lldp_tx_detach_event(sd_lldp_tx *lldp_tx);`
+  - `sd_lldp_tx_set_ifindex` (function, line 49) `int sd_lldp_tx_set_ifindex(sd_lldp_tx *lldp_tx, int ifindex);`
+  - `sd_lldp_tx_set_ifname` (function, line 51) `int sd_lldp_tx_set_ifname(sd_lldp_tx *lldp_tx, const char *ifname);`
+  - `sd_lldp_tx_get_ifname` (function, line 52) `int sd_lldp_tx_get_ifname(sd_lldp_tx *lldp_tx, const char **ret);`
+  - `sd_lldp_tx_set_multicast_mode` (function, line 53) `int sd_lldp_tx_set_multicast_mode(sd_lldp_tx *lldp_tx, sd_lldp_multicast_mode_t mode);`
+  - `sd_lldp_tx_set_hwaddr` (function, line 55) `int sd_lldp_tx_set_hwaddr(sd_lldp_tx *lldp_tx, const struct ether_addr *hwaddr);`
+  - `sd_lldp_tx_set_port_description` (function, line 56) `int sd_lldp_tx_set_port_description(sd_lldp_tx *lldp_tx, const char *port_description);`
+  - `sd_lldp_tx_set_hostname` (function, line 57) `int sd_lldp_tx_set_hostname(sd_lldp_tx *lldp_tx, const char *hostname);`
+  - `sd_lldp_tx_set_pretty_hostname` (function, line 58) `int sd_lldp_tx_set_pretty_hostname(sd_lldp_tx *lldp_tx, const char *pretty_hostname);`
+  - `sd_lldp_tx_set_capabilities` (function, line 59) `int sd_lldp_tx_set_capabilities(sd_lldp_tx *lldp_tx, uint16_t supported, uint16_t enabled);`
+  - `sd_lldp_tx_set_mud_url` (function, line 60) `int sd_lldp_tx_set_mud_url(sd_lldp_tx *lldp_tx, const char *mud_url);`
+  - `sd_lldp_tx_set_vlan_id` (function, line 61) `int sd_lldp_tx_set_vlan_id(sd_lldp_tx *lldp_tx, uint16_t vlan_id);`
+  - `sd_lldp_tx_describe` (function, line 62) `int sd_lldp_tx_describe(sd_lldp_tx *lldp_tx, sd_json_variant **ret);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 64) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_lldp_tx, sd_lldp_tx_unref);`
+  - `foosdlldptxhfoo` (macro, line 3) `#define foosdlldptxhfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-json.h`, `src/systemd/sd-lldp.h`
+- Imported by: `src/libsystemd-network/sd-lldp-tx.c`, `src/network/networkd-lldp-tx.c`, `src/network/networkd-network.h`
+
+## src/systemd/sd-lldp.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdlldphfoo` (macro, line 3) `#define foosdlldphfoo`
+  - `SD_LLDP_SYSTEM_CAPABILITIES_ALL` (macro, line 76) `#define SD_LLDP_SYSTEM_CAPABILITIES_ALL`
+  - `SD_LLDP_SYSTEM_CAPABILITIES_ALL_ROUTERS` (macro, line 78) `#define SD_LLDP_SYSTEM_CAPABILITIES_ALL_ROUTERS`
+  - `_SD_LLDP_OUI_802_1` (macro, line 89) `#define _SD_LLDP_OUI_802_1`
+  - `SD_LLDP_OUI_802_1` (macro, line 91) `#define SD_LLDP_OUI_802_1`
+  - `SD_LLDP_OUI_802_1_SUBTYPE_VLAN_ID` (macro, line 92) `#define SD_LLDP_OUI_802_1_SUBTYPE_VLAN_ID`
+  - `SD_LLDP_OUI_802_1_VLAN_ID` (macro, line 94) `#define SD_LLDP_OUI_802_1_VLAN_ID`
+  - `SD_LLDP_OUI_802_3` (macro, line 96) `#define SD_LLDP_OUI_802_3`
+  - `_SD_LLDP_OUI_IANA` (macro, line 98) `#define _SD_LLDP_OUI_IANA`
+  - `SD_LLDP_OUI_IANA` (macro, line 100) `#define SD_LLDP_OUI_IANA`
+  - `SD_LLDP_OUI_IANA_SUBTYPE_MUD` (macro, line 101) `#define SD_LLDP_OUI_IANA_SUBTYPE_MUD`
+  - `SD_LLDP_OUI_IANA_MUD` (macro, line 103) `#define SD_LLDP_OUI_IANA_MUD`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/systemd/sd-lldp-rx.h`, `src/systemd/sd-lldp-tx.h`
+
+## src/systemd/sd-login.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_login_monitor` (type_alias, line 246) `typedef struct sd_login_monitor sd_login_monitor;`
+  - `sd_pid_get_session` (function, line 48) `int sd_pid_get_session(pid_t pid, char **ret_session);`
+  - `sd_pid_get_owner_uid` (function, line 55) `int sd_pid_get_owner_uid(pid_t pid, uid_t *ret_uid);`
+  - `sd_pid_get_unit` (function, line 59) `int sd_pid_get_unit(pid_t pid, char **ret_unit);`
+  - `sd_pid_get_user_unit` (function, line 64) `int sd_pid_get_user_unit(pid_t pid, char **ret_unit);`
+  - `sd_pid_get_slice` (function, line 67) `int sd_pid_get_slice(pid_t pid, char **ret_slice);`
+  - `sd_pid_get_user_slice` (function, line 70) `int sd_pid_get_user_slice(pid_t pid, char **ret_slice);`
+  - `sd_pid_get_machine_name` (function, line 74) `int sd_pid_get_machine_name(pid_t pid, char **ret_machine);`
+  - `sd_pid_get_cgroup` (function, line 78) `int sd_pid_get_cgroup(pid_t pid, char **ret_cgroup);`
+  - `sd_pidfd_get_session` (function, line 83) `int sd_pidfd_get_session(int pidfd, char **ret_session);`
+  - `sd_pidfd_get_owner_uid` (function, line 84) `int sd_pidfd_get_owner_uid(int pidfd, uid_t *ret_uid);`
+  - `sd_pidfd_get_unit` (function, line 85) `int sd_pidfd_get_unit(int pidfd, char **ret_unit);`
+  - `sd_pidfd_get_user_unit` (function, line 86) `int sd_pidfd_get_user_unit(int pidfd, char **ret_unit);`
+  - `sd_pidfd_get_slice` (function, line 87) `int sd_pidfd_get_slice(int pidfd, char **ret_slice);`
+  - `sd_pidfd_get_user_slice` (function, line 88) `int sd_pidfd_get_user_slice(int pidfd, char **ret_slice);`
+  - `sd_pidfd_get_machine_name` (function, line 89) `int sd_pidfd_get_machine_name(int pidfd, char **ret_machine);`
+  - `sd_pidfd_get_cgroup` (function, line 90) `int sd_pidfd_get_cgroup(int pidfd, char **ret_cgroup);`
+  - `sd_peer_get_session` (function, line 94) `int sd_peer_get_session(int fd, char **ret_session);`
+  - `sd_peer_get_owner_uid` (function, line 98) `int sd_peer_get_owner_uid(int fd, uid_t *ret_uid);`
+  - `sd_peer_get_unit` (function, line 102) `int sd_peer_get_unit(int fd, char **ret_unit);`
+  - `sd_peer_get_user_unit` (function, line 106) `int sd_peer_get_user_unit(int fd, char **ret_unit);`
+  - `sd_peer_get_slice` (function, line 110) `int sd_peer_get_slice(int fd, char **ret_slice);`
+  - `sd_peer_get_user_slice` (function, line 114) `int sd_peer_get_user_slice(int fd, char **ret_slice);`
+  - `sd_peer_get_machine_name` (function, line 118) `int sd_peer_get_machine_name(int fd, char **ret_machine);`
+  - `sd_peer_get_cgroup` (function, line 122) `int sd_peer_get_cgroup(int fd, char **ret_cgroup);`
+  - `sd_uid_get_state` (function, line 125) `int sd_uid_get_state(uid_t uid, char **ret_state);`
+  - `sd_uid_get_display` (function, line 128) `int sd_uid_get_display(uid_t uid, char **ret_display);`
+  - `sd_uid_get_login_time` (function, line 131) `int sd_uid_get_login_time(uid_t uid, uint64_t *ret_usec);`
+  - `sd_uid_is_on_seat` (function, line 135) `int sd_uid_is_on_seat(uid_t uid, int require_active, const char *seat);`
+  - `sd_uid_get_sessions` (function, line 140) `int sd_uid_get_sessions(uid_t uid, int require_active, char ***ret_sessions);`
+  - `sd_uid_get_seats` (function, line 145) `int sd_uid_get_seats(uid_t uid, int require_active, char ***ret_seats);`
+  - `sd_session_is_active` (function, line 148) `int sd_session_is_active(const char *session);`
+  - `sd_session_is_remote` (function, line 151) `int sd_session_is_remote(const char *session);`
+  - `sd_session_get_extra_device_access` (function, line 156) `int sd_session_get_extra_device_access(const char *session, char ***ret_ids);`
+  - `sd_session_get_uid` (function, line 163) `int sd_session_get_uid(const char *session, uid_t *ret_uid);`
+  - `sd_session_get_username` (function, line 166) `int sd_session_get_username(const char *session, char **ret_username);`
+  - `sd_session_get_seat` (function, line 169) `int sd_session_get_seat(const char *session, char **ret_seat);`
+  - `sd_session_get_start_time` (function, line 172) `int sd_session_get_start_time(const char *session, uint64_t *ret_usec);`
+  - `sd_session_get_service` (function, line 175) `int sd_session_get_service(const char *session, char **ret_service);`
+  - `sd_session_get_type` (function, line 178) `int sd_session_get_type(const char *session, char **ret_type);`
+  - `sd_session_get_class` (function, line 181) `int sd_session_get_class(const char *session, char **ret_clazz);`
+  - `sd_session_get_desktop` (function, line 184) `int sd_session_get_desktop(const char *session, char **ret_desktop);`
+  - `sd_session_get_display` (function, line 187) `int sd_session_get_display(const char *session, char **ret_display);`
+  - `sd_session_get_leader` (function, line 190) `int sd_session_get_leader(const char *session, pid_t *ret_leader);`
+  - `sd_session_get_remote_host` (function, line 193) `int sd_session_get_remote_host(const char *session, char **ret_remote_host);`
+  - `sd_session_get_remote_user` (function, line 196) `int sd_session_get_remote_user(const char *session, char **ret_remote_user);`
+  - `sd_session_get_tty` (function, line 199) `int sd_session_get_tty(const char *session, char **ret_tty);`
+  - `sd_session_get_vt` (function, line 202) `int sd_session_get_vt(const char *session, unsigned *ret_vtnr);`
+  - `sd_seat_get_active` (function, line 205) `int sd_seat_get_active(const char *seat, char **ret_session, uid_t *ret_uid);`
+  - `sd_seat_get_sessions` (function, line 209) `int sd_seat_get_sessions( const char *seat, char ***ret_sessions, uid_t **ret_uids, unsigned *ret_n_uids);`
+  - `sd_seat_can_tty` (function, line 219) `int sd_seat_can_tty(const char *seat);`
+  - `sd_seat_can_graphical` (function, line 222) `int sd_seat_can_graphical(const char *seat);`
+  - `sd_machine_get_class` (function, line 225) `int sd_machine_get_class(const char *machine, char **ret_clazz);`
+  - `sd_machine_get_ifindices` (function, line 228) `int sd_machine_get_ifindices(const char *machine, int **ret_ifindices);`
+  - `sd_get_seats` (function, line 232) `int sd_get_seats(char ***ret_seats);`
+  - `sd_get_sessions` (function, line 236) `int sd_get_sessions(char ***ret_sessions);`
+  - `sd_get_uids` (function, line 240) `int sd_get_uids(uid_t **ret_users);`
+  - `sd_get_machine_names` (function, line 243) `int sd_get_machine_names(char ***ret_machines);`
+  - `sd_login_monitor_new` (function, line 251) `int sd_login_monitor_new(const char *category, sd_login_monitor **ret);`
+  - `sd_login_monitor_unref` (function, line 254) `sd_login_monitor* sd_login_monitor_unref(sd_login_monitor *m);`
+  - `sd_login_monitor_flush` (function, line 257) `int sd_login_monitor_flush(sd_login_monitor *m);`
+  - `sd_login_monitor_get_fd` (function, line 260) `int sd_login_monitor_get_fd(sd_login_monitor *m);`
+  - `sd_login_monitor_get_events` (function, line 263) `int sd_login_monitor_get_events(sd_login_monitor *m);`
+  - `sd_login_monitor_get_timeout` (function, line 266) `int sd_login_monitor_get_timeout(sd_login_monitor *m, uint64_t *ret_timeout_usec);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 267) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_login_monitor, sd_login_monitor_unref);`
+  - `foosdloginhfoo` (macro, line 3) `#define foosdloginhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/coredump/coredump-context.c`, `src/libsystemd/sd-login/sd-login.c`, `src/libsystemd/sd-login/test-login.c`, `src/libsystemd/sd-login/test-sd-login.c`, `src/nss-mymachines/nss-mymachines.c`, `src/shared/pager.c`, `src/shared/wall.c`, `src/systemctl/systemctl-list-machines.c`, `src/systemctl/systemctl-list-units.c`, `src/systemctl/systemctl-logind.c`, `src/udev/udev-builtin-uaccess.c`, `src/udev/udevadm-settle.c`
+
+## src/systemd/sd-messages.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdmessageshfoo` (macro, line 3) `#define foosdmessageshfoo`
+  - `SD_MESSAGE_JOURNAL_START` (macro, line 29) `#define SD_MESSAGE_JOURNAL_START`
+  - `SD_MESSAGE_JOURNAL_START_STR` (macro, line 31) `#define SD_MESSAGE_JOURNAL_START_STR`
+  - `SD_MESSAGE_JOURNAL_STOP` (macro, line 32) `#define SD_MESSAGE_JOURNAL_STOP`
+  - `SD_MESSAGE_JOURNAL_STOP_STR` (macro, line 33) `#define SD_MESSAGE_JOURNAL_STOP_STR`
+  - `SD_MESSAGE_JOURNAL_DROPPED` (macro, line 34) `#define SD_MESSAGE_JOURNAL_DROPPED`
+  - `SD_MESSAGE_JOURNAL_DROPPED_STR` (macro, line 35) `#define SD_MESSAGE_JOURNAL_DROPPED_STR`
+  - `SD_MESSAGE_JOURNAL_MISSED` (macro, line 36) `#define SD_MESSAGE_JOURNAL_MISSED`
+  - `SD_MESSAGE_JOURNAL_MISSED_STR` (macro, line 37) `#define SD_MESSAGE_JOURNAL_MISSED_STR`
+  - `SD_MESSAGE_JOURNAL_USAGE` (macro, line 38) `#define SD_MESSAGE_JOURNAL_USAGE`
+  - `SD_MESSAGE_JOURNAL_USAGE_STR` (macro, line 39) `#define SD_MESSAGE_JOURNAL_USAGE_STR`
+  - `SD_MESSAGE_COREDUMP` (macro, line 40) `#define SD_MESSAGE_COREDUMP`
+  - `SD_MESSAGE_COREDUMP_STR` (macro, line 42) `#define SD_MESSAGE_COREDUMP_STR`
+  - `SD_MESSAGE_TRUNCATED_CORE` (macro, line 43) `#define SD_MESSAGE_TRUNCATED_CORE`
+  - `SD_MESSAGE_TRUNCATED_CORE_STR` (macro, line 44) `#define SD_MESSAGE_TRUNCATED_CORE_STR`
+  - `SD_MESSAGE_BACKTRACE` (macro, line 45) `#define SD_MESSAGE_BACKTRACE`
+  - `SD_MESSAGE_BACKTRACE_STR` (macro, line 46) `#define SD_MESSAGE_BACKTRACE_STR`
+  - `SD_MESSAGE_SESSION_START` (macro, line 47) `#define SD_MESSAGE_SESSION_START`
+  - `SD_MESSAGE_SESSION_START_STR` (macro, line 49) `#define SD_MESSAGE_SESSION_START_STR`
+  - `SD_MESSAGE_SESSION_STOP` (macro, line 50) `#define SD_MESSAGE_SESSION_STOP`
+  - `SD_MESSAGE_SESSION_STOP_STR` (macro, line 51) `#define SD_MESSAGE_SESSION_STOP_STR`
+  - `SD_MESSAGE_SEAT_START` (macro, line 52) `#define SD_MESSAGE_SEAT_START`
+  - `SD_MESSAGE_SEAT_START_STR` (macro, line 53) `#define SD_MESSAGE_SEAT_START_STR`
+  - `SD_MESSAGE_SEAT_STOP` (macro, line 54) `#define SD_MESSAGE_SEAT_STOP`
+  - `SD_MESSAGE_SEAT_STOP_STR` (macro, line 55) `#define SD_MESSAGE_SEAT_STOP_STR`
+  - `SD_MESSAGE_MACHINE_START` (macro, line 56) `#define SD_MESSAGE_MACHINE_START`
+  - `SD_MESSAGE_MACHINE_START_STR` (macro, line 57) `#define SD_MESSAGE_MACHINE_START_STR`
+  - `SD_MESSAGE_MACHINE_STOP` (macro, line 58) `#define SD_MESSAGE_MACHINE_STOP`
+  - `SD_MESSAGE_MACHINE_STOP_STR` (macro, line 59) `#define SD_MESSAGE_MACHINE_STOP_STR`
+  - `SD_MESSAGE_TIME_CHANGE` (macro, line 60) `#define SD_MESSAGE_TIME_CHANGE`
+  - `SD_MESSAGE_TIME_CHANGE_STR` (macro, line 62) `#define SD_MESSAGE_TIME_CHANGE_STR`
+  - `SD_MESSAGE_TIMEZONE_CHANGE` (macro, line 63) `#define SD_MESSAGE_TIMEZONE_CHANGE`
+  - `SD_MESSAGE_TIMEZONE_CHANGE_STR` (macro, line 64) `#define SD_MESSAGE_TIMEZONE_CHANGE_STR`
+  - `SD_MESSAGE_TAINTED` (macro, line 65) `#define SD_MESSAGE_TAINTED`
+  - `SD_MESSAGE_TAINTED_STR` (macro, line 67) `#define SD_MESSAGE_TAINTED_STR`
+  - `SD_MESSAGE_STARTUP_FINISHED` (macro, line 68) `#define SD_MESSAGE_STARTUP_FINISHED`
+  - `SD_MESSAGE_STARTUP_FINISHED_STR` (macro, line 69) `#define SD_MESSAGE_STARTUP_FINISHED_STR`
+  - `SD_MESSAGE_USER_STARTUP_FINISHED` (macro, line 70) `#define SD_MESSAGE_USER_STARTUP_FINISHED`
+  - `SD_MESSAGE_USER_STARTUP_FINISHED_STR` (macro, line 71) `#define SD_MESSAGE_USER_STARTUP_FINISHED_STR`
+  - `SD_MESSAGE_SLEEP_START` (macro, line 72) `#define SD_MESSAGE_SLEEP_START`
+  - `SD_MESSAGE_SLEEP_START_STR` (macro, line 74) `#define SD_MESSAGE_SLEEP_START_STR`
+  - `SD_MESSAGE_SLEEP_STOP` (macro, line 75) `#define SD_MESSAGE_SLEEP_STOP`
+  - `SD_MESSAGE_SLEEP_STOP_STR` (macro, line 76) `#define SD_MESSAGE_SLEEP_STOP_STR`
+  - `SD_MESSAGE_SHUTDOWN` (macro, line 77) `#define SD_MESSAGE_SHUTDOWN`
+  - `SD_MESSAGE_SHUTDOWN_STR` (macro, line 79) `#define SD_MESSAGE_SHUTDOWN_STR`
+  - `SD_MESSAGE_FACTORY_RESET` (macro, line 80) `#define SD_MESSAGE_FACTORY_RESET`
+  - `SD_MESSAGE_FACTORY_RESET_STR` (macro, line 82) `#define SD_MESSAGE_FACTORY_RESET_STR`
+  - `SD_MESSAGE_CRASH_EXIT` (macro, line 83) `#define SD_MESSAGE_CRASH_EXIT`
+  - `SD_MESSAGE_CRASH_EXIT_STR` (macro, line 85) `#define SD_MESSAGE_CRASH_EXIT_STR`
+  - `SD_MESSAGE_CRASH_FAILED` (macro, line 86) `#define SD_MESSAGE_CRASH_FAILED`
+  - `SD_MESSAGE_CRASH_FAILED_STR` (macro, line 87) `#define SD_MESSAGE_CRASH_FAILED_STR`
+  - `SD_MESSAGE_CRASH_FREEZE` (macro, line 88) `#define SD_MESSAGE_CRASH_FREEZE`
+  - `SD_MESSAGE_CRASH_FREEZE_STR` (macro, line 89) `#define SD_MESSAGE_CRASH_FREEZE_STR`
+  - `SD_MESSAGE_CRASH_NO_COREDUMP` (macro, line 90) `#define SD_MESSAGE_CRASH_NO_COREDUMP`
+  - `SD_MESSAGE_CRASH_NO_COREDUMP_STR` (macro, line 92) `#define SD_MESSAGE_CRASH_NO_COREDUMP_STR`
+  - `SD_MESSAGE_CRASH_NO_FORK` (macro, line 93) `#define SD_MESSAGE_CRASH_NO_FORK`
+  - `SD_MESSAGE_CRASH_NO_FORK_STR` (macro, line 94) `#define SD_MESSAGE_CRASH_NO_FORK_STR`
+  - `SD_MESSAGE_CRASH_UNKNOWN_SIGNAL` (macro, line 95) `#define SD_MESSAGE_CRASH_UNKNOWN_SIGNAL`
+  - `SD_MESSAGE_CRASH_UNKNOWN_SIGNAL_STR` (macro, line 96) `#define SD_MESSAGE_CRASH_UNKNOWN_SIGNAL_STR`
+  - `SD_MESSAGE_CRASH_SYSTEMD_SIGNAL` (macro, line 97) `#define SD_MESSAGE_CRASH_SYSTEMD_SIGNAL`
+  - `SD_MESSAGE_CRASH_SYSTEMD_SIGNAL_STR` (macro, line 98) `#define SD_MESSAGE_CRASH_SYSTEMD_SIGNAL_STR`
+  - `SD_MESSAGE_CRASH_PROCESS_SIGNAL` (macro, line 99) `#define SD_MESSAGE_CRASH_PROCESS_SIGNAL`
+  - `SD_MESSAGE_CRASH_PROCESS_SIGNAL_STR` (macro, line 100) `#define SD_MESSAGE_CRASH_PROCESS_SIGNAL_STR`
+  - `SD_MESSAGE_CRASH_WAITPID_FAILED` (macro, line 101) `#define SD_MESSAGE_CRASH_WAITPID_FAILED`
+  - `SD_MESSAGE_CRASH_WAITPID_FAILED_STR` (macro, line 102) `#define SD_MESSAGE_CRASH_WAITPID_FAILED_STR`
+  - `SD_MESSAGE_CRASH_COREDUMP_FAILED` (macro, line 103) `#define SD_MESSAGE_CRASH_COREDUMP_FAILED`
+  - `SD_MESSAGE_CRASH_COREDUMP_FAILED_STR` (macro, line 104) `#define SD_MESSAGE_CRASH_COREDUMP_FAILED_STR`
+  - `SD_MESSAGE_CRASH_COREDUMP_PID` (macro, line 105) `#define SD_MESSAGE_CRASH_COREDUMP_PID`
+  - `SD_MESSAGE_CRASH_COREDUMP_PID_STR` (macro, line 106) `#define SD_MESSAGE_CRASH_COREDUMP_PID_STR`
+  - `SD_MESSAGE_CRASH_SHELL_FORK_FAILED` (macro, line 107) `#define SD_MESSAGE_CRASH_SHELL_FORK_FAILED`
+  - `SD_MESSAGE_CRASH_SHELL_FORK_FAILED_STR` (macro, line 108) `#define SD_MESSAGE_CRASH_SHELL_FORK_FAILED_STR`
+  - `SD_MESSAGE_CRASH_EXECLE_FAILED` (macro, line 109) `#define SD_MESSAGE_CRASH_EXECLE_FAILED`
+  - `SD_MESSAGE_CRASH_EXECLE_FAILED_STR` (macro, line 110) `#define SD_MESSAGE_CRASH_EXECLE_FAILED_STR`
+  - `SD_MESSAGE_SELINUX_FAILED` (macro, line 111) `#define SD_MESSAGE_SELINUX_FAILED`
+  - `SD_MESSAGE_SELINUX_FAILED_STR` (macro, line 113) `#define SD_MESSAGE_SELINUX_FAILED_STR`
+  - `SD_MESSAGE_BATTERY_LOW_WARNING` (macro, line 114) `#define SD_MESSAGE_BATTERY_LOW_WARNING`
+  - `SD_MESSAGE_BATTERY_LOW_WARNING_STR` (macro, line 116) `#define SD_MESSAGE_BATTERY_LOW_WARNING_STR`
+  - `SD_MESSAGE_BATTERY_LOW_POWEROFF` (macro, line 117) `#define SD_MESSAGE_BATTERY_LOW_POWEROFF`
+  - `SD_MESSAGE_BATTERY_LOW_POWEROFF_STR` (macro, line 118) `#define SD_MESSAGE_BATTERY_LOW_POWEROFF_STR`
+  - `SD_MESSAGE_CORE_MAINLOOP_FAILED` (macro, line 119) `#define SD_MESSAGE_CORE_MAINLOOP_FAILED`
+  - `SD_MESSAGE_CORE_MAINLOOP_FAILED_STR` (macro, line 121) `#define SD_MESSAGE_CORE_MAINLOOP_FAILED_STR`
+  - `SD_MESSAGE_CORE_NO_XDGDIR_PATH` (macro, line 122) `#define SD_MESSAGE_CORE_NO_XDGDIR_PATH`
+  - `SD_MESSAGE_CORE_NO_XDGDIR_PATH_STR` (macro, line 123) `#define SD_MESSAGE_CORE_NO_XDGDIR_PATH_STR`
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER` (macro, line 124) `#define SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER`
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER_STR` (macro, line 125) `#define SD_MESSAGE_CORE_CAPABILITY_BOUNDING_USER_STR`
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING` (macro, line 126) `#define SD_MESSAGE_CORE_CAPABILITY_BOUNDING`
+  - `SD_MESSAGE_CORE_CAPABILITY_BOUNDING_STR` (macro, line 127) `#define SD_MESSAGE_CORE_CAPABILITY_BOUNDING_STR`
+  - `SD_MESSAGE_CORE_DISABLE_PRIVILEGES` (macro, line 128) `#define SD_MESSAGE_CORE_DISABLE_PRIVILEGES`
+  - `SD_MESSAGE_CORE_DISABLE_PRIVILEGES_STR` (macro, line 129) `#define SD_MESSAGE_CORE_DISABLE_PRIVILEGES_STR`
+  - `SD_MESSAGE_CORE_START_TARGET_FAILED` (macro, line 130) `#define SD_MESSAGE_CORE_START_TARGET_FAILED`
+  - `SD_MESSAGE_CORE_START_TARGET_FAILED_STR` (macro, line 131) `#define SD_MESSAGE_CORE_START_TARGET_FAILED_STR`
+  - `SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED` (macro, line 132) `#define SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED`
+  - `SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED_STR` (macro, line 133) `#define SD_MESSAGE_CORE_ISOLATE_TARGET_FAILED_STR`
+  - `SD_MESSAGE_CORE_FD_SET_FAILED` (macro, line 134) `#define SD_MESSAGE_CORE_FD_SET_FAILED`
+  - `SD_MESSAGE_CORE_FD_SET_FAILED_STR` (macro, line 135) `#define SD_MESSAGE_CORE_FD_SET_FAILED_STR`
+  - `SD_MESSAGE_CORE_PID1_ENVIRONMENT` (macro, line 136) `#define SD_MESSAGE_CORE_PID1_ENVIRONMENT`
+  - `SD_MESSAGE_CORE_PID1_ENVIRONMENT_STR` (macro, line 137) `#define SD_MESSAGE_CORE_PID1_ENVIRONMENT_STR`
+  - `SD_MESSAGE_CORE_MANAGER_ALLOCATE` (macro, line 138) `#define SD_MESSAGE_CORE_MANAGER_ALLOCATE`
+  - `SD_MESSAGE_CORE_MANAGER_ALLOCATE_STR` (macro, line 139) `#define SD_MESSAGE_CORE_MANAGER_ALLOCATE_STR`
+  - `SD_MESSAGE_SMACK_FAILED_WRITE` (macro, line 140) `#define SD_MESSAGE_SMACK_FAILED_WRITE`
+  - `SD_MESSAGE_SMACK_FAILED_WRITE_STR` (macro, line 142) `#define SD_MESSAGE_SMACK_FAILED_WRITE_STR`
+  - `SD_MESSAGE_SHUTDOWN_ERROR` (macro, line 143) `#define SD_MESSAGE_SHUTDOWN_ERROR`
+  - `SD_MESSAGE_SHUTDOWN_ERROR_STR` (macro, line 145) `#define SD_MESSAGE_SHUTDOWN_ERROR_STR`
+  - `SD_MESSAGE_VALGRIND_HELPER_FORK` (macro, line 146) `#define SD_MESSAGE_VALGRIND_HELPER_FORK`
+  - `SD_MESSAGE_VALGRIND_HELPER_FORK_STR` (macro, line 148) `#define SD_MESSAGE_VALGRIND_HELPER_FORK_STR`
+  - `SD_MESSAGE_UNIT_STARTING` (macro, line 153) `#define SD_MESSAGE_UNIT_STARTING`
+  - `SD_MESSAGE_UNIT_STARTING_STR` (macro, line 154) `#define SD_MESSAGE_UNIT_STARTING_STR`
+  - `SD_MESSAGE_UNIT_STARTED` (macro, line 155) `#define SD_MESSAGE_UNIT_STARTED`
+  - `SD_MESSAGE_UNIT_STARTED_STR` (macro, line 156) `#define SD_MESSAGE_UNIT_STARTED_STR`
+  - `SD_MESSAGE_UNIT_FAILED` (macro, line 157) `#define SD_MESSAGE_UNIT_FAILED`
+  - `SD_MESSAGE_UNIT_FAILED_STR` (macro, line 158) `#define SD_MESSAGE_UNIT_FAILED_STR`
+  - `SD_MESSAGE_UNIT_STOPPING` (macro, line 159) `#define SD_MESSAGE_UNIT_STOPPING`
+  - `SD_MESSAGE_UNIT_STOPPING_STR` (macro, line 160) `#define SD_MESSAGE_UNIT_STOPPING_STR`
+  - `SD_MESSAGE_UNIT_STOPPED` (macro, line 161) `#define SD_MESSAGE_UNIT_STOPPED`
+  - `SD_MESSAGE_UNIT_STOPPED_STR` (macro, line 162) `#define SD_MESSAGE_UNIT_STOPPED_STR`
+  - `SD_MESSAGE_UNIT_RELOADING` (macro, line 163) `#define SD_MESSAGE_UNIT_RELOADING`
+  - `SD_MESSAGE_UNIT_RELOADING_STR` (macro, line 164) `#define SD_MESSAGE_UNIT_RELOADING_STR`
+  - `SD_MESSAGE_UNIT_RELOADED` (macro, line 165) `#define SD_MESSAGE_UNIT_RELOADED`
+  - `SD_MESSAGE_UNIT_RELOADED_STR` (macro, line 166) `#define SD_MESSAGE_UNIT_RELOADED_STR`
+  - `SD_MESSAGE_UNIT_RESTART_SCHEDULED` (macro, line 167) `#define SD_MESSAGE_UNIT_RESTART_SCHEDULED`
+  - `SD_MESSAGE_UNIT_RESTART_SCHEDULED_STR` (macro, line 169) `#define SD_MESSAGE_UNIT_RESTART_SCHEDULED_STR`
+  - `SD_MESSAGE_UNIT_RESOURCES` (macro, line 170) `#define SD_MESSAGE_UNIT_RESOURCES`
+  - `SD_MESSAGE_UNIT_RESOURCES_STR` (macro, line 172) `#define SD_MESSAGE_UNIT_RESOURCES_STR`
+  - `SD_MESSAGE_UNIT_SUCCESS` (macro, line 173) `#define SD_MESSAGE_UNIT_SUCCESS`
+  - `SD_MESSAGE_UNIT_SUCCESS_STR` (macro, line 175) `#define SD_MESSAGE_UNIT_SUCCESS_STR`
+  - `SD_MESSAGE_UNIT_SKIPPED` (macro, line 176) `#define SD_MESSAGE_UNIT_SKIPPED`
+  - `SD_MESSAGE_UNIT_SKIPPED_STR` (macro, line 177) `#define SD_MESSAGE_UNIT_SKIPPED_STR`
+  - `SD_MESSAGE_UNIT_FAILURE_RESULT` (macro, line 178) `#define SD_MESSAGE_UNIT_FAILURE_RESULT`
+  - `SD_MESSAGE_UNIT_FAILURE_RESULT_STR` (macro, line 179) `#define SD_MESSAGE_UNIT_FAILURE_RESULT_STR`
+  - `SD_MESSAGE_SPAWN_FAILED` (macro, line 180) `#define SD_MESSAGE_SPAWN_FAILED`
+  - `SD_MESSAGE_SPAWN_FAILED_STR` (macro, line 182) `#define SD_MESSAGE_SPAWN_FAILED_STR`
+  - `SD_MESSAGE_UNIT_PROCESS_EXIT` (macro, line 183) `#define SD_MESSAGE_UNIT_PROCESS_EXIT`
+  - `SD_MESSAGE_UNIT_PROCESS_EXIT_STR` (macro, line 185) `#define SD_MESSAGE_UNIT_PROCESS_EXIT_STR`
+  - `SD_MESSAGE_FORWARD_SYSLOG_MISSED` (macro, line 186) `#define SD_MESSAGE_FORWARD_SYSLOG_MISSED`
+  - `SD_MESSAGE_FORWARD_SYSLOG_MISSED_STR` (macro, line 188) `#define SD_MESSAGE_FORWARD_SYSLOG_MISSED_STR`
+  - `SD_MESSAGE_OVERMOUNTING` (macro, line 189) `#define SD_MESSAGE_OVERMOUNTING`
+  - `SD_MESSAGE_OVERMOUNTING_STR` (macro, line 191) `#define SD_MESSAGE_OVERMOUNTING_STR`
+  - `SD_MESSAGE_NON_CANONICAL_MOUNT` (macro, line 192) `#define SD_MESSAGE_NON_CANONICAL_MOUNT`
+  - `SD_MESSAGE_NON_CANONICAL_MOUNT_STR` (macro, line 193) `#define SD_MESSAGE_NON_CANONICAL_MOUNT_STR`
+  - `SD_MESSAGE_UNIT_OOMD_KILL` (macro, line 194) `#define SD_MESSAGE_UNIT_OOMD_KILL`
+  - `SD_MESSAGE_UNIT_OOMD_KILL_STR` (macro, line 196) `#define SD_MESSAGE_UNIT_OOMD_KILL_STR`
+  - `SD_MESSAGE_UNIT_OUT_OF_MEMORY` (macro, line 197) `#define SD_MESSAGE_UNIT_OUT_OF_MEMORY`
+  - `SD_MESSAGE_UNIT_OUT_OF_MEMORY_STR` (macro, line 199) `#define SD_MESSAGE_UNIT_OUT_OF_MEMORY_STR`
+  - `SD_MESSAGE_LID_OPENED` (macro, line 200) `#define SD_MESSAGE_LID_OPENED`
+  - `SD_MESSAGE_LID_OPENED_STR` (macro, line 202) `#define SD_MESSAGE_LID_OPENED_STR`
+  - `SD_MESSAGE_LID_CLOSED` (macro, line 203) `#define SD_MESSAGE_LID_CLOSED`
+  - `SD_MESSAGE_LID_CLOSED_STR` (macro, line 204) `#define SD_MESSAGE_LID_CLOSED_STR`
+  - `SD_MESSAGE_SYSTEM_DOCKED` (macro, line 205) `#define SD_MESSAGE_SYSTEM_DOCKED`
+  - `SD_MESSAGE_SYSTEM_DOCKED_STR` (macro, line 206) `#define SD_MESSAGE_SYSTEM_DOCKED_STR`
+  - `SD_MESSAGE_SYSTEM_UNDOCKED` (macro, line 207) `#define SD_MESSAGE_SYSTEM_UNDOCKED`
+  - `SD_MESSAGE_SYSTEM_UNDOCKED_STR` (macro, line 208) `#define SD_MESSAGE_SYSTEM_UNDOCKED_STR`
+  - `SD_MESSAGE_POWER_KEY` (macro, line 209) `#define SD_MESSAGE_POWER_KEY`
+  - `SD_MESSAGE_POWER_KEY_STR` (macro, line 210) `#define SD_MESSAGE_POWER_KEY_STR`
+  - `SD_MESSAGE_POWER_KEY_LONG_PRESS` (macro, line 211) `#define SD_MESSAGE_POWER_KEY_LONG_PRESS`
+  - `SD_MESSAGE_POWER_KEY_LONG_PRESS_STR` (macro, line 212) `#define SD_MESSAGE_POWER_KEY_LONG_PRESS_STR`
+  - `SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS` (macro, line 213) `#define SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS`
+  - `SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS_STR` (macro, line 214) `#define SD_MESSAGE_SECURE_ATTENTION_KEY_PRESS_STR`
+  - `SD_MESSAGE_REBOOT_KEY` (macro, line 215) `#define SD_MESSAGE_REBOOT_KEY`
+  - `SD_MESSAGE_REBOOT_KEY_STR` (macro, line 216) `#define SD_MESSAGE_REBOOT_KEY_STR`
+  - `SD_MESSAGE_REBOOT_KEY_LONG_PRESS` (macro, line 217) `#define SD_MESSAGE_REBOOT_KEY_LONG_PRESS`
+  - `SD_MESSAGE_REBOOT_KEY_LONG_PRESS_STR` (macro, line 218) `#define SD_MESSAGE_REBOOT_KEY_LONG_PRESS_STR`
+  - `SD_MESSAGE_SUSPEND_KEY` (macro, line 219) `#define SD_MESSAGE_SUSPEND_KEY`
+  - `SD_MESSAGE_SUSPEND_KEY_STR` (macro, line 220) `#define SD_MESSAGE_SUSPEND_KEY_STR`
+  - `SD_MESSAGE_SUSPEND_KEY_LONG_PRESS` (macro, line 221) `#define SD_MESSAGE_SUSPEND_KEY_LONG_PRESS`
+  - `SD_MESSAGE_SUSPEND_KEY_LONG_PRESS_STR` (macro, line 222) `#define SD_MESSAGE_SUSPEND_KEY_LONG_PRESS_STR`
+  - `SD_MESSAGE_HIBERNATE_KEY` (macro, line 223) `#define SD_MESSAGE_HIBERNATE_KEY`
+  - `SD_MESSAGE_HIBERNATE_KEY_STR` (macro, line 224) `#define SD_MESSAGE_HIBERNATE_KEY_STR`
+  - `SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS` (macro, line 225) `#define SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS`
+  - `SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS_STR` (macro, line 226) `#define SD_MESSAGE_HIBERNATE_KEY_LONG_PRESS_STR`
+  - `SD_MESSAGE_INVALID_CONFIGURATION` (macro, line 227) `#define SD_MESSAGE_INVALID_CONFIGURATION`
+  - `SD_MESSAGE_INVALID_CONFIGURATION_STR` (macro, line 229) `#define SD_MESSAGE_INVALID_CONFIGURATION_STR`
+  - `SD_MESSAGE_DNSSEC_FAILURE` (macro, line 230) `#define SD_MESSAGE_DNSSEC_FAILURE`
+  - `SD_MESSAGE_DNSSEC_FAILURE_STR` (macro, line 232) `#define SD_MESSAGE_DNSSEC_FAILURE_STR`
+  - `SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED` (macro, line 233) `#define SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED`
+  - `SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED_STR` (macro, line 234) `#define SD_MESSAGE_DNSSEC_TRUST_ANCHOR_REVOKED_STR`
+  - `SD_MESSAGE_DNSSEC_DOWNGRADE` (macro, line 235) `#define SD_MESSAGE_DNSSEC_DOWNGRADE`
+  - `SD_MESSAGE_DNSSEC_DOWNGRADE_STR` (macro, line 236) `#define SD_MESSAGE_DNSSEC_DOWNGRADE_STR`
+  - `SD_MESSAGE_UNSAFE_USER_NAME` (macro, line 237) `#define SD_MESSAGE_UNSAFE_USER_NAME`
+  - `SD_MESSAGE_UNSAFE_USER_NAME_STR` (macro, line 239) `#define SD_MESSAGE_UNSAFE_USER_NAME_STR`
+  - `SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE` (macro, line 240) `#define SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE`
+  - `SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE_STR` (macro, line 242) `#define SD_MESSAGE_MOUNT_POINT_PATH_NOT_SUITABLE_STR`
+  - `SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE` (macro, line 243) `#define SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE`
+  - `SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE_STR` (macro, line 244) `#define SD_MESSAGE_DEVICE_PATH_NOT_SUITABLE_STR`
+  - `SD_MESSAGE_NOBODY_USER_UNSUITABLE` (macro, line 245) `#define SD_MESSAGE_NOBODY_USER_UNSUITABLE`
+  - `SD_MESSAGE_NOBODY_USER_UNSUITABLE_STR` (macro, line 247) `#define SD_MESSAGE_NOBODY_USER_UNSUITABLE_STR`
+  - `SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED` (macro, line 248) `#define SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED`
+  - `SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED_STR` (macro, line 250) `#define SD_MESSAGE_SYSTEMD_UDEV_SETTLE_DEPRECATED_STR`
+  - `SD_MESSAGE_TIME_SYNC` (macro, line 251) `#define SD_MESSAGE_TIME_SYNC`
+  - `SD_MESSAGE_TIME_SYNC_STR` (macro, line 253) `#define SD_MESSAGE_TIME_SYNC_STR`
+  - `SD_MESSAGE_TIME_BUMP` (macro, line 254) `#define SD_MESSAGE_TIME_BUMP`
+  - `SD_MESSAGE_TIME_BUMP_STR` (macro, line 256) `#define SD_MESSAGE_TIME_BUMP_STR`
+  - `SD_MESSAGE_WATCHDOG_OPENED` (macro, line 257) `#define SD_MESSAGE_WATCHDOG_OPENED`
+  - `SD_MESSAGE_WATCHDOG_OPENED_STR` (macro, line 259) `#define SD_MESSAGE_WATCHDOG_OPENED_STR`
+  - `SD_MESSAGE_WATCHDOG_OPEN_FAILED` (macro, line 260) `#define SD_MESSAGE_WATCHDOG_OPEN_FAILED`
+  - `SD_MESSAGE_WATCHDOG_OPEN_FAILED_STR` (macro, line 262) `#define SD_MESSAGE_WATCHDOG_OPEN_FAILED_STR`
+  - `SD_MESSAGE_WATCHDOG_PING_FAILED` (macro, line 263) `#define SD_MESSAGE_WATCHDOG_PING_FAILED`
+  - `SD_MESSAGE_WATCHDOG_PING_FAILED_STR` (macro, line 265) `#define SD_MESSAGE_WATCHDOG_PING_FAILED_STR`
+  - `SD_MESSAGE_SHUTDOWN_SCHEDULED` (macro, line 266) `#define SD_MESSAGE_SHUTDOWN_SCHEDULED`
+  - `SD_MESSAGE_SHUTDOWN_SCHEDULED_STR` (macro, line 268) `#define SD_MESSAGE_SHUTDOWN_SCHEDULED_STR`
+  - `SD_MESSAGE_SHUTDOWN_CANCELED` (macro, line 269) `#define SD_MESSAGE_SHUTDOWN_CANCELED`
+  - `SD_MESSAGE_SHUTDOWN_CANCELED_STR` (macro, line 271) `#define SD_MESSAGE_SHUTDOWN_CANCELED_STR`
+  - `SD_MESSAGE_TPM_PCR_EXTEND` (macro, line 272) `#define SD_MESSAGE_TPM_PCR_EXTEND`
+  - `SD_MESSAGE_TPM_PCR_EXTEND_STR` (macro, line 274) `#define SD_MESSAGE_TPM_PCR_EXTEND_STR`
+  - `SD_MESSAGE_TPM_NVPCR_EXTEND` (macro, line 275) `#define SD_MESSAGE_TPM_NVPCR_EXTEND`
+  - `SD_MESSAGE_TPM_NVPCR_EXTEND_STR` (macro, line 276) `#define SD_MESSAGE_TPM_NVPCR_EXTEND_STR`
+  - `SD_MESSAGE_MEMORY_TRIM` (macro, line 277) `#define SD_MESSAGE_MEMORY_TRIM`
+  - `SD_MESSAGE_MEMORY_TRIM_STR` (macro, line 279) `#define SD_MESSAGE_MEMORY_TRIM_STR`
+  - `SD_MESSAGE_SYSV_GENERATOR_DEPRECATED` (macro, line 280) `#define SD_MESSAGE_SYSV_GENERATOR_DEPRECATED`
+  - `SD_MESSAGE_SYSV_GENERATOR_DEPRECATED_STR` (macro, line 282) `#define SD_MESSAGE_SYSV_GENERATOR_DEPRECATED_STR`
+  - `SD_MESSAGE_PORTABLE_ATTACHED` (macro, line 283) `#define SD_MESSAGE_PORTABLE_ATTACHED`
+  - `SD_MESSAGE_PORTABLE_ATTACHED_STR` (macro, line 285) `#define SD_MESSAGE_PORTABLE_ATTACHED_STR`
+  - `SD_MESSAGE_PORTABLE_DETACHED` (macro, line 286) `#define SD_MESSAGE_PORTABLE_DETACHED`
+  - `SD_MESSAGE_PORTABLE_DETACHED_STR` (macro, line 287) `#define SD_MESSAGE_PORTABLE_DETACHED_STR`
+  - `SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION` (macro, line 288) `#define SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION`
+  - `SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION_STR` (macro, line 290) `#define SD_MESSAGE_SRK_ENROLLMENT_NEEDS_AUTHORIZATION_STR`
+  - `SD_MESSAGE_TPM2_CLEAR_REQUESTED` (macro, line 291) `#define SD_MESSAGE_TPM2_CLEAR_REQUESTED`
+  - `SD_MESSAGE_TPM2_CLEAR_REQUESTED_STR` (macro, line 292) `#define SD_MESSAGE_TPM2_CLEAR_REQUESTED_STR`
+  - `SD_MESSAGE_SYSCTL_CHANGED` (macro, line 293) `#define SD_MESSAGE_SYSCTL_CHANGED`
+  - `SD_MESSAGE_SYSCTL_CHANGED_STR` (macro, line 295) `#define SD_MESSAGE_SYSCTL_CHANGED_STR`
+  - `SD_MESSAGE_UNIT_ORDERING_CYCLE` (macro, line 296) `#define SD_MESSAGE_UNIT_ORDERING_CYCLE`
+  - `SD_MESSAGE_UNIT_ORDERING_CYCLE_STR` (macro, line 298) `#define SD_MESSAGE_UNIT_ORDERING_CYCLE_STR`
+  - `SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE` (macro, line 299) `#define SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE`
+  - `SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE_STR` (macro, line 301) `#define SD_MESSAGE_DELETING_JOB_BECAUSE_ORDERING_CYCLE_STR`
+  - `SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE` (macro, line 302) `#define SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE`
+  - `SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE_STR` (macro, line 304) `#define SD_MESSAGE_CANT_BREAK_ORDERING_CYCLE_STR`
+  - `SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED` (macro, line 305) `#define SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED`
+  - `SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED_STR` (macro, line 307) `#define SD_MESSAGE_SYSTEM_ACCOUNT_REQUIRED_STR`
+  - `SD_MESSAGE_TPM_NVINDEX_EXHAUSTED` (macro, line 308) `#define SD_MESSAGE_TPM_NVINDEX_EXHAUSTED`
+  - `SD_MESSAGE_TPM_NVINDEX_EXHAUSTED_STR` (macro, line 310) `#define SD_MESSAGE_TPM_NVINDEX_EXHAUSTED_STR`
+  - `SD_MESSAGE_TPM_NVPCR_UNSUPPORTED` (macro, line 311) `#define SD_MESSAGE_TPM_NVPCR_UNSUPPORTED`
+  - `SD_MESSAGE_TPM_NVPCR_UNSUPPORTED_STR` (macro, line 313) `#define SD_MESSAGE_TPM_NVPCR_UNSUPPORTED_STR`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-id128.h`
+- Imported by: `src/basic/log.c`, `src/basic/process-util.c`, `src/basic/user-util.c`, `src/battery-check/battery-check.c`, `src/core/cgroup.c`, `src/core/clock-warp.c`, `src/core/crash-handler.c`, `src/core/device.c`, `src/core/exec-invoke.c`, `src/core/executor.c`, `src/core/job.c`, `src/core/load-fragment.c`, `src/core/main.c`, `src/core/manager.c`, `src/core/mount.c`, `src/core/selinux-setup.c`, `src/core/service.c`, `src/core/smack-setup.c`, `src/core/transaction.c`, `src/core/unit.c`, `src/coredump/coredump-backtrace.c`, `src/coredump/coredump-context.c`, `src/coredump/coredump-submit.c`, `src/coredump/coredumpctl.c`, `src/cryptsetup/cryptsetup.c`, `src/journal/journald-kmsg.c`, `src/journal/journald-manager.c`, `src/journal/journald-syslog.c`, `src/journal/journald.c`, `src/libsystemd/sd-event/sd-event.c`, `src/libsystemd/sd-journal/test-catalog.c`, `src/libsystemd/sd-json/sd-json.c`, `src/login/logind-action.c`, `src/login/logind-button.c`, `src/login/logind-dbus.c`, `src/login/logind-seat.c`, `src/login/logind-session.c`, `src/login/logind-wall.c`, `src/machine/machine.c`, `src/network/netdev/tuntap.c`, `src/network/networkd-sysctl.c`, `src/pcrextend/pcrextend.c`, `src/portable/portable.c`, `src/resolve/resolved-dns-server.c`, `src/resolve/resolved-dns-transaction.c`, `src/resolve/resolved-dns-trust-anchor.c`, `src/shared/logs-show.c`, `src/shared/watchdog.c`, `src/shutdown/shutdown.c`, `src/sleep/sleep.c`, `src/timedate/timedated.c`, `src/timesync/timesyncd-manager.c`, `src/timesync/timesyncd.c`, `src/tpm2-setup/tpm2-clear.c`, `src/tpm2-setup/tpm2-setup.c`, `src/udev/udev-rules.c`, `src/udev/udevadm-settle.c`
+
+## src/systemd/sd-ndisc-neighbor.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 24)
+  - `ether_addr` (struct, line 25)
+  - `sd_ndisc_neighbor` (type_alias, line 26) `typedef struct sd_ndisc_neighbor sd_ndisc_neighbor;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 28) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_ndisc_neighbor);`
+  - `sd_ndisc_neighbor_get_sender_address` (function, line 31) `int sd_ndisc_neighbor_get_sender_address(sd_ndisc_neighbor *na, struct in6_addr *ret);`
+  - `sd_ndisc_neighbor_get_target_address` (function, line 37) `int sd_ndisc_neighbor_get_target_address(sd_ndisc_neighbor *na, struct in6_addr *ret);`
+  - `sd_ndisc_neighbor_get_target_mac` (function, line 38) `int sd_ndisc_neighbor_get_target_mac(sd_ndisc_neighbor *na, struct ether_addr *ret);`
+  - `sd_ndisc_neighbor_get_flags` (function, line 39) `int sd_ndisc_neighbor_get_flags(sd_ndisc_neighbor *na, uint32_t *ret);`
+  - `sd_ndisc_neighbor_is_router` (function, line 40) `int sd_ndisc_neighbor_is_router(sd_ndisc_neighbor *na);`
+  - `sd_ndisc_neighbor_is_solicited` (function, line 41) `int sd_ndisc_neighbor_is_solicited(sd_ndisc_neighbor *na);`
+  - `sd_ndisc_neighbor_is_override` (function, line 42) `int sd_ndisc_neighbor_is_override(sd_ndisc_neighbor *na);`
+  - `foosdndiscneighborfoo` (macro, line 3) `#define foosdndiscneighborfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/systemd/sd-ndisc.h`
+
+## src/systemd/sd-ndisc-protocol.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `foosdndiscprotocolfoo` (macro, line 3) `#define foosdndiscprotocolfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/ndisc-option.c`, `src/libsystemd-network/sd-ndisc-router-solicit.c`, `src/libsystemd-network/sd-radv.c`, `src/libsystemd-network/test-ndisc-ra.c`, `src/libsystemd-network/test-ndisc-send.c`, `src/network/networkd-route.c`, `src/systemd/sd-ndisc.h`
+
+## src/systemd/sd-ndisc-redirect.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `ip6_hdr` (struct, line 26)
+  - `sd_ndisc_redirect` (type_alias, line 27) `typedef struct sd_ndisc_redirect sd_ndisc_redirect;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 29) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_ndisc_redirect);`
+  - `sd_ndisc_redirect_set_sender_address` (function, line 32) `int sd_ndisc_redirect_set_sender_address(sd_ndisc_redirect *rd, const struct in6_addr *addr);`
+  - `sd_ndisc_redirect_get_sender_address` (function, line 34) `int sd_ndisc_redirect_get_sender_address(sd_ndisc_redirect *rd, struct in6_addr *ret);`
+  - `sd_ndisc_redirect_get_target_address` (function, line 35) `int sd_ndisc_redirect_get_target_address(sd_ndisc_redirect *rd, struct in6_addr *ret);`
+  - `sd_ndisc_redirect_get_destination_address` (function, line 36) `int sd_ndisc_redirect_get_destination_address(sd_ndisc_redirect *rd, struct in6_addr *ret);`
+  - `sd_ndisc_redirect_get_target_mac` (function, line 37) `int sd_ndisc_redirect_get_target_mac(sd_ndisc_redirect *rd, struct ether_addr *ret);`
+  - `sd_ndisc_redirect_get_redirected_header` (function, line 38) `int sd_ndisc_redirect_get_redirected_header(sd_ndisc_redirect *rd, struct ip6_hdr *ret);`
+  - `foosdndiscredirectfoo` (macro, line 3) `#define foosdndiscredirectfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/systemd/sd-ndisc.h`
+
+## src/systemd/sd-ndisc-router-solicit.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `in6_addr` (struct, line 22)
+  - `ether_addr` (struct, line 23)
+  - `sd_ndisc_router_solicit` (type_alias, line 26) `typedef struct sd_ndisc_router_solicit sd_ndisc_router_solicit;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 28) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_ndisc_router_solicit);`
+  - `sd_ndisc_router_solicit_get_sender_address` (function, line 31) `int sd_ndisc_router_solicit_get_sender_address(sd_ndisc_router_solicit *rs, struct in6_addr *ret);`
+  - `sd_ndisc_router_solicit_get_sender_mac` (function, line 33) `int sd_ndisc_router_solicit_get_sender_mac(sd_ndisc_router_solicit *rs, struct ether_addr *ret);`
+  - `foosdndiscroutersolicitfoo` (macro, line 3) `#define foosdndiscroutersolicitfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/sd-ndisc-router-solicit.c`, `src/libsystemd-network/sd-radv.c`
+
+## src/systemd/sd-ndisc-router.h
+- Layer: presentation
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 24)
+  - `in6_addr` (struct, line 25)
+  - `sd_ndisc_router` (type_alias, line 26) `typedef struct sd_ndisc_router sd_ndisc_router;`
+  - `sd_dns_resolver` (type_alias, line 28) `typedef struct sd_dns_resolver sd_dns_resolver;`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 29) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_ndisc_router);`
+  - `sd_ndisc_router_set_sender_address` (function, line 32) `int sd_ndisc_router_set_sender_address(sd_ndisc_router *rt, const struct in6_addr *addr);`
+  - `sd_ndisc_router_get_sender_address` (function, line 34) `int sd_ndisc_router_get_sender_address(sd_ndisc_router *rt, struct in6_addr *ret);`
+  - `sd_ndisc_router_get_timestamp` (function, line 35) `int sd_ndisc_router_get_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_get_hop_limit` (function, line 36) `int sd_ndisc_router_get_hop_limit(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_get_flags` (function, line 38) `int sd_ndisc_router_get_flags(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_get_preference` (function, line 39) `int sd_ndisc_router_get_preference(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_get_lifetime` (function, line 40) `int sd_ndisc_router_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_get_lifetime_timestamp` (function, line 41) `int sd_ndisc_router_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_get_reachable_time` (function, line 42) `int sd_ndisc_router_get_reachable_time(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_get_retransmission_time` (function, line 43) `int sd_ndisc_router_get_retransmission_time(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_get_sender_mac` (function, line 44) `int sd_ndisc_router_get_sender_mac(sd_ndisc_router *rt, struct ether_addr *ret);`
+  - `sd_ndisc_router_get_mtu` (function, line 45) `int sd_ndisc_router_get_mtu(sd_ndisc_router *rt, uint32_t *ret);`
+  - `sd_ndisc_router_get_captive_portal` (function, line 46) `int sd_ndisc_router_get_captive_portal(sd_ndisc_router *rt, const char **ret);`
+  - `sd_ndisc_router_option_rewind` (function, line 49) `int sd_ndisc_router_option_rewind(sd_ndisc_router *rt);`
+  - `sd_ndisc_router_option_next` (function, line 50) `int sd_ndisc_router_option_next(sd_ndisc_router *rt);`
+  - `sd_ndisc_router_option_get_type` (function, line 51) `int sd_ndisc_router_option_get_type(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_option_is_type` (function, line 52) `int sd_ndisc_router_option_is_type(sd_ndisc_router *rt, uint8_t type);`
+  - `sd_ndisc_router_option_get_raw` (function, line 53) `int sd_ndisc_router_option_get_raw(sd_ndisc_router *rt, const uint8_t **ret, size_t *ret_size);`
+  - `sd_ndisc_router_prefix_get_valid_lifetime` (function, line 56) `int sd_ndisc_router_prefix_get_valid_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_prefix_get_valid_lifetime_timestamp` (function, line 57) `int sd_ndisc_router_prefix_get_valid_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_prefix_get_preferred_lifetime` (function, line 58) `int sd_ndisc_router_prefix_get_preferred_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_prefix_get_preferred_lifetime_timestamp` (function, line 59) `int sd_ndisc_router_prefix_get_preferred_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_prefix_get_flags` (function, line 60) `int sd_ndisc_router_prefix_get_flags(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_prefix_get_address` (function, line 61) `int sd_ndisc_router_prefix_get_address(sd_ndisc_router *rt, struct in6_addr *ret);`
+  - `sd_ndisc_router_prefix_get_prefixlen` (function, line 62) `int sd_ndisc_router_prefix_get_prefixlen(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_route_get_lifetime` (function, line 65) `int sd_ndisc_router_route_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_route_get_lifetime_timestamp` (function, line 66) `int sd_ndisc_router_route_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_route_get_address` (function, line 67) `int sd_ndisc_router_route_get_address(sd_ndisc_router *rt, struct in6_addr *ret);`
+  - `sd_ndisc_router_route_get_prefixlen` (function, line 68) `int sd_ndisc_router_route_get_prefixlen(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_route_get_preference` (function, line 69) `int sd_ndisc_router_route_get_preference(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_rdnss_get_addresses` (function, line 72) `int sd_ndisc_router_rdnss_get_addresses(sd_ndisc_router *rt, const struct in6_addr **ret);`
+  - `sd_ndisc_router_rdnss_get_lifetime` (function, line 73) `int sd_ndisc_router_rdnss_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_rdnss_get_lifetime_timestamp` (function, line 74) `int sd_ndisc_router_rdnss_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_dnssl_get_domains` (function, line 77) `int sd_ndisc_router_dnssl_get_domains(sd_ndisc_router *rt, char ***ret);`
+  - `sd_ndisc_router_dnssl_get_lifetime` (function, line 78) `int sd_ndisc_router_dnssl_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_dnssl_get_lifetime_timestamp` (function, line 79) `int sd_ndisc_router_dnssl_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_prefix64_get_prefix` (function, line 82) `int sd_ndisc_router_prefix64_get_prefix(sd_ndisc_router *rt, struct in6_addr *ret);`
+  - `sd_ndisc_router_prefix64_get_prefixlen` (function, line 83) `int sd_ndisc_router_prefix64_get_prefixlen(sd_ndisc_router *rt, uint8_t *ret);`
+  - `sd_ndisc_router_prefix64_get_lifetime` (function, line 84) `int sd_ndisc_router_prefix64_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_prefix64_get_lifetime_timestamp` (function, line 85) `int sd_ndisc_router_prefix64_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `sd_ndisc_router_encrypted_dns_get_resolver` (function, line 88) `int sd_ndisc_router_encrypted_dns_get_resolver(sd_ndisc_router *rt, sd_dns_resolver **ret);`
+  - `sd_ndisc_router_encrypted_dns_get_lifetime` (function, line 89) `int sd_ndisc_router_encrypted_dns_get_lifetime(sd_ndisc_router *rt, uint64_t *ret);`
+  - `sd_ndisc_router_encrypted_dns_get_lifetime_timestamp` (function, line 90) `int sd_ndisc_router_encrypted_dns_get_lifetime_timestamp(sd_ndisc_router *rt, clockid_t clock, uint64_t *ret);`
+  - `foosdndiscrouterfoo` (macro, line 3) `#define foosdndiscrouterfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/systemd/sd-ndisc.h`
+
+## src/systemd/sd-ndisc.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 30)
+  - `in6_addr` (struct, line 31)
+  - `sd_event` (type_alias, line 32) `typedef struct sd_event sd_event;`
+  - `sd_ndisc` (type_alias, line 34) `typedef struct sd_ndisc sd_ndisc;`
+  - `_SD_ENUM_TYPE_S64` (function, line 35) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_ndisc_event_t)`
+  - `void` (function, line 45) `typedef void (*sd_ndisc_callback_t)(sd_ndisc *nd, sd_ndisc_event_t event, void *message, void *userdata);`
+  - `sd_ndisc_new` (function, line 47) `int sd_ndisc_new(sd_ndisc **ret);`
+  - `sd_ndisc_start` (function, line 51) `int sd_ndisc_start(sd_ndisc *nd);`
+  - `sd_ndisc_stop` (function, line 53) `int sd_ndisc_stop(sd_ndisc *nd);`
+  - `sd_ndisc_is_running` (function, line 54) `int sd_ndisc_is_running(sd_ndisc *nd);`
+  - `sd_ndisc_attach_event` (function, line 55) `int sd_ndisc_attach_event(sd_ndisc *nd, sd_event *event, int64_t priority);`
+  - `sd_ndisc_detach_event` (function, line 57) `int sd_ndisc_detach_event(sd_ndisc *nd);`
+  - `sd_ndisc_get_event` (function, line 58) `sd_event *sd_ndisc_get_event(sd_ndisc *nd);`
+  - `sd_ndisc_set_callback` (function, line 59) `int sd_ndisc_set_callback(sd_ndisc *nd, sd_ndisc_callback_t callback, void *userdata);`
+  - `sd_ndisc_set_ifindex` (function, line 61) `int sd_ndisc_set_ifindex(sd_ndisc *nd, int ifindex);`
+  - `sd_ndisc_set_ifname` (function, line 62) `int sd_ndisc_set_ifname(sd_ndisc *nd, const char *ifname);`
+  - `sd_ndisc_get_ifname` (function, line 63) `int sd_ndisc_get_ifname(sd_ndisc *nd, const char **ret);`
+  - `sd_ndisc_set_link_local_address` (function, line 64) `int sd_ndisc_set_link_local_address(sd_ndisc *nd, const struct in6_addr *addr);`
+  - `sd_ndisc_set_mac` (function, line 65) `int sd_ndisc_set_mac(sd_ndisc *nd, const struct ether_addr *mac_addr);`
+  - `foosdndiscfoo` (macro, line 3) `#define foosdndiscfoo`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-ndisc-neighbor.h`, `src/systemd/sd-ndisc-protocol.h`, `src/systemd/sd-ndisc-redirect.h`, `src/systemd/sd-ndisc-router.h`
+- Imported by: `src/libsystemd-network/fuzz-ndisc-rs.c`, `src/libsystemd-network/ndisc-internal.h`, `src/libsystemd-network/ndisc-router-internal.h`, `src/libsystemd-network/sd-ndisc-neighbor.c`, `src/libsystemd-network/sd-ndisc-redirect.c`, `src/libsystemd-network/sd-ndisc-router.c`, `src/libsystemd-network/sd-ndisc.c`, `src/libsystemd-network/test-ndisc-rs.c`, `src/network/networkd-link.c`, `src/network/networkd-ndisc.c`, `src/network/networkd-wwan.c`
+
+## src/systemd/sd-netlink.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in_addr` (struct, line 27)
+  - `in6_addr` (struct, line 28)
+  - `sockaddr_in` (struct, line 29)
+  - `sockaddr_in6` (struct, line 30)
+  - `sock_filter` (struct, line 31)
+  - `ifa_cacheinfo` (struct, line 32)
+  - `sd_event` (type_alias, line 33) `typedef struct sd_event sd_event;`
+  - `sd_netlink` (type_alias, line 35) `typedef struct sd_netlink sd_netlink;`
+  - `sd_netlink_message` (type_alias, line 37) `typedef struct sd_netlink_message sd_netlink_message;`
+  - `sd_netlink_slot` (type_alias, line 38) `typedef struct sd_netlink_slot sd_netlink_slot;`
+  - `sd_netlink_destroy_t` (type_alias, line 42) `typedef _sd_destroy_t sd_netlink_destroy_t;`
+  - `int` (function, line 41) `typedef int (*sd_netlink_message_handler_t)(sd_netlink *nl, sd_netlink_message *m, void *userdata);`
+  - `sd_netlink_open` (function, line 45) `int sd_netlink_open(sd_netlink **ret);`
+  - `sd_netlink_open_fd` (function, line 46) `int sd_netlink_open_fd(sd_netlink **ret, int fd);`
+  - `sd_netlink_increase_rxbuf` (function, line 47) `int sd_netlink_increase_rxbuf(sd_netlink *nl, size_t size);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 48) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_netlink);`
+  - `sd_netlink_send` (function, line 50) `int sd_netlink_send(sd_netlink *nl, sd_netlink_message *message, uint32_t *ret_serial);`
+  - `sd_netlink_call_async` (function, line 52) `int sd_netlink_call_async(sd_netlink *nl, sd_netlink_slot **ret_slot, sd_netlink_message *message, sd_netlink_message_handler_t callback, sd_netlink_destroy_t destroy_callback, void *userdata, uint64_`
+  - `sd_netlink_call` (function, line 55) `int sd_netlink_call(sd_netlink *nl, sd_netlink_message *message, uint64_t timeout, sd_netlink_message **ret);`
+  - `sd_netlink_read` (function, line 56) `int sd_netlink_read(sd_netlink *nl, uint32_t serial, uint64_t timeout, sd_netlink_message **ret);`
+  - `sd_netlink_ignore_serial` (function, line 57) `int sd_netlink_ignore_serial(sd_netlink *nl, uint32_t serial, uint64_t timeout_usec);`
+  - `sd_netlink_get_events` (function, line 59) `int sd_netlink_get_events(sd_netlink *nl);`
+  - `sd_netlink_get_timeout` (function, line 61) `int sd_netlink_get_timeout(sd_netlink *nl, uint64_t *ret);`
+  - `sd_netlink_process` (function, line 62) `int sd_netlink_process(sd_netlink *nl, sd_netlink_message **ret);`
+  - `sd_netlink_wait` (function, line 63) `int sd_netlink_wait(sd_netlink *nl, uint64_t timeout);`
+  - `sd_netlink_add_match` (function, line 64) `int sd_netlink_add_match(sd_netlink *nl, sd_netlink_slot **ret_slot, uint16_t type, sd_netlink_message_handler_t callback, sd_netlink_destroy_t destroy_callback, void *userdata, const char *descriptio`
+  - `sd_netlink_attach_event` (function, line 69) `int sd_netlink_attach_event(sd_netlink *nl, sd_event *e, int64_t priority);`
+  - `sd_netlink_detach_event` (function, line 71) `int sd_netlink_detach_event(sd_netlink *nl);`
+  - `sd_netlink_get_event` (function, line 72) `sd_event* sd_netlink_get_event(sd_netlink *nl);`
+  - `sd_netlink_attach_filter` (function, line 73) `int sd_netlink_attach_filter(sd_netlink *nl, size_t len, const struct sock_filter *filter);`
+  - `sd_netlink_message_append_string` (function, line 76) `int sd_netlink_message_append_string(sd_netlink_message *m, uint16_t attr_type, const char *data);`
+  - `sd_netlink_message_append_strv` (function, line 77) `int sd_netlink_message_append_strv(sd_netlink_message *m, uint16_t attr_type, const char* const *data);`
+  - `sd_netlink_message_append_flag` (function, line 78) `int sd_netlink_message_append_flag(sd_netlink_message *m, uint16_t attr_type);`
+  - `sd_netlink_message_append_u8` (function, line 79) `int sd_netlink_message_append_u8(sd_netlink_message *m, uint16_t attr_type, uint8_t data);`
+  - `sd_netlink_message_append_u16` (function, line 80) `int sd_netlink_message_append_u16(sd_netlink_message *m, uint16_t attr_type, uint16_t data);`
+  - `sd_netlink_message_append_u32` (function, line 81) `int sd_netlink_message_append_u32(sd_netlink_message *m, uint16_t attr_type, uint32_t data);`
+  - `sd_netlink_message_append_u64` (function, line 82) `int sd_netlink_message_append_u64(sd_netlink_message *m, uint16_t attr_type, uint64_t data);`
+  - `sd_netlink_message_append_s8` (function, line 83) `int sd_netlink_message_append_s8(sd_netlink_message *m, uint16_t attr_type, int8_t data);`
+  - `sd_netlink_message_append_s16` (function, line 84) `int sd_netlink_message_append_s16(sd_netlink_message *m, uint16_t attr_type, int16_t data);`
+  - `sd_netlink_message_append_s32` (function, line 85) `int sd_netlink_message_append_s32(sd_netlink_message *m, uint16_t attr_type, int32_t data);`
+  - `sd_netlink_message_append_s64` (function, line 86) `int sd_netlink_message_append_s64(sd_netlink_message *m, uint16_t attr_type, int64_t data);`
+  - `sd_netlink_message_append_data` (function, line 87) `int sd_netlink_message_append_data(sd_netlink_message *m, uint16_t attr_type, const void *data, size_t len);`
+  - `sd_netlink_message_append_container_data` (function, line 88) `int sd_netlink_message_append_container_data( sd_netlink_message *m, uint16_t container_type, uint16_t attr_type, const void *data, size_t len);`
+  - `sd_netlink_message_append_in_addr` (function, line 94) `int sd_netlink_message_append_in_addr(sd_netlink_message *m, uint16_t attr_type, const struct in_addr *data);`
+  - `sd_netlink_message_append_in6_addr` (function, line 95) `int sd_netlink_message_append_in6_addr(sd_netlink_message *m, uint16_t attr_type, const struct in6_addr *data);`
+  - `sd_netlink_message_append_sockaddr_in` (function, line 96) `int sd_netlink_message_append_sockaddr_in(sd_netlink_message *m, uint16_t attr_type, const struct sockaddr_in *data);`
+  - `sd_netlink_message_append_sockaddr_in6` (function, line 97) `int sd_netlink_message_append_sockaddr_in6(sd_netlink_message *m, uint16_t attr_type, const struct sockaddr_in6 *data);`
+  - `sd_netlink_message_append_ether_addr` (function, line 98) `int sd_netlink_message_append_ether_addr(sd_netlink_message *m, uint16_t attr_type, const struct ether_addr *data);`
+  - `sd_netlink_message_append_cache_info` (function, line 99) `int sd_netlink_message_append_cache_info(sd_netlink_message *m, uint16_t attr_type, const struct ifa_cacheinfo *info);`
+  - `sd_netlink_message_open_container` (function, line 100) `int sd_netlink_message_open_container(sd_netlink_message *m, uint16_t attr_type);`
+  - `sd_netlink_message_open_container_union` (function, line 102) `int sd_netlink_message_open_container_union(sd_netlink_message *m, uint16_t attr_type, const char *key);`
+  - `sd_netlink_message_close_container` (function, line 103) `int sd_netlink_message_close_container(sd_netlink_message *m);`
+  - `sd_netlink_message_open_array` (function, line 104) `int sd_netlink_message_open_array(sd_netlink_message *m, uint16_t type);`
+  - `sd_netlink_message_cancel_array` (function, line 106) `int sd_netlink_message_cancel_array(sd_netlink_message *m);`
+  - `sd_netlink_message_read` (function, line 109) `int sd_netlink_message_read(sd_netlink_message *m, uint16_t attr_type, size_t size, void *ret);`
+  - `sd_netlink_message_read_data` (function, line 110) `int sd_netlink_message_read_data(sd_netlink_message *m, uint16_t attr_type, size_t *ret_size, void **ret_data);`
+  - `sd_netlink_message_read_string_strdup` (function, line 111) `int sd_netlink_message_read_string_strdup(sd_netlink_message *m, uint16_t attr_type, char **ret);`
+  - `sd_netlink_message_read_string` (function, line 112) `int sd_netlink_message_read_string(sd_netlink_message *m, uint16_t attr_type, const char **ret);`
+  - `sd_netlink_message_read_strv` (function, line 113) `int sd_netlink_message_read_strv(sd_netlink_message *m, uint16_t container_type, uint16_t attr_type, char ***ret);`
+  - `sd_netlink_message_read_u8` (function, line 114) `int sd_netlink_message_read_u8(sd_netlink_message *m, uint16_t attr_type, uint8_t *ret);`
+  - `sd_netlink_message_read_u16` (function, line 115) `int sd_netlink_message_read_u16(sd_netlink_message *m, uint16_t attr_type, uint16_t *ret);`
+  - `sd_netlink_message_read_u32` (function, line 116) `int sd_netlink_message_read_u32(sd_netlink_message *m, uint16_t attr_type, uint32_t *ret);`
+  - `sd_netlink_message_read_u64` (function, line 117) `int sd_netlink_message_read_u64(sd_netlink_message *m, uint16_t attr_type, uint64_t *ret);`
+  - `sd_netlink_message_read_ether_addr` (function, line 118) `int sd_netlink_message_read_ether_addr(sd_netlink_message *m, uint16_t attr_type, struct ether_addr *ret);`
+  - `sd_netlink_message_read_cache_info` (function, line 119) `int sd_netlink_message_read_cache_info(sd_netlink_message *m, uint16_t attr_type, struct ifa_cacheinfo *ret);`
+  - `sd_netlink_message_read_in_addr` (function, line 120) `int sd_netlink_message_read_in_addr(sd_netlink_message *m, uint16_t attr_type, struct in_addr *ret);`
+  - `sd_netlink_message_read_in6_addr` (function, line 121) `int sd_netlink_message_read_in6_addr(sd_netlink_message *m, uint16_t attr_type, struct in6_addr *ret);`
+  - `sd_netlink_message_has_flag` (function, line 122) `int sd_netlink_message_has_flag(sd_netlink_message *m, uint16_t attr_type);`
+  - `sd_netlink_message_enter_container` (function, line 123) `int sd_netlink_message_enter_container(sd_netlink_message *m, uint16_t attr_type);`
+  - `sd_netlink_message_enter_array` (function, line 124) `int sd_netlink_message_enter_array(sd_netlink_message *m, uint16_t attr_type);`
+  - `sd_netlink_message_exit_container` (function, line 125) `int sd_netlink_message_exit_container(sd_netlink_message *m);`
+  - `sd_netlink_message_rewind` (function, line 126) `int sd_netlink_message_rewind(sd_netlink_message *m, sd_netlink *nl);`
+  - `sd_netlink_message_next` (function, line 128) `sd_netlink_message* sd_netlink_message_next(sd_netlink_message *m);`
+  - `sd_netlink_message_set_request_dump` (function, line 132) `int sd_netlink_message_set_request_dump(sd_netlink_message *m, int dump);`
+  - `sd_netlink_message_is_error` (function, line 134) `int sd_netlink_message_is_error(sd_netlink_message *m);`
+  - `sd_netlink_message_get_errno` (function, line 135) `int sd_netlink_message_get_errno(sd_netlink_message *m);`
+  - `sd_netlink_message_get_type` (function, line 136) `int sd_netlink_message_get_type(sd_netlink_message *m, uint16_t *ret);`
+  - `sd_netlink_message_set_flags` (function, line 137) `int sd_netlink_message_set_flags(sd_netlink_message *m, uint16_t flags);`
+  - `sd_netlink_message_is_broadcast` (function, line 138) `int sd_netlink_message_is_broadcast(sd_netlink_message *m);`
+  - `sd_netlink_message_get_max_attribute` (function, line 139) `int sd_netlink_message_get_max_attribute(sd_netlink_message *m, uint16_t *ret);`
+  - `sd_rtnl_message_get_family` (function, line 142) `int sd_rtnl_message_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_new_addr` (function, line 143) `int sd_rtnl_message_new_addr(sd_netlink *nl, sd_netlink_message **ret, uint16_t msg_type, int ifindex, int family);`
+  - `sd_rtnl_message_new_addr_update` (function, line 145) `int sd_rtnl_message_new_addr_update(sd_netlink *nl, sd_netlink_message **ret, int ifindex, int family);`
+  - `sd_rtnl_message_addr_get_ifindex` (function, line 147) `int sd_rtnl_message_addr_get_ifindex(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_addr_get_family` (function, line 148) `int sd_rtnl_message_addr_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_addr_set_prefixlen` (function, line 149) `int sd_rtnl_message_addr_set_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_addr_get_prefixlen` (function, line 150) `int sd_rtnl_message_addr_get_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_addr_set_scope` (function, line 151) `int sd_rtnl_message_addr_set_scope(sd_netlink_message *m, uint8_t scope);`
+  - `sd_rtnl_message_addr_get_scope` (function, line 152) `int sd_rtnl_message_addr_get_scope(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_new_link` (function, line 153) `int sd_rtnl_message_new_link(sd_netlink *nl, sd_netlink_message **ret, uint16_t msg_type, int ifindex);`
+  - `sd_rtnl_message_link_get_ifindex` (function, line 156) `int sd_rtnl_message_link_get_ifindex(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_link_set_family` (function, line 157) `int sd_rtnl_message_link_set_family(sd_netlink_message *m, int family);`
+  - `sd_rtnl_message_link_get_family` (function, line 158) `int sd_rtnl_message_link_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_link_set_type` (function, line 159) `int sd_rtnl_message_link_set_type(sd_netlink_message *m, uint16_t type);`
+  - `sd_rtnl_message_link_get_type` (function, line 160) `int sd_rtnl_message_link_get_type(sd_netlink_message *m, uint16_t *ret);`
+  - `sd_rtnl_message_link_set_flags` (function, line 161) `int sd_rtnl_message_link_set_flags(sd_netlink_message *m, uint32_t flags, uint32_t change);`
+  - `sd_rtnl_message_link_get_flags` (function, line 162) `int sd_rtnl_message_link_get_flags(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_new_route` (function, line 163) `int sd_rtnl_message_new_route(sd_netlink *nl, sd_netlink_message **ret, uint16_t nlmsg_type, int family, uint8_t protocol);`
+  - `sd_rtnl_message_route_get_family` (function, line 166) `int sd_rtnl_message_route_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_route_set_dst_prefixlen` (function, line 167) `int sd_rtnl_message_route_set_dst_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_route_get_dst_prefixlen` (function, line 168) `int sd_rtnl_message_route_get_dst_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_src_prefixlen` (function, line 169) `int sd_rtnl_message_route_set_src_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_route_get_src_prefixlen` (function, line 170) `int sd_rtnl_message_route_get_src_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_tos` (function, line 171) `int sd_rtnl_message_route_set_tos(sd_netlink_message *m, uint8_t tos);`
+  - `sd_rtnl_message_route_get_tos` (function, line 172) `int sd_rtnl_message_route_get_tos(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_table` (function, line 173) `int sd_rtnl_message_route_set_table(sd_netlink_message *m, uint8_t table);`
+  - `sd_rtnl_message_route_get_table` (function, line 174) `int sd_rtnl_message_route_get_table(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_get_protocol` (function, line 175) `int sd_rtnl_message_route_get_protocol(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_scope` (function, line 176) `int sd_rtnl_message_route_set_scope(sd_netlink_message *m, uint8_t scope);`
+  - `sd_rtnl_message_route_get_scope` (function, line 177) `int sd_rtnl_message_route_get_scope(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_type` (function, line 178) `int sd_rtnl_message_route_set_type(sd_netlink_message *m, uint8_t type);`
+  - `sd_rtnl_message_route_get_type` (function, line 179) `int sd_rtnl_message_route_get_type(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_route_set_flags` (function, line 180) `int sd_rtnl_message_route_set_flags(sd_netlink_message *m, uint32_t flags);`
+  - `sd_rtnl_message_route_get_flags` (function, line 181) `int sd_rtnl_message_route_get_flags(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_new_nexthop` (function, line 182) `int sd_rtnl_message_new_nexthop(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type, int family, uint8_t protocol);`
+  - `sd_rtnl_message_nexthop_get_family` (function, line 185) `int sd_rtnl_message_nexthop_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_nexthop_set_flags` (function, line 186) `int sd_rtnl_message_nexthop_set_flags(sd_netlink_message *m, uint32_t flags);`
+  - `sd_rtnl_message_nexthop_get_flags` (function, line 187) `int sd_rtnl_message_nexthop_get_flags(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_nexthop_get_protocol` (function, line 188) `int sd_rtnl_message_nexthop_get_protocol(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_new_neigh` (function, line 189) `int sd_rtnl_message_new_neigh(sd_netlink *nl, sd_netlink_message **ret, uint16_t nlmsg_type, int ifindex, int family);`
+  - `sd_rtnl_message_neigh_get_ifindex` (function, line 192) `int sd_rtnl_message_neigh_get_ifindex(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_neigh_get_family` (function, line 193) `int sd_rtnl_message_neigh_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_neigh_set_state` (function, line 194) `int sd_rtnl_message_neigh_set_state(sd_netlink_message *m, uint16_t state);`
+  - `sd_rtnl_message_neigh_get_state` (function, line 195) `int sd_rtnl_message_neigh_get_state(sd_netlink_message *m, uint16_t *ret);`
+  - `sd_rtnl_message_neigh_set_flags` (function, line 196) `int sd_rtnl_message_neigh_set_flags(sd_netlink_message *m, uint8_t flags);`
+  - `sd_rtnl_message_neigh_get_flags` (function, line 197) `int sd_rtnl_message_neigh_get_flags(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_new_addrlabel` (function, line 198) `int sd_rtnl_message_new_addrlabel(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type, int ifindex, int family);`
+  - `sd_rtnl_message_addrlabel_set_prefixlen` (function, line 201) `int sd_rtnl_message_addrlabel_set_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_addrlabel_get_prefixlen` (function, line 202) `int sd_rtnl_message_addrlabel_get_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_new_routing_policy_rule` (function, line 203) `int sd_rtnl_message_new_routing_policy_rule(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type, int family);`
+  - `sd_rtnl_message_routing_policy_rule_get_family` (function, line 206) `int sd_rtnl_message_routing_policy_rule_get_family(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_dst_prefixlen` (function, line 207) `int sd_rtnl_message_routing_policy_rule_set_dst_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_routing_policy_rule_get_dst_prefixlen` (function, line 208) `int sd_rtnl_message_routing_policy_rule_get_dst_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_src_prefixlen` (function, line 209) `int sd_rtnl_message_routing_policy_rule_set_src_prefixlen(sd_netlink_message *m, uint8_t prefixlen);`
+  - `sd_rtnl_message_routing_policy_rule_get_src_prefixlen` (function, line 210) `int sd_rtnl_message_routing_policy_rule_get_src_prefixlen(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_tos` (function, line 211) `int sd_rtnl_message_routing_policy_rule_set_tos(sd_netlink_message *m, uint8_t tos);`
+  - `sd_rtnl_message_routing_policy_rule_get_tos` (function, line 212) `int sd_rtnl_message_routing_policy_rule_get_tos(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_table` (function, line 213) `int sd_rtnl_message_routing_policy_rule_set_table(sd_netlink_message *m, uint8_t table);`
+  - `sd_rtnl_message_routing_policy_rule_get_table` (function, line 214) `int sd_rtnl_message_routing_policy_rule_get_table(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_action` (function, line 215) `int sd_rtnl_message_routing_policy_rule_set_action(sd_netlink_message *m, uint8_t action);`
+  - `sd_rtnl_message_routing_policy_rule_get_action` (function, line 216) `int sd_rtnl_message_routing_policy_rule_get_action(sd_netlink_message *m, uint8_t *ret);`
+  - `sd_rtnl_message_routing_policy_rule_set_flags` (function, line 217) `int sd_rtnl_message_routing_policy_rule_set_flags(sd_netlink_message *m, uint32_t flags);`
+  - `sd_rtnl_message_routing_policy_rule_get_flags` (function, line 218) `int sd_rtnl_message_routing_policy_rule_get_flags(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_new_traffic_control` (function, line 219) `int sd_rtnl_message_new_traffic_control(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type, int ifindex, uint32_t handle, uint32_t parent);`
+  - `sd_rtnl_message_traffic_control_get_ifindex` (function, line 223) `int sd_rtnl_message_traffic_control_get_ifindex(sd_netlink_message *m, int *ret);`
+  - `sd_rtnl_message_traffic_control_get_handle` (function, line 224) `int sd_rtnl_message_traffic_control_get_handle(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_traffic_control_get_parent` (function, line 225) `int sd_rtnl_message_traffic_control_get_parent(sd_netlink_message *m, uint32_t *ret);`
+  - `sd_rtnl_message_new_mdb` (function, line 226) `int sd_rtnl_message_new_mdb(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type, int ifindex);`
+  - `sd_rtnl_message_new_nsid` (function, line 228) `int sd_rtnl_message_new_nsid(sd_netlink *rtnl, sd_netlink_message **ret, uint16_t nlmsg_type);`
+  - `sd_genl_socket_open` (function, line 232) `int sd_genl_socket_open(sd_netlink **ret);`
+  - `sd_genl_message_new` (function, line 233) `int sd_genl_message_new(sd_netlink *genl, const char *family_name, uint8_t cmd, sd_netlink_message **ret);`
+  - `sd_genl_message_get_family_name` (function, line 234) `int sd_genl_message_get_family_name(sd_netlink *genl, sd_netlink_message *m, const char **ret);`
+  - `sd_genl_message_get_command` (function, line 235) `int sd_genl_message_get_command(sd_netlink *genl, sd_netlink_message *m, uint8_t *ret);`
+  - `sd_genl_add_match` (function, line 236) `int sd_genl_add_match(sd_netlink *nl, sd_netlink_slot **ret_slot, const char *family_name, const char *multicast_group_name, uint8_t command, sd_netlink_message_handler_t callback, sd_netlink_destroy_`
+  - `sd_netlink_slot_get_netlink` (function, line 244) `sd_netlink* sd_netlink_slot_get_netlink(sd_netlink_slot *slot);`
+  - `sd_netlink_slot_get_userdata` (function, line 246) `void* sd_netlink_slot_get_userdata(sd_netlink_slot *slot);`
+  - `sd_netlink_slot_set_userdata` (function, line 247) `void* sd_netlink_slot_set_userdata(sd_netlink_slot *slot, void *userdata);`
+  - `sd_netlink_slot_get_destroy_callback` (function, line 248) `int sd_netlink_slot_get_destroy_callback(sd_netlink_slot *slot, sd_netlink_destroy_t *ret);`
+  - `sd_netlink_slot_set_destroy_callback` (function, line 249) `int sd_netlink_slot_set_destroy_callback(sd_netlink_slot *slot, sd_netlink_destroy_t callback);`
+  - `sd_netlink_slot_get_floating` (function, line 250) `int sd_netlink_slot_get_floating(sd_netlink_slot *slot);`
+  - `sd_netlink_slot_set_floating` (function, line 251) `int sd_netlink_slot_set_floating(sd_netlink_slot *slot, int b);`
+  - `sd_netlink_slot_get_description` (function, line 252) `int sd_netlink_slot_get_description(sd_netlink_slot *slot, const char **ret);`
+  - `sd_netlink_slot_set_description` (function, line 253) `int sd_netlink_slot_set_description(sd_netlink_slot *slot, const char *description);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 254) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_netlink, sd_netlink_unref);`
+  - `foosdnetlinkhfoo` (macro, line 3) `#define foosdnetlinkhfoo`
+- Depends on: `src/include/uapi/linux/rtnetlink.h`, `src/systemd/_sd-common.h`
+- Imported by: `src/core/bpf-bind-iface.c`, `src/core/bpf-restrict-ifaces.c`, `src/core/manager.c`, `src/libsystemd-network/test-acd.c`, `src/libsystemd-network/test-ipv4ll-manual.c`, `src/libsystemd-network/test-ndisc-send.c`, `src/libsystemd/sd-netlink/netlink-genl.c`, `src/libsystemd/sd-netlink/netlink-message-nfnl.c`, `src/libsystemd/sd-netlink/netlink-message-rtnl.c`, `src/libsystemd/sd-netlink/netlink-message.c`, `src/libsystemd/sd-netlink/netlink-slot.c`, `src/libsystemd/sd-netlink/netlink-sock-diag.h`, `src/libsystemd/sd-netlink/netlink-socket.c`, `src/libsystemd/sd-netlink/netlink-util.c`, `src/libsystemd/sd-netlink/sd-netlink.c`, `src/libsystemd/sd-netlink/test-netlink.c`, `src/network/netdev/bareudp.c`, `src/network/netdev/batadv.c`, `src/network/netdev/bond.c`, `src/network/netdev/bridge.c`, `src/network/netdev/fou-tunnel.c`, `src/network/netdev/geneve.c`, `src/network/netdev/hsr.c`, `src/network/netdev/ipoib.c`, `src/network/netdev/ipvlan.c`, `src/network/netdev/l2tp-tunnel.c`, `src/network/netdev/macsec.c`, `src/network/netdev/macvlan.c`, `src/network/netdev/netdev.c`, `src/network/netdev/tunnel.c`, `src/network/netdev/veth.c`, `src/network/netdev/vlan.c`, `src/network/netdev/vrf.c`, `src/network/netdev/vxcan.c`, `src/network/netdev/vxlan.c`, `src/network/netdev/wireguard.c`, `src/network/netdev/wlan.c`, `src/network/netdev/xfrm.c`, `src/network/networkctl-address-label.c`, `src/network/networkctl-config-file.c`, `src/network/networkctl-dump-util.c`, `src/network/networkctl-link-info.c`, `src/network/networkctl-list.c`, `src/network/networkctl-misc.c`, `src/network/networkctl-status-link.c`, `src/network/networkd-address-label.c`, `src/network/networkd-address.c`, `src/network/networkd-bridge-fdb.c`, `src/network/networkd-bridge-mdb.c`, `src/network/networkd-bridge-vlan.c`, `src/network/networkd-can.c`, `src/network/networkd-dhcp-prefix-delegation.c`, `src/network/networkd-ipv6-proxy-ndp.c`, `src/network/networkd-ipv6ll.c`, `src/network/networkd-link.c`, `src/network/networkd-manager.c`, `src/network/networkd-neighbor.c`, `src/network/networkd-netlabel.c`, `src/network/networkd-nexthop.c`, `src/network/networkd-queue.c`, `src/network/networkd-route-metric.c`, `src/network/networkd-route-nexthop.c`, `src/network/networkd-route.c`, `src/network/networkd-routing-policy-rule.c`, `src/network/networkd-setlink.c`, `src/network/networkd-speed-meter.c`, `src/network/networkd-sriov.c`, `src/network/networkd-wifi.c`, `src/network/networkd-wiphy.c`, `src/network/tc/cake.c`, `src/network/tc/codel.c`, `src/network/tc/drr.c`, `src/network/tc/ets.c`, `src/network/tc/fifo.c`, `src/network/tc/fq-codel.c`, `src/network/tc/fq-pie.c`, `src/network/tc/fq.c`, `src/network/tc/gred.c`, `src/network/tc/hhf.c`, `src/network/tc/htb.c`, `src/network/tc/multiq.c`, `src/network/tc/netem.c`, `src/network/tc/pie.c`, `src/network/tc/qdisc.c`, `src/network/tc/qfq.c`, `src/network/tc/sfb.c`, `src/network/tc/sfq.c`, `src/network/tc/tbf.c`, `src/network/tc/tclass.c`, `src/network/wait-online/wait-online-link.c`, `src/network/wait-online/wait-online-manager.c`, `src/nspawn/nspawn-expose-ports.c`, `src/nspawn/nspawn-network.c`, `src/nspawn/nspawn.c`, `src/nsresourced/nsresourcework.c`, `src/nsresourced/userns-registry.c`, `src/resolve/resolvectl.c`, `src/resolve/resolved-link.c`, `src/resolve/resolved-manager.c`, `src/resolve/test-resolved-link.c`, `src/shared/firewall-util.c`, `src/shared/local-addresses.c`, `src/shared/loopback-setup.c`, `src/shared/netif-sriov.c`, `src/shared/socket-netlink.c`, `src/shared/wifi-util.c`, `src/storagetm/storagetm.c`, `src/test/test-firewall-util.c`, `src/test/test-local-addresses.c`, `src/test/test-netlink-manual.c`, `src/test/test-nft-set.c`, `src/udev/net/link-config.c`, `src/udev/udev-event.c`, `src/udev/udev-worker.c`
+
+## src/systemd/sd-network.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `stat` (struct, line 43)
+  - `sd_network_monitor` (type_alias, line 204) `typedef struct sd_network_monitor sd_network_monitor;`
+  - `sd_network_get_operational_state` (function, line 50) `int sd_network_get_operational_state(char **ret);`
+  - `sd_network_get_carrier_state` (function, line 51) `int sd_network_get_carrier_state(char **ret);`
+  - `sd_network_get_address_state` (function, line 52) `int sd_network_get_address_state(char **ret);`
+  - `sd_network_get_ipv4_address_state` (function, line 53) `int sd_network_get_ipv4_address_state(char **ret);`
+  - `sd_network_get_ipv6_address_state` (function, line 54) `int sd_network_get_ipv6_address_state(char **ret);`
+  - `sd_network_get_online_state` (function, line 55) `int sd_network_get_online_state(char **ret);`
+  - `sd_network_get_dns` (function, line 59) `int sd_network_get_dns(char ***ret);`
+  - `sd_network_get_ntp` (function, line 63) `int sd_network_get_ntp(char ***ret);`
+  - `sd_network_get_search_domains` (function, line 66) `int sd_network_get_search_domains(char ***ret);`
+  - `sd_network_get_route_domains` (function, line 69) `int sd_network_get_route_domains(char ***ret);`
+  - `sd_network_link_get_setup_state` (function, line 82) `int sd_network_link_get_setup_state(int ifindex, char **ret);`
+  - `sd_network_link_get_operational_state` (function, line 95) `int sd_network_link_get_operational_state(int ifindex, char **ret);`
+  - `sd_network_link_get_required_operstate_for_online` (function, line 96) `int sd_network_link_get_required_operstate_for_online(int ifindex, char **ret);`
+  - `sd_network_link_get_required_family_for_online` (function, line 97) `int sd_network_link_get_required_family_for_online(int ifindex, char **ret);`
+  - `sd_network_link_get_carrier_state` (function, line 98) `int sd_network_link_get_carrier_state(int ifindex, char **ret);`
+  - `sd_network_link_get_address_state` (function, line 99) `int sd_network_link_get_address_state(int ifindex, char **ret);`
+  - `sd_network_link_get_ipv4_address_state` (function, line 100) `int sd_network_link_get_ipv4_address_state(int ifindex, char **ret);`
+  - `sd_network_link_get_ipv6_address_state` (function, line 101) `int sd_network_link_get_ipv6_address_state(int ifindex, char **ret);`
+  - `sd_network_link_get_online_state` (function, line 102) `int sd_network_link_get_online_state(int ifindex, char **ret);`
+  - `sd_network_link_get_required_for_online` (function, line 110) `int sd_network_link_get_required_for_online(int ifindex);`
+  - `sd_network_link_get_activation_policy` (function, line 115) `int sd_network_link_get_activation_policy(int ifindex, char **ret);`
+  - `sd_network_link_get_network_file` (function, line 118) `int sd_network_link_get_network_file(int ifindex, char **ret);`
+  - `sd_network_link_get_network_file_dropins` (function, line 121) `int sd_network_link_get_network_file_dropins(int ifindex, char ***ret);`
+  - `sd_network_link_get_netdev_file` (function, line 124) `int sd_network_link_get_netdev_file(int ifindex, char **ret);`
+  - `sd_network_link_get_netdev_file_dropins` (function, line 127) `int sd_network_link_get_netdev_file_dropins(int ifindex, char ***ret);`
+  - `sd_network_link_get_dns` (function, line 131) `int sd_network_link_get_dns(int ifindex, char ***ret);`
+  - `sd_network_link_get_ntp` (function, line 135) `int sd_network_link_get_ntp(int ifindex, char ***ret);`
+  - `sd_network_link_get_sip` (function, line 139) `int sd_network_link_get_sip(int ifindex, char ***ret);`
+  - `sd_network_link_get_captive_portal` (function, line 142) `int sd_network_link_get_captive_portal(int ifindex, char **ret);`
+  - `sd_network_link_get_llmnr` (function, line 149) `int sd_network_link_get_llmnr(int ifindex, char **ret);`
+  - `sd_network_link_get_mdns` (function, line 157) `int sd_network_link_get_mdns(int ifindex, char **ret);`
+  - `sd_network_link_get_dns_over_tls` (function, line 165) `int sd_network_link_get_dns_over_tls(int ifindex, char **ret);`
+  - `sd_network_link_get_dnssec` (function, line 172) `int sd_network_link_get_dnssec(int ifindex, char **ret);`
+  - `sd_network_link_get_dnssec_negative_trust_anchors` (function, line 178) `int sd_network_link_get_dnssec_negative_trust_anchors(int ifindex, char ***ret);`
+  - `sd_network_link_get_search_domains` (function, line 181) `int sd_network_link_get_search_domains(int ifindex, char ***ret);`
+  - `sd_network_link_get_route_domains` (function, line 184) `int sd_network_link_get_route_domains(int ifindex, char ***ret);`
+  - `sd_network_link_get_dns_default_route` (function, line 187) `int sd_network_link_get_dns_default_route(int ifindex);`
+  - `sd_network_link_get_carrier_bound_to` (function, line 190) `int sd_network_link_get_carrier_bound_to(int ifindex, int **ret);`
+  - `sd_network_link_get_carrier_bound_by` (function, line 193) `int sd_network_link_get_carrier_bound_by(int ifindex, int **ret);`
+  - `sd_network_link_get_dhcp6_client_iaid_string` (function, line 196) `int sd_network_link_get_dhcp6_client_iaid_string(int ifindex, char **ret);`
+  - `sd_network_link_get_dhcp6_client_duid_string` (function, line 199) `int sd_network_link_get_dhcp6_client_duid_string(int ifindex, char **ret);`
+  - `sd_network_link_get_stat` (function, line 200) `int sd_network_link_get_stat(int ifindex, struct stat *ret);`
+  - `sd_network_monitor_new` (function, line 207) `int sd_network_monitor_new(sd_network_monitor **ret, const char *category);`
+  - `sd_network_monitor_unref` (function, line 210) `sd_network_monitor* sd_network_monitor_unref(sd_network_monitor *m);`
+  - `sd_network_monitor_flush` (function, line 213) `int sd_network_monitor_flush(sd_network_monitor *m);`
+  - `sd_network_monitor_get_fd` (function, line 216) `int sd_network_monitor_get_fd(sd_network_monitor *m);`
+  - `sd_network_monitor_get_events` (function, line 219) `int sd_network_monitor_get_events(sd_network_monitor *m);`
+  - `sd_network_monitor_get_timeout` (function, line 222) `int sd_network_monitor_get_timeout(sd_network_monitor *m, uint64_t *ret_usec);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 223) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_network_monitor, sd_network_monitor_unref);`
+  - `foosdnetworkhfoo` (macro, line 3) `#define foosdnetworkhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd/sd-network/network-util.c`, `src/libsystemd/sd-network/sd-network.c`, `src/network/networkctl-config-file.c`, `src/network/networkctl-list.c`, `src/network/networkctl-status-link.c`, `src/network/networkctl-status-system.c`, `src/network/wait-online/wait-online-link.c`, `src/network/wait-online/wait-online-manager.c`, `src/resolve/resolved-link.c`, `src/resolve/resolved-manager.c`, `src/timesync/timesyncd-manager.c`
+
+## src/systemd/sd-path.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_path_lookup` (function, line 138) `int sd_path_lookup(uint64_t type, const char *suffix, char **ret);`
+  - `sd_path_lookup_strv` (function, line 140) `int sd_path_lookup_strv(uint64_t type, const char *suffix, char ***ret);`
+  - `foosdpathhfoo` (macro, line 3) `#define foosdpathhfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `man/path-documents.c`, `src/core/manager.c`, `src/core/unit-printf.c`, `src/environment-d-generator/environment-d-generator.c`, `src/libsystemd/sd-path/path-lookup.h`, `src/libsystemd/sd-path/sd-path.c`, `src/nspawn/nspawn.c`, `src/path/path-tool.c`, `src/shared/discover-image.c`, `src/test/test-sd-path.c`, `src/tmpfiles/tmpfiles.c`
+
+## src/systemd/sd-radv.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ether_addr` (struct, line 26)
+  - `in6_addr` (struct, line 27)
+  - `sd_event` (type_alias, line 28) `typedef struct sd_event sd_event;`
+  - `sd_radv` (type_alias, line 30) `typedef struct sd_radv sd_radv;`
+  - `sd_radv_new` (function, line 31) `int sd_radv_new(sd_radv **ret);`
+  - `sd_radv_attach_event` (function, line 34) `int sd_radv_attach_event(sd_radv *ra, sd_event *event, int64_t priority);`
+  - `sd_radv_detach_event` (function, line 36) `int sd_radv_detach_event(sd_radv *ra);`
+  - `sd_radv_get_event` (function, line 37) `sd_event *sd_radv_get_event(sd_radv *ra);`
+  - `sd_radv_start` (function, line 38) `int sd_radv_start(sd_radv *ra);`
+  - `sd_radv_stop` (function, line 40) `int sd_radv_stop(sd_radv *ra);`
+  - `sd_radv_is_running` (function, line 41) `int sd_radv_is_running(sd_radv *ra);`
+  - `sd_radv_send` (function, line 42) `int sd_radv_send(sd_radv *ra);`
+  - `sd_radv_set_ifindex` (function, line 43) `int sd_radv_set_ifindex(sd_radv *ra, int ifindex);`
+  - `sd_radv_set_ifname` (function, line 45) `int sd_radv_set_ifname(sd_radv *ra, const char *ifname);`
+  - `sd_radv_get_ifname` (function, line 46) `int sd_radv_get_ifname(sd_radv *ra, const char **ret);`
+  - `sd_radv_set_link_local_address` (function, line 47) `int sd_radv_set_link_local_address(sd_radv *ra, const struct in6_addr *addr);`
+  - `sd_radv_set_hop_limit` (function, line 50) `int sd_radv_set_hop_limit(sd_radv *ra, uint8_t hop_limit);`
+  - `sd_radv_set_reachable_time` (function, line 51) `int sd_radv_set_reachable_time(sd_radv *ra, uint64_t usec);`
+  - `sd_radv_set_retransmit` (function, line 52) `int sd_radv_set_retransmit(sd_radv *ra, uint64_t usec);`
+  - `sd_radv_set_router_lifetime` (function, line 53) `int sd_radv_set_router_lifetime(sd_radv *ra, uint64_t usec);`
+  - `sd_radv_set_managed_information` (function, line 54) `int sd_radv_set_managed_information(sd_radv *ra, int b);`
+  - `sd_radv_set_other_information` (function, line 55) `int sd_radv_set_other_information(sd_radv *ra, int b);`
+  - `sd_radv_set_preference` (function, line 56) `int sd_radv_set_preference(sd_radv *ra, uint8_t preference);`
+  - `sd_radv_set_mac` (function, line 59) `int sd_radv_set_mac(sd_radv *ra, const struct ether_addr *mac_addr);`
+  - `sd_radv_unset_mac` (function, line 60) `void sd_radv_unset_mac(sd_radv *ra);`
+  - `sd_radv_add_prefix` (function, line 61) `int sd_radv_add_prefix( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen, uint8_t flags, uint64_t valid_lifetime_usec, uint64_t preferred_lifetime_usec, uint64_t valid_until, uint64_t pre`
+  - `sd_radv_remove_prefix` (function, line 70) `void sd_radv_remove_prefix( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen);`
+  - `sd_radv_set_mtu` (function, line 74) `int sd_radv_set_mtu(sd_radv *ra, uint32_t mtu);`
+  - `sd_radv_unset_mtu` (function, line 75) `void sd_radv_unset_mtu(sd_radv *ra);`
+  - `sd_radv_set_home_agent` (function, line 76) `int sd_radv_set_home_agent(sd_radv *ra, uint16_t preference, uint64_t lifetime_usec, uint64_t valid_until);`
+  - `sd_radv_unset_home_agent` (function, line 77) `void sd_radv_unset_home_agent(sd_radv *ra);`
+  - `sd_radv_add_route` (function, line 78) `int sd_radv_add_route( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen, uint8_t preference, uint64_t lifetime_usec, uint64_t valid_until);`
+  - `sd_radv_remove_route` (function, line 85) `void sd_radv_remove_route( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen);`
+  - `sd_radv_add_rdnss` (function, line 89) `int sd_radv_add_rdnss( sd_radv *ra, size_t n_dns, const struct in6_addr *dns, uint64_t lifetime_usec, uint64_t valid_until);`
+  - `sd_radv_clear_rdnss` (function, line 95) `void sd_radv_clear_rdnss(sd_radv *ra);`
+  - `sd_radv_add_dnssl` (function, line 96) `int sd_radv_add_dnssl( sd_radv *ra, char * const *domains, uint64_t lifetime_usec, uint64_t valid_until);`
+  - `sd_radv_clear_dnssl` (function, line 101) `void sd_radv_clear_dnssl(sd_radv *ra);`
+  - `sd_radv_set_captive_portal` (function, line 102) `int sd_radv_set_captive_portal(sd_radv *ra, const char *portal);`
+  - `sd_radv_unset_captive_portal` (function, line 103) `void sd_radv_unset_captive_portal(sd_radv *ra);`
+  - `sd_radv_add_prefix64` (function, line 104) `int sd_radv_add_prefix64( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen, uint64_t lifetime_usec, uint64_t valid_until);`
+  - `sd_radv_remove_prefix64` (function, line 110) `void sd_radv_remove_prefix64( sd_radv *ra, const struct in6_addr *prefix, uint8_t prefixlen);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 114) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_radv, sd_radv_unref);`
+  - `foosdradvfoo` (macro, line 3) `#define foosdradvfoo`
+- Depends on: `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd-network/fuzz-ndisc-rs.c`, `src/libsystemd-network/sd-ndisc-router-solicit.c`, `src/libsystemd-network/sd-radv.c`, `src/libsystemd-network/test-ndisc-ra.c`, `src/network/networkd-dhcp-prefix-delegation.c`, `src/network/networkd-link.c`, `src/network/networkd-radv.c`
+
+## src/systemd/sd-resolve.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `addrinfo` (struct, line 31)
+  - `sd_event` (type_alias, line 32) `typedef struct sd_event sd_event;`
+  - `sd_resolve` (type_alias, line 36) `typedef struct sd_resolve sd_resolve;`
+  - `sd_resolve_query` (type_alias, line 39) `typedef struct sd_resolve_query sd_resolve_query;`
+  - `sd_resolve_destroy_t` (type_alias, line 44) `typedef _sd_destroy_t sd_resolve_destroy_t;`
+  - `int` (function, line 42) `typedef int (*sd_resolve_getaddrinfo_handler_t)(sd_resolve_query *q, int ret, const struct addrinfo *ai, void *userdata);`
+  - `sd_resolve_default` (function, line 51) `int sd_resolve_default(sd_resolve **ret);`
+  - `sd_resolve_new` (function, line 55) `int sd_resolve_new(sd_resolve **ret);`
+  - `sd_resolve_get_fd` (function, line 63) `int sd_resolve_get_fd(sd_resolve *resolve);`
+  - `sd_resolve_get_events` (function, line 67) `int sd_resolve_get_events(sd_resolve *resolve);`
+  - `sd_resolve_get_timeout` (function, line 71) `int sd_resolve_get_timeout(sd_resolve *resolve, uint64_t *timeout_usec);`
+  - `object` (function, line 74) `* get the next completed query object(s) using * sd_resolve_get_next(). */ int sd_resolve_process(sd_resolve *resolve);`
+  - `sd_resolve_wait` (function, line 79) `int sd_resolve_wait(sd_resolve *resolve, uint64_t timeout_usec);`
+  - `sd_resolve_get_tid` (function, line 80) `int sd_resolve_get_tid(sd_resolve *resolve, pid_t *tid);`
+  - `sd_resolve_attach_event` (function, line 82) `int sd_resolve_attach_event(sd_resolve *resolve, sd_event *e, int64_t priority);`
+  - `sd_resolve_detach_event` (function, line 84) `int sd_resolve_detach_event(sd_resolve *resolve);`
+  - `sd_resolve_get_event` (function, line 85) `sd_event *sd_resolve_get_event(sd_resolve *resolve);`
+  - `getaddrinfo` (function, line 89) `* getaddrinfo(3). The function returns a new query object. When the * query is completed, you may retrieve the results using * sd_resolve_getaddrinfo_done(). */ int sd_resolve_getaddrinfo(sd_resolve *`
+  - `getnameinfo` (function, line 96) `* getnameinfo(3). The function returns a new query object. When the * query is completed, you may retrieve the results using * sd_resolve_getnameinfo_done(). Set gethost (resp. getserv) to non-zero * `
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 101) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_resolve_query);`
+  - `sd_resolve_query_is_done` (function, line 105) `int sd_resolve_query_is_done(sd_resolve_query *q);`
+  - `sd_resolve_query_get_userdata` (function, line 106) `void *sd_resolve_query_get_userdata(sd_resolve_query *q);`
+  - `sd_resolve_query_set_userdata` (function, line 108) `void *sd_resolve_query_set_userdata(sd_resolve_query *q, void *userdata);`
+  - `sd_resolve_query_get_destroy_callback` (function, line 109) `int sd_resolve_query_get_destroy_callback(sd_resolve_query *q, sd_resolve_destroy_t *destroy_callback);`
+  - `sd_resolve_query_set_destroy_callback` (function, line 110) `int sd_resolve_query_set_destroy_callback(sd_resolve_query *q, sd_resolve_destroy_t destroy_callback);`
+  - `sd_resolve_query_get_floating` (function, line 111) `int sd_resolve_query_get_floating(sd_resolve_query *q);`
+  - `sd_resolve_query_set_floating` (function, line 112) `int sd_resolve_query_set_floating(sd_resolve_query *q, int b);`
+  - `sd_resolve_query_get_resolve` (function, line 113) `sd_resolve *sd_resolve_query_get_resolve(sd_resolve_query *q);`
+  - `_SD_DEFINE_POINTER_CLEANUP_FUNC` (function, line 115) `_SD_DEFINE_POINTER_CLEANUP_FUNC(sd_resolve, sd_resolve_unref);`
+  - `foosdresolvehfoo` (macro, line 3) `#define foosdresolvehfoo`
+  - `_GNU_SOURCE` (macro, line 22) `#define _GNU_SOURCE`
+- Depends on: `src/include/override/sys/socket.h`, `src/systemd/_sd-common.h`
+- Imported by: `src/libsystemd/sd-resolve/resolve-private.h`, `src/libsystemd/sd-resolve/sd-resolve.c`, `src/libsystemd/sd-resolve/test-resolve.c`, `src/network/netdev/wireguard.c`, `src/network/networkd-manager.c`, `src/socket-proxy/socket-proxyd.c`
+
+## src/systemd/sd-varlink-idl.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_varlink_field` (struct, line 101)
+  - `sd_varlink_symbol` (struct, line 111)
+  - `sd_varlink_interface` (struct, line 123)
+  - `sd_varlink_field` (type_alias, line 95) `typedef struct sd_varlink_field sd_varlink_field;`
+  - `sd_varlink_symbol` (type_alias, line 97) `typedef struct sd_varlink_symbol sd_varlink_symbol;`
+  - `sd_varlink_interface` (type_alias, line 98) `typedef struct sd_varlink_interface sd_varlink_interface;`
+  - `_SD_ENUM_TYPE_S64` (function, line 33) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_interface_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 39) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_symbol_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 51) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_symbol_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 59) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_type_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 77) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_direction_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 86) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_field_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 213) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_idl_format_flags_t)`
+  - `sd_varlink_idl_dump` (function, line 219) `int sd_varlink_idl_dump(FILE *f, const sd_varlink_interface *interface, sd_varlink_idl_format_flags_t flags, size_t cols);`
+  - `sd_varlink_idl_format_full` (function, line 221) `int sd_varlink_idl_format_full(const sd_varlink_interface *interface, sd_varlink_idl_format_flags_t flags, size_t cols, char **ret);`
+  - `sd_varlink_idl_format` (function, line 222) `int sd_varlink_idl_format(const sd_varlink_interface *interface, char **ret);`
+  - `sd_varlink_idl_parse` (function, line 223) `int sd_varlink_idl_parse(const char *text, unsigned *reterr_line, unsigned *reterr_column, sd_varlink_interface **ret);`
+  - `sd_varlink_interface_free` (function, line 225) `sd_varlink_interface* sd_varlink_interface_free(sd_varlink_interface *interface);`
+  - `foosdvarlinkidlhfoo` (macro, line 3) `#define foosdvarlinkidlhfoo`
+  - `SD_VARLINK_DEFINE_FIELD` (macro, line 132) `#define SD_VARLINK_DEFINE_FIELD(_name, _field_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_FIELD_BY_TYPE` (macro, line 135) `#define SD_VARLINK_DEFINE_FIELD_BY_TYPE(_name, _named_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_INPUT` (macro, line 138) `#define SD_VARLINK_DEFINE_INPUT(_name, _field_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_INPUT_BY_TYPE` (macro, line 141) `#define SD_VARLINK_DEFINE_INPUT_BY_TYPE(_name, _named_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_OUTPUT` (macro, line 144) `#define SD_VARLINK_DEFINE_OUTPUT(_name, _field_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_OUTPUT_BY_TYPE` (macro, line 147) `#define SD_VARLINK_DEFINE_OUTPUT_BY_TYPE(_name, _named_type, _field_flags)`
+  - `SD_VARLINK_DEFINE_ENUM_VALUE` (macro, line 150) `#define SD_VARLINK_DEFINE_ENUM_VALUE(_name)`
+  - `SD_VARLINK_FIELD_COMMENT` (macro, line 153) `#define SD_VARLINK_FIELD_COMMENT(text)`
+  - `SD_VARLINK_DEFINE_METHOD` (macro, line 159) `#define SD_VARLINK_DEFINE_METHOD(_name, ...)`
+  - `SD_VARLINK_DEFINE_METHOD_FULL` (macro, line 165) `#define SD_VARLINK_DEFINE_METHOD_FULL(_name, _flags, ...)`
+  - `SD_VARLINK_DEFINE_ERROR` (macro, line 173) `#define SD_VARLINK_DEFINE_ERROR(_name, ...)`
+  - `SD_VARLINK_DEFINE_STRUCT_TYPE` (macro, line 180) `#define SD_VARLINK_DEFINE_STRUCT_TYPE(_name, ...)`
+  - `SD_VARLINK_DEFINE_ENUM_TYPE` (macro, line 187) `#define SD_VARLINK_DEFINE_ENUM_TYPE(_name, ...)`
+  - `SD_VARLINK_DEFINE_INTERFACE` (macro, line 194) `#define SD_VARLINK_DEFINE_INTERFACE(_name, _full_name, ...)`
+  - `SD_VARLINK_SYMBOL_COMMENT` (macro, line 201) `#define SD_VARLINK_SYMBOL_COMMENT(text)`
+  - `SD_VARLINK_INTERFACE_COMMENT` (macro, line 207) `#define SD_VARLINK_INTERFACE_COMMENT(text)`
+- Depends on: `src/include/musl/stdio.h`, `src/systemd/_sd-common.h`, `src/systemd/sd-json.h`
+- Imported by: `src/fuzz/fuzz-varlink-idl.c`, `src/libsystemd/sd-varlink/sd-varlink-idl.c`, `src/libsystemd/sd-varlink/varlink-idl-util.h`, `src/libsystemd/sd-varlink/varlink-io.systemd.h`, `src/libsystemd/sd-varlink/varlink-org.varlink.service.h`, `src/shared/varlink-idl-common.c`, `src/shared/varlink-idl-common.h`, `src/shared/varlink-io.systemd.AskPassword.h`, `src/shared/varlink-io.systemd.BootControl.h`, `src/shared/varlink-io.systemd.Credentials.h`, `src/shared/varlink-io.systemd.FactoryReset.h`, `src/shared/varlink-io.systemd.Hostname.h`, `src/shared/varlink-io.systemd.Import.h`, `src/shared/varlink-io.systemd.Journal.h`, `src/shared/varlink-io.systemd.JournalAccess.h`, `src/shared/varlink-io.systemd.Login.h`, `src/shared/varlink-io.systemd.Machine.h`, `src/shared/varlink-io.systemd.MachineImage.h`, `src/shared/varlink-io.systemd.ManagedOOM.h`, `src/shared/varlink-io.systemd.Manager.h`, `src/shared/varlink-io.systemd.Metrics.h`, `src/shared/varlink-io.systemd.MountFileSystem.h`, `src/shared/varlink-io.systemd.MuteConsole.h`, `src/shared/varlink-io.systemd.NamespaceResource.h`, `src/shared/varlink-io.systemd.Network.Link.h`, `src/shared/varlink-io.systemd.Network.h`, `src/shared/varlink-io.systemd.PCRExtend.h`, `src/shared/varlink-io.systemd.PCRLock.h`, `src/shared/varlink-io.systemd.Repart.h`, `src/shared/varlink-io.systemd.Resolve.Hook.h`, `src/shared/varlink-io.systemd.Resolve.Monitor.h`, `src/shared/varlink-io.systemd.Resolve.h`, `src/shared/varlink-io.systemd.Udev.h`, `src/shared/varlink-io.systemd.Unit.h`, `src/shared/varlink-io.systemd.UserDatabase.h`, `src/shared/varlink-io.systemd.oom.Prekill.h`, `src/shared/varlink-io.systemd.oom.h`, `src/shared/varlink-io.systemd.service.h`, `src/shared/varlink-io.systemd.sysext.h`, `src/systemd/sd-varlink.h`, `src/test/test-varlink-idl.c`
+
+## src/systemd/sd-varlink.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ucred` (struct, line 88)
+  - `sd_varlink` (type_alias, line 46) `typedef struct sd_varlink sd_varlink;`
+  - `sd_varlink_server` (type_alias, line 48) `typedef struct sd_varlink_server sd_varlink_server;`
+  - `_SD_ENUM_TYPE_S64` (function, line 49) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_reply_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 56) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_method_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 62) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_server_flags_t)`
+  - `_SD_ENUM_TYPE_S64` (function, line 76) `__extension__ typedef enum _SD_ENUM_TYPE_S64(sd_varlink_invocation_flags_t)`
+  - `int` (function, line 82) `typedef int (*sd_varlink_method_t)(sd_varlink *link, sd_json_variant *parameters, sd_varlink_method_flags_t flags, void *userdata);`
+  - `void` (function, line 86) `typedef void (*sd_varlink_disconnect_t)(sd_varlink_server *server, sd_varlink *link, void *userdata);`
+  - `sd_varlink_connect_address` (function, line 89) `int sd_varlink_connect_address(sd_varlink **ret, const char *address);`
+  - `sd_varlink_connect_exec` (function, line 91) `int sd_varlink_connect_exec(sd_varlink **ret, const char *command, char **argv);`
+  - `sd_varlink_connect_url` (function, line 92) `int sd_varlink_connect_url(sd_varlink **ret, const char *url);`
+  - `sd_varlink_connect_fd` (function, line 93) `int sd_varlink_connect_fd(sd_varlink **ret, int fd);`
+  - `sd_varlink_connect_fd_pair` (function, line 94) `int sd_varlink_connect_fd_pair(sd_varlink **ret, int input_fd, int output_fd, const struct ucred *override_ucred);`
+  - `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC` (function, line 95) `_SD_DECLARE_TRIVIAL_REF_UNREF_FUNC(sd_varlink);`
+  - `sd_varlink_get_fd` (function, line 97) `int sd_varlink_get_fd(sd_varlink *v);`
+  - `sd_varlink_get_input_fd` (function, line 99) `int sd_varlink_get_input_fd(sd_varlink *v);`
+  - `sd_varlink_get_output_fd` (function, line 100) `int sd_varlink_get_output_fd(sd_varlink *v);`
+  - `sd_varlink_get_events` (function, line 101) `int sd_varlink_get_events(sd_varlink *v);`
+  - `sd_varlink_get_timeout` (function, line 102) `int sd_varlink_get_timeout(sd_varlink *v, uint64_t *ret);`
+  - `sd_varlink_attach_event` (function, line 103) `int sd_varlink_attach_event(sd_varlink *v, sd_event *e, int64_t priority);`
+  - `sd_varlink_detach_event` (function, line 105) `void sd_varlink_detach_event(sd_varlink *v);`
+  - `sd_varlink_get_event` (function, line 106) `sd_event *sd_varlink_get_event(sd_varlink *v);`
+  - `sd_varlink_process` (function, line 107) `int sd_varlink_process(sd_varlink *v);`
+  - `sd_varlink_wait` (function, line 109) `int sd_varlink_wait(sd_varlink *v, uint64_t timeout);`
+  - `sd_varlink_is_idle` (function, line 110) `int sd_varlink_is_idle(sd_varlink *v);`
+  - `sd_varlink_is_connected` (function, line 112) `int sd_varlink_is_connected(sd_varlink *v);`
+  - `sd_varlink_flush` (function, line 113) `int sd_varlink_flush(sd_varlink *v);`
+  - `sd_varlink_close` (function, line 115) `int sd_varlink_close(sd_varlink *v);`
+  - `sd_varlink_flush_close_unref` (function, line 116) `sd_varlink* sd_varlink_flush_close_unref(sd_varlink *v);`
+  - `sd_varlink_close_unref` (function, line 118) `sd_varlink* sd_varlink_close_unref(sd_varlink *v);`
+  - `sd_varlink_send` (function, line 121) `int sd_varlink_send(sd_varlink *v, const char *method, sd_json_variant *parameters);`
+  - `sd_varlink_sendb` (function, line 122) `int sd_varlink_sendb(sd_varlink *v, const char *method, ...);`
+  - `sd_varlink_call` (function, line 128) `int sd_varlink_call(sd_varlink *v, const char *method, sd_json_variant *parameters, sd_json_variant **ret_parameters, const char **ret_error_id);`
+  - `sd_varlink_callb_ap` (function, line 129) `int sd_varlink_callb_ap(sd_varlink *v, const char *method, sd_json_variant **ret_parameters, const char **ret_error_id, sd_varlink_reply_flags_t *ret_flags, va_list ap);`
+  - `sd_varlink_callb_full` (function, line 131) `int sd_varlink_callb_full(sd_varlink *v, const char *method, sd_json_variant **ret_parameters, const char **ret_error_id, sd_varlink_reply_flags_t *ret_flags, ...);`
+  - `sd_varlink_callb` (function, line 136) `sd_varlink_callb((v), (method), (ret_parameters), (ret_error_id), SD_JSON_BUILD_OBJECT(__VA_ARGS__)) /* Send method call and begin collecting all 'more' replies into an array, finishing when a final r`
+  - `sd_varlink_collect` (function, line 140) `int sd_varlink_collect(sd_varlink *v, const char *method, sd_json_variant *parameters, sd_json_variant **ret_parameters, const char **ret_error_id);`
+  - `sd_varlink_collectb` (function, line 141) `int sd_varlink_collectb(sd_varlink *v, const char *method, sd_json_variant **ret_parameters, const char **ret_error_id, ...);`
+  - `sd_varlink_invokeb` (function, line 147) `int sd_varlink_invokeb(sd_varlink *v, const char *method, ...);`
+  - `sd_varlink_observeb` (function, line 153) `int sd_varlink_observeb(sd_varlink *v, const char *method, ...);`
+  - `sd_varlink_replyb` (function, line 159) `int sd_varlink_replyb(sd_varlink *v, ...);`
+  - `sd_varlink_errorb` (function, line 165) `int sd_varlink_errorb(sd_varlink *v, const char *error_id, ...);`
+  - `sd_varlink_error_invalid_parameter_name` (function, line 169) `int sd_varlink_error_invalid_parameter_name(sd_varlink *v, const char *name);`
+  - `sd_varlink_error_errno` (function, line 170) `int sd_varlink_error_errno(sd_varlink *v, int error);`
+  - `sd_varlink_notify` (function, line 173) `int sd_varlink_notify(sd_varlink *v, sd_json_variant *parameters);`
+  - `sd_varlink_notifyb` (function, line 174) `int sd_varlink_notifyb(sd_varlink *v, ...);`
+  - `sd_varlink_get_current_method` (function, line 182) `int sd_varlink_get_current_method(sd_varlink *v, const char **ret);`
+  - `sd_varlink_get_current_parameters` (function, line 183) `int sd_varlink_get_current_parameters(sd_varlink *v, sd_json_variant **ret);`
+  - `sd_varlink_dispatch` (function, line 186) `int sd_varlink_dispatch(sd_varlink *v, sd_json_variant *parameters, const sd_json_dispatch_field dispatch_table[], void *userdata);`
+  - `sd_varlink_push_fd` (function, line 189) `int sd_varlink_push_fd(sd_varlink *v, int fd);`
+  - `sd_varlink_push_dup_fd` (function, line 190) `int sd_varlink_push_dup_fd(sd_varlink *v, int fd);`
+  - `sd_varlink_reset_fds` (function, line 191) `int sd_varlink_reset_fds(sd_varlink *v);`
+  - `sd_varlink_peek_fd` (function, line 194) `int sd_varlink_peek_fd(sd_varlink *v, size_t i);`
+  - `sd_varlink_peek_dup_fd` (function, line 195) `int sd_varlink_peek_dup_fd(sd_varlink *v, size_t i);`
+  - `sd_varlink_take_fd` (function, line 196) `int sd_varlink_take_fd(sd_varlink *v, size_t i);`
+  - `sd_varlink_get_n_fds` (function, line 197) `int sd_varlink_get_n_fds(sd_varlink *v);`
+  - `sd_varlink_set_allow_fd_passing_input` (function, line 198) `int sd_varlink_set_allow_fd_passing_input(sd_varlink *v, int b);`
+  - `sd_varlink_set_allow_fd_passing_output` (function, line 200) `int sd_varlink_set_allow_fd_passing_output(sd_varlink *v, int b);`
+  - `sd_varlink_bind_reply` (function, line 203) `int sd_varlink_bind_reply(sd_varlink *v, sd_varlink_reply_t reply);`
+  - `sd_varlink_set_userdata` (function, line 204) `void* sd_varlink_set_userdata(sd_varlink *v, void *userdata);`
+  - `sd_varlink_get_userdata` (function, line 206) `void* sd_varlink_get_userdata(sd_varlink *v);`
+  - `sd_varlink_get_peer_uid` (function, line 207) `int sd_varlink_get_peer_uid(sd_varlink *v, uid_t *ret);`
+  - `sd_varlink_get_peer_gid` (function, line 209) `int sd_varlink_get_peer_gid(sd_varlink *v, gid_t *ret);`
+  - `sd_varlink_get_peer_pid` (function, line 210) `int sd_varlink_get_peer_pid(sd_varlink *v, pid_t *ret);`
+  - `sd_varlink_get_peer_pidfd` (function, line 211) `int sd_varlink_get_peer_pidfd(sd_varlink *v);`
+  - `sd_varlink_set_relative_timeout` (function, line 212) `int sd_varlink_set_relative_timeout(sd_varlink *v, uint64_t timeout);`
+  - `sd_varlink_get_server` (function, line 214) `sd_varlink_server* sd_varlink_get_server(sd_varlink *v);`
+  - `sd_varlink_set_description` (function, line 216) `int sd_varlink_set_description(sd_varlink *v, const char *d);`
+  - `sd_varlink_get_description` (function, line 218) `const char* sd_varlink_get_description(sd_varlink *v);`
+  - `sd_varlink_set_input_sensitive` (function, line 221) `int sd_varlink_set_input_sensitive(sd_varlink *v);`
+  - `sd_varlink_server_new` (function, line 224) `int sd_varlink_server_new(sd_varlink_server **ret, sd_varlink_server_flags_t flags);`
+  - `sd_varlink_server_set_info` (function, line 226) `int sd_varlink_server_set_info( sd_varlink_server *s, const char *vendor, const char *product, const char *version, const char *url);`
+  - `sd_varlink_server_listen_address` (function, line 239) `int sd_varlink_server_listen_address(sd_varlink_server *s, const char *address, mode_t mode);`
+  - `sd_varlink_server_listen_fd` (function, line 240) `int sd_varlink_server_listen_fd(sd_varlink_server *s, int fd);`
+  - `sd_varlink_server_listen_auto` (function, line 241) `int sd_varlink_server_listen_auto(sd_varlink_server *s);`
+  - `sd_varlink_server_listen_name` (function, line 242) `int sd_varlink_server_listen_name(sd_varlink_server *s, const char *name);`
+  - `sd_varlink_server_add_connection` (function, line 243) `int sd_varlink_server_add_connection(sd_varlink_server *s, int fd, sd_varlink **ret);`
+  - `sd_varlink_server_add_connection_pair` (function, line 244) `int sd_varlink_server_add_connection_pair(sd_varlink_server *s, int input_fd, int output_fd, const struct ucred *override_ucred, sd_varlink **ret);`
+  - `sd_varlink_server_add_connection_stdio` (function, line 245) `int sd_varlink_server_add_connection_stdio(sd_varlink_server *s, sd_varlink **ret);`
+  - `sd_varlink_server_bind_method` (function, line 248) `int sd_varlink_server_bind_method(sd_varlink_server *s, const char *method, sd_varlink_method_t callback);`
+  - `sd_varlink_server_bind_method_many_internal` (function, line 249) `int sd_varlink_server_bind_method_many_internal(sd_varlink_server *s, ...);`
+  - `sd_varlink_server_bind_connect` (function, line 251) `int sd_varlink_server_bind_connect(sd_varlink_server *s, sd_varlink_connect_t connect);`
+  - `sd_varlink_server_bind_disconnect` (function, line 252) `int sd_varlink_server_bind_disconnect(sd_varlink_server *s, sd_varlink_disconnect_t disconnect);`
+  - `sd_varlink_server_add_interface` (function, line 255) `int sd_varlink_server_add_interface(sd_varlink_server *s, const sd_varlink_interface *interface);`
+  - `sd_varlink_server_add_interface_many_internal` (function, line 256) `int sd_varlink_server_add_interface_many_internal(sd_varlink_server *s, ...);`
+  - `sd_varlink_server_set_userdata` (function, line 258) `void* sd_varlink_server_set_userdata(sd_varlink_server *s, void *userdata);`
+  - `sd_varlink_server_get_userdata` (function, line 260) `void* sd_varlink_server_get_userdata(sd_varlink_server *s);`
+  - `sd_varlink_server_attach_event` (function, line 261) `int sd_varlink_server_attach_event(sd_varlink_server *s, sd_event *e, int64_t priority);`
+  - `sd_varlink_server_detach_event` (function, line 263) `int sd_varlink_server_detach_event(sd_varlink_server *s);`
+  - `sd_varlink_server_get_event` (function, line 264) `sd_event* sd_varlink_server_get_event(sd_varlink_server *s);`
+  - `sd_varlink_server_loop_auto` (function, line 265) `int sd_varlink_server_loop_auto(sd_varlink_server *server);`
+  - `sd_varlink_server_shutdown` (function, line 267) `int sd_varlink_server_shutdown(sd_varlink_server *server);`
+  - `sd_varlink_server_set_exit_on_idle` (function, line 269) `int sd_varlink_server_set_exit_on_idle(sd_varlink_server *s, int b);`
+  - `sd_varlink_server_connections_max` (function, line 271) `unsigned sd_varlink_server_connections_max(sd_varlink_server *s);`
+  - `sd_varlink_server_connections_per_uid_max` (function, line 273) `unsigned sd_varlink_server_connections_per_uid_max(sd_varlink_server *s);`
+  - `sd_varlink_server_set_connections_per_uid_max` (function, line 274) `int sd_varlink_server_set_connections_per_uid_max(sd_varlink_server *s, unsigned m);`
+  - `sd_varlink_server_set_connections_max` (function, line 276) `int sd_varlink_server_set_connections_max(sd_varlink_server *s, unsigned m);`
+  - `sd_varlink_server_current_connections` (function, line 277) `unsigned sd_varlink_server_current_connections(sd_varlink_server *s);`
+  - `sd_varlink_server_set_description` (function, line 279) `int sd_varlink_server_set_description(sd_varlink_server *s, const char *description);`
+  - `sd_varlink_invocation` (function, line 281) `int sd_varlink_invocation(sd_varlink_invocation_flags_t flags);`
+  - `sd_varlink_error_to_errno` (function, line 283) `int sd_varlink_error_to_errno(const char *error, sd_json_variant *parameters);`
+  - `sd_varlink_error_is_invalid_parameter` (function, line 285) `int sd_varlink_error_is_invalid_parameter(const char *error, sd_json_variant *parameter, const char *name);`
+  - `foosdvarlinkhfoo` (macro, line 3) `#define foosdvarlinkhfoo`
+  - `sd_varlink_sendbo` (macro, line 123) `#define sd_varlink_sendbo(v, method, ...)`
+  - `sd_varlink_callbo_full` (macro, line 132) `#define sd_varlink_callbo_full(v, method, ret_parameters, ret_error_id, ret_flags, ...)`
+  - `sd_varlink_callbo` (macro, line 135) `#define sd_varlink_callbo(v, method, ret_parameters, ret_error_id, ...)`
+  - `sd_varlink_collectbo` (macro, line 142) `#define sd_varlink_collectbo(v, method, ret_parameters, ret_error_id, ...)`
+  - `sd_varlink_invokebo` (macro, line 148) `#define sd_varlink_invokebo(v, method, ...)`
+  - `sd_varlink_observebo` (macro, line 154) `#define sd_varlink_observebo(v, method, ...)`
+  - `sd_varlink_replybo` (macro, line 160) `#define sd_varlink_replybo(v, ...)`
+  - `sd_varlink_errorbo` (macro, line 166) `#define sd_varlink_errorbo(v, error_id, ...)`
+  - `sd_varlink_notifybo` (macro, line 175) `#define sd_varlink_notifybo(v, ...)`
+  - `SD_VARLINK_SERVER_MODE_MKDIR_0755` (macro, line 236) `#define SD_VARLINK_SERVER_MODE_MKDIR_0755`
+  - `sd_varlink_server_bind_method_many` (macro, line 250) `#define sd_varlink_server_bind_method_many(s, ...)`
+  - `sd_varlink_server_add_interface_many` (macro, line 257) `#define sd_varlink_server_add_interface_many(s, ...)`
+  - `SD_VARLINK_ERROR_DISCONNECTED` (macro, line 295) `#define SD_VARLINK_ERROR_DISCONNECTED`
+  - `SD_VARLINK_ERROR_TIMEOUT` (macro, line 296) `#define SD_VARLINK_ERROR_TIMEOUT`
+  - `SD_VARLINK_ERROR_PROTOCOL` (macro, line 297) `#define SD_VARLINK_ERROR_PROTOCOL`
+  - `SD_VARLINK_ERROR_SYSTEM` (macro, line 300) `#define SD_VARLINK_ERROR_SYSTEM`
+  - `SD_VARLINK_ERROR_INTERACTIVE_AUTHENTICATION_REQUIRED` (macro, line 303) `#define SD_VARLINK_ERROR_INTERACTIVE_AUTHENTICATION_REQUIRED`
+  - `SD_VARLINK_ERROR_INTERFACE_NOT_FOUND` (macro, line 306) `#define SD_VARLINK_ERROR_INTERFACE_NOT_FOUND`
+  - `SD_VARLINK_ERROR_METHOD_NOT_FOUND` (macro, line 307) `#define SD_VARLINK_ERROR_METHOD_NOT_FOUND`
+  - `SD_VARLINK_ERROR_METHOD_NOT_IMPLEMENTED` (macro, line 308) `#define SD_VARLINK_ERROR_METHOD_NOT_IMPLEMENTED`
+  - `SD_VARLINK_ERROR_INVALID_PARAMETER` (macro, line 309) `#define SD_VARLINK_ERROR_INVALID_PARAMETER`
+  - `SD_VARLINK_ERROR_PERMISSION_DENIED` (macro, line 310) `#define SD_VARLINK_ERROR_PERMISSION_DENIED`
+  - `SD_VARLINK_ERROR_EXPECTED_MORE` (macro, line 311) `#define SD_VARLINK_ERROR_EXPECTED_MORE`
+- Depends on: `src/systemd/_sd-common.h`, `src/systemd/sd-event.h`, `src/systemd/sd-json.h`, `src/systemd/sd-varlink-idl.h`
+- Imported by: `src/ask-password/ask-password.c`, `src/bootctl/bootctl-install.c`, `src/bootctl/bootctl-reboot-to-firmware.c`, `src/bootctl/bootctl-status.c`, `src/bootctl/bootctl.c`, `src/core/exec-invoke.c`, `src/core/selinux-access.c`, `src/core/varlink-dynamic-user.c`, `src/core/varlink-manager.c`, `src/core/varlink-metrics.c`, `src/core/varlink.c`, `src/creds/creds.c`, `src/factory-reset/factory-reset-tool.c`, `src/firstboot/firstboot.c`, `src/fuzz/fuzz-varlink.c`, `src/home/homectl.c`, `src/home/homed-varlink.c`, `src/import/import-tar.c`, `src/import/importd.c`, `src/import/pull-oci.c`, `src/import/pull-tar.c`, `src/journal/journalctl-varlink-server.c`, `src/journal/journalctl-varlink-server.h`, `src/journal/journalctl-varlink.c`, `src/journal/journalctl-varlink.h`, `src/journal/journalctl.c`, `src/journal/journald-manager.c`, `src/journal/journald-sync.c`, `src/libsystemd/sd-varlink/sd-varlink.c`, `src/libsystemd/sd-varlink/varlink-idl-util.h`, `src/libsystemd/sd-varlink/varlink-internal.h`, `src/libsystemd/sd-varlink/varlink-util.h`, `src/login/logind-session.c`, `src/login/pam_systemd.c`, `src/machine/image-varlink.c`, `src/machine/machine-varlink.c`, `src/machine/machine-varlink.h`, `src/machine/machined-varlink.c`, `src/machine/machined.c`, `src/machine/operation.c`, `src/mountfsd/mountwork.c`, `src/mute-console/mute-console.c`, `src/network/networkctl-description.c`, `src/network/networkctl-status-link.c`, `src/network/networkd-link-varlink.c`, `src/network/networkd-link.c`, `src/network/networkd-manager-varlink.c`, `src/network/networkd-manager.c`, `src/network/networkd-resolve-hook.c`, `src/network/networkd-setlink.c`, `src/network/networkd-varlink-metrics.c`, `src/network/wait-online/wait-online-manager.c`, `src/nspawn/nspawn.c`, `src/nsresourced/nsresourcework.c`, `src/nss-resolve/nss-resolve.c`, `src/pcrextend/pcrextend.c`, `src/pcrlock/pcrlock.c`, `src/portable/portable.c`, `src/repart/repart.c`, `src/report/report.c`, `src/resolve/resolvectl.c`, `src/resolve/resolved-dns-browse-services.h`, `src/resolve/resolved-dns-query.c`, `src/resolve/resolved-hook.c`, `src/shared/bus-polkit.h`, `src/shared/creds-util.c`, `src/shared/discover-image.c`, `src/shared/dissect-image.c`, `src/shared/mstack.c`, `src/shared/nsresource.c`, `src/shared/pcrextend-util.c`, `src/shared/prompt-util.c`, `src/shared/userdb.c`, `src/shared/varlink-io.systemd.service.h`, `src/ssh-generator/ssh-proxy.c`, `src/sysext/sysext.c`, `src/test/test-nsresource.c`, `src/test/test-varlink-idl.c`, `src/test/test-varlink.c`, `src/udev/udev-manager.c`, `src/userdb/userwork.c`, `src/varlinkctl/varlinkctl.c`, `src/vmspawn/vmspawn-register.c`, `src/vmspawn/vmspawn.c`
