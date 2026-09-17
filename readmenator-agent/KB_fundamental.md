@@ -1,0 +1,708 @@
+# Subsystem: fundamental
+
+## src/fundamental/assert-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `__coverity_check__` (function, line 42) `static inline void __coverity_check__(int condition)`
+  - `__coverity_check_and_return__` (function, line 47) `static inline int __coverity_check_and_return__(int condition)`
+  - `efi_assert` (function, line 11) `_noreturn_ void efi_assert(const char *expr, const char *file, unsigned line, const char *function);`
+  - `log_assert_failed` (function, line 23) `_noreturn_ void log_assert_failed(const char *text, const char *file, int line, const char *func);`
+  - `log_assert_failed_unreachable` (function, line 24) `_noreturn_ void log_assert_failed_unreachable(const char *file, int line, const char *func);`
+  - `assert_se` (function, line 30) `* false positives of ASSERT_SIDE_EFFECT on Coverity static analyzer * for uses of assert_se() and assert_return(). * * These definitions make expression go through a (trivial) function * call to ensur`
+  - `assert` (macro, line 14) `#define assert(expr)`
+  - `assert_not_reached` (macro, line 15) `#define assert_not_reached()`
+  - `assert` (macro, line 17) `#define assert(expr)`
+  - `assert_not_reached` (macro, line 18) `#define assert_not_reached()`
+  - `assert_se` (macro, line 20) `#define assert_se(expr)`
+  - `assert_message_se` (macro, line 51) `#define assert_message_se(expr, message)`
+  - `assert_log` (macro, line 53) `#define assert_log(expr)`
+  - `assert_message_se` (macro, line 57) `#define assert_message_se(expr, message)`
+  - `assert_se` (macro, line 65) `#define assert_se(expr)`
+  - `assert` (macro, line 70) `#define assert(expr)`
+  - `assert` (macro, line 72) `#define assert(expr)`
+  - `assert_not_reached` (macro, line 75) `#define assert_not_reached()`
+  - `ASSERT_PTR` (macro, line 81) `#define ASSERT_PTR(expr)`
+  - `ASSERT_SE_PTR` (macro, line 82) `#define ASSERT_SE_PTR(expr)`
+  - `_ASSERT_PTR` (macro, line 83) `#define _ASSERT_PTR(expr, var, check)`
+  - `ASSERT_NONNEG` (macro, line 90) `#define ASSERT_NONNEG(expr)`
+  - `ASSERT_SE_NONNEG` (macro, line 97) `#define ASSERT_SE_NONNEG(expr)`
+- Depends on: `src/fundamental/macro-fundamental.h`
+- Imported by: `src/basic/assert-util.h`, `src/boot/efi.h`, `src/fundamental/cleanup-fundamental.h`, `src/fundamental/iovec-util-fundamental.h`, `src/fundamental/memory-util-fundamental.h`, `src/fundamental/sha256-fundamental.c`, `src/fundamental/string-util-fundamental.h`, `src/resolve/resolved-socket-graveyard.c`
+
+## src/fundamental/bootspec-fundamental.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `bootspec_pick_name_version_sort_key` (function, line 5) `bool bootspec_pick_name_version_sort_key(
+                const sd_char *os_pretty_name,
+        ...`
+  - `indication` (function, line 25) `* and should already contain both a nice description and a version indication (if that concept * applies). * * 2. Otherwise we go for IMAGE_ID and IMAGE_VERSION (thus we show details about the image, `
+- Depends on: `src/fundamental/bootspec-fundamental.h`
+
+## src/fundamental/bootspec-fundamental.h
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `bootspec_pick_name_version_sort_key` (function, line 6) `bool bootspec_pick_name_version_sort_key( const sd_char *os_pretty_name, const sd_char *os_image_id, const sd_char *os_name, const sd_char *os_id, const sd_char *os_image_version, const sd_char *os_ve`
+- Depends on: `src/fundamental/string-util-fundamental.h`
+- Imported by: `src/boot/boot.c`, `src/fundamental/bootspec-fundamental.c`, `src/shared/bootspec.c`
+
+## src/fundamental/chid-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: BSD-3-Clause
+- Language: c
+- Symbols:
+  - `chid_calculate` (function, line 168) `void chid_calculate(const char16_t *const smbios_fields[static _CHID_SMBIOS_FIELDS_MAX], EFI_GUID...`
+  - `strlen16` (macro, line 24) `#define strlen16`
+- Depends on: `src/basic/utf8.h`, `src/boot/efi-string.h`, `src/boot/util.h`, `src/fundamental/chid-fundamental.h`, `src/fundamental/macro-fundamental.h`, `src/fundamental/memory-util-fundamental.h`, `src/fundamental/sha1-fundamental.h`, `src/include/musl/string.h`
+
+## src/fundamental/chid-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: BSD-3-Clause
+- Language: h
+- Symbols:
+  - `ChidSmbiosFields` (enum, line 17)
+  - `chid_calculate` (function, line 36) `void chid_calculate(const char16_t *const smbios_fields[static _CHID_SMBIOS_FIELDS_MAX], EFI_GUID ret_chids[static CHID_TYPES_MAX]);`
+  - `chid_smbios_table` (variable, line 33) `extern const uint32_t chid_smbios_table[CHID_TYPES_MAX];`
+  - `CHID_TYPES_MAX` (macro, line 13) `#define CHID_TYPES_MAX`
+  - `EXTRA_CHID_BASE` (macro, line 15) `#define EXTRA_CHID_BASE`
+- Depends on: `src/boot/efi.h`, `src/fundamental/efi-fundamental.h`
+- Imported by: `src/analyze/analyze-chid.c`, `src/boot/chid.c`, `src/boot/chid.h`, `src/fundamental/chid-fundamental.c`, `src/test/test-chid.c`
+
+## src/fundamental/cleanup-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `ArrayCleanup` (struct, line 51)
+  - `name` (function, line 9) `static inline void name(type *p)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_RENAME` (function, line 34) `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_RENAME(type, func, func##p, empty)
+
+/* When func() doesn't retur...`
+  - `array_cleanup` (function, line 57) `static inline void array_cleanup(const ArrayCleanup *c)`
+  - `DEFINE_TRIVIAL_DESTRUCTOR` (macro, line 8) `#define DEFINE_TRIVIAL_DESTRUCTOR(name, type, func)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC` (macro, line 14) `#define DEFINE_TRIVIAL_CLEANUP_FUNC(type, func)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_RENAME` (macro, line 22) `#define DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_RENAME(type, func, name, empty)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL` (macro, line 33) `#define DEFINE_TRIVIAL_CLEANUP_FUNC_FULL(type, func, empty)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_MACRO_RENAME` (macro, line 37) `#define DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_MACRO_RENAME(type, macro, name, empty)`
+  - `DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_MACRO` (macro, line 45) `#define DEFINE_TRIVIAL_CLEANUP_FUNC_FULL_MACRO(type, macro, empty)`
+  - `CLEANUP_ARRAY` (macro, line 73) `#define CLEANUP_ARRAY(array, n, func)`
+- Depends on: `src/fundamental/assert-fundamental.h`
+- Imported by: `src/basic/cleanup-util.h`, `src/boot/efi.h`
+
+## src/fundamental/confidential-virt-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `CPUID_PROCESSOR_INFO_AND_FEATURE_BITS` (macro, line 9) `#define CPUID_PROCESSOR_INFO_AND_FEATURE_BITS`
+  - `CPUID_GET_HIGHEST_FUNCTION` (macro, line 17) `#define CPUID_GET_HIGHEST_FUNCTION`
+  - `CPUID_AMD_GET_ENCRYPTED_MEMORY_CAPABILITIES` (macro, line 25) `#define CPUID_AMD_GET_ENCRYPTED_MEMORY_CAPABILITIES`
+  - `MSR_AMD64_SEV` (macro, line 33) `#define MSR_AMD64_SEV`
+  - `CPUID_INTEL_TDX_ENUMERATION` (macro, line 41) `#define CPUID_INTEL_TDX_ENUMERATION`
+  - `CPUID_HYPERV_VENDOR_AND_MAX_FUNCTIONS` (macro, line 46) `#define CPUID_HYPERV_VENDOR_AND_MAX_FUNCTIONS`
+  - `CPUID_HYPERV_FEATURES` (macro, line 48) `#define CPUID_HYPERV_FEATURES`
+  - `CPUID_HYPERV_ISOLATION_CONFIG` (macro, line 50) `#define CPUID_HYPERV_ISOLATION_CONFIG`
+  - `CPUID_HYPERV_MIN` (macro, line 52) `#define CPUID_HYPERV_MIN`
+  - `CPUID_HYPERV_MAX` (macro, line 53) `#define CPUID_HYPERV_MAX`
+  - `CPUID_SIG_AMD` (macro, line 55) `#define CPUID_SIG_AMD`
+  - `CPUID_SIG_INTEL` (macro, line 56) `#define CPUID_SIG_INTEL`
+  - `CPUID_SIG_INTEL_TDX` (macro, line 57) `#define CPUID_SIG_INTEL_TDX`
+  - `CPUID_SIG_HYPERV` (macro, line 58) `#define CPUID_SIG_HYPERV`
+  - `CPUID_FEATURE_HYPERVISOR` (macro, line 61) `#define CPUID_FEATURE_HYPERVISOR`
+  - `CPUID_HYPERV_CPU_MANAGEMENT` (macro, line 64) `#define CPUID_HYPERV_CPU_MANAGEMENT`
+  - `CPUID_HYPERV_ISOLATION` (macro, line 65) `#define CPUID_HYPERV_ISOLATION`
+  - `CPUID_HYPERV_ISOLATION_TYPE_MASK` (macro, line 67) `#define CPUID_HYPERV_ISOLATION_TYPE_MASK`
+  - `CPUID_HYPERV_ISOLATION_TYPE_SNP` (macro, line 68) `#define CPUID_HYPERV_ISOLATION_TYPE_SNP`
+  - `CPUID_HYPERV_ISOLATION_TYPE_TDX` (macro, line 69) `#define CPUID_HYPERV_ISOLATION_TYPE_TDX`
+  - `EAX_SEV` (macro, line 71) `#define EAX_SEV`
+  - `MSR_SEV` (macro, line 72) `#define MSR_SEV`
+  - `MSR_SEV_ES` (macro, line 73) `#define MSR_SEV_ES`
+  - `MSR_SEV_SNP` (macro, line 74) `#define MSR_SEV_SNP`
+- Imported by: `src/basic/confidential-virt.c`, `src/boot/vmm.c`
+
+## src/fundamental/edid-fundamental.c
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `edid_parse_blob` (function, line 13) `int edid_parse_blob(const void *blob, size_t blob_size, EdidHeader *ret_header)`
+  - `edid_get_panel_id` (function, line 37) `int edid_get_panel_id(const EdidHeader *edid_header, char16_t ret_panel[static 8])`
+  - `EDID_FIXED_HEADER_PATTERN` (macro, line 10) `#define EDID_FIXED_HEADER_PATTERN`
+- Depends on: `src/fundamental/edid-fundamental.h`, `src/fundamental/efivars-fundamental.h`
+
+## src/fundamental/edid-fundamental.h
+- Layer: infrastructure
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `EdidHeader` (struct, line 16)
+  - `pattern` (type_alias, line 16) `typedef struct EdidHeader { uint8_t pattern[8];`
+  - `edid_parse_blob` (function, line 27) `int edid_parse_blob(const void *blob, size_t blob_size, EdidHeader *ret_header);`
+  - `edid_get_panel_id` (function, line 28) `int edid_get_panel_id(const EdidHeader *edid_header, char16_t ret_panel[static 8]);`
+- Depends on: `src/boot/efi-string.h`, `src/boot/util.h`, `src/fundamental/macro-fundamental.h`, `src/include/uapi/linux/stddef.h`
+- Imported by: `src/analyze/analyze-chid.c`, `src/boot/edid.h`, `src/fundamental/edid-fundamental.c`
+
+## src/fundamental/efi-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `EFI_GUID` (struct, line 7)
+  - `EFI_SIGNATURE_DATA` (struct, line 22)
+  - `EFI_SIGNATURE_LIST` (struct, line 27)
+  - `WIN_CERTIFICATE_HEADER` (struct, line 35)
+  - `WIN_CERTIFICATE_UEFI_GUID` (struct, line 41)
+  - `EFI_TIME` (struct, line 47)
+  - `EFI_VARIABLE_AUTHENTICATION_2` (struct, line 61)
+  - `efi_guid_equal` (function, line 17) `static inline bool efi_guid_equal(const EFI_GUID *a, const EFI_GUID *b)`
+  - `GUID_DEF` (macro, line 66) `#define GUID_DEF(d1, d2, d3, d4_1, d4_2, d4_3, d4_4, d4_5, d4_6, d4_7, d4_8)`
+  - `MAKE_GUID_PTR` (macro, line 72) `#define MAKE_GUID_PTR(name)`
+  - `EFI_GLOBAL_VARIABLE` (macro, line 74) `#define EFI_GLOBAL_VARIABLE`
+  - `EFI_IMAGE_SECURITY_DATABASE_GUID` (macro, line 76) `#define EFI_IMAGE_SECURITY_DATABASE_GUID`
+  - `EFI_CERT_X509_GUID` (macro, line 79) `#define EFI_CERT_X509_GUID`
+  - `EFI_CERT_TYPE_PKCS7_GUID` (macro, line 81) `#define EFI_CERT_TYPE_PKCS7_GUID`
+  - `SHIM_LOCK_GUID` (macro, line 84) `#define SHIM_LOCK_GUID`
+- Depends on: `src/include/musl/string.h`
+- Imported by: `src/boot/efi.h`, `src/bootctl/bootctl-install.c`, `src/fundamental/chid-fundamental.h`, `src/sbsign/sbsign.c`, `src/shared/efi-api.c`
+
+## src/fundamental/efivars-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `secure_boot_mode_to_string` (function, line 16) `const sd_char *secure_boot_mode_to_string(SecureBootMode m)`
+  - `decode_secure_boot_mode` (function, line 20) `SecureBootMode decode_secure_boot_mode(bool secure, bool audit, bool deployed, bool setup, bool m...`
+- Depends on: `src/fundamental/efivars-fundamental.h`
+
+## src/fundamental/efivars-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `SecureBootMode` (enum, line 47)
+  - `secure_boot_mode_to_string` (function, line 60) `const sd_char *secure_boot_mode_to_string(SecureBootMode m);`
+  - `EINVAL` (macro, line 5) `#  define EINVAL`
+  - `EFI_LOADER_FEATURE_CONFIG_TIMEOUT` (macro, line 12) `#define EFI_LOADER_FEATURE_CONFIG_TIMEOUT`
+  - `EFI_LOADER_FEATURE_CONFIG_TIMEOUT_ONE_SHOT` (macro, line 13) `#define EFI_LOADER_FEATURE_CONFIG_TIMEOUT_ONE_SHOT`
+  - `EFI_LOADER_FEATURE_ENTRY_DEFAULT` (macro, line 14) `#define EFI_LOADER_FEATURE_ENTRY_DEFAULT`
+  - `EFI_LOADER_FEATURE_ENTRY_ONESHOT` (macro, line 15) `#define EFI_LOADER_FEATURE_ENTRY_ONESHOT`
+  - `EFI_LOADER_FEATURE_BOOT_COUNTING` (macro, line 16) `#define EFI_LOADER_FEATURE_BOOT_COUNTING`
+  - `EFI_LOADER_FEATURE_XBOOTLDR` (macro, line 17) `#define EFI_LOADER_FEATURE_XBOOTLDR`
+  - `EFI_LOADER_FEATURE_RANDOM_SEED` (macro, line 18) `#define EFI_LOADER_FEATURE_RANDOM_SEED`
+  - `EFI_LOADER_FEATURE_LOAD_DRIVER` (macro, line 19) `#define EFI_LOADER_FEATURE_LOAD_DRIVER`
+  - `EFI_LOADER_FEATURE_SORT_KEY` (macro, line 20) `#define EFI_LOADER_FEATURE_SORT_KEY`
+  - `EFI_LOADER_FEATURE_SAVED_ENTRY` (macro, line 21) `#define EFI_LOADER_FEATURE_SAVED_ENTRY`
+  - `EFI_LOADER_FEATURE_DEVICETREE` (macro, line 22) `#define EFI_LOADER_FEATURE_DEVICETREE`
+  - `EFI_LOADER_FEATURE_SECUREBOOT_ENROLL` (macro, line 23) `#define EFI_LOADER_FEATURE_SECUREBOOT_ENROLL`
+  - `EFI_LOADER_FEATURE_RETAIN_SHIM` (macro, line 24) `#define EFI_LOADER_FEATURE_RETAIN_SHIM`
+  - `EFI_LOADER_FEATURE_MENU_DISABLE` (macro, line 25) `#define EFI_LOADER_FEATURE_MENU_DISABLE`
+  - `EFI_LOADER_FEATURE_MULTI_PROFILE_UKI` (macro, line 26) `#define EFI_LOADER_FEATURE_MULTI_PROFILE_UKI`
+  - `EFI_LOADER_FEATURE_REPORT_URL` (macro, line 27) `#define EFI_LOADER_FEATURE_REPORT_URL`
+  - `EFI_LOADER_FEATURE_TYPE1_UKI` (macro, line 28) `#define EFI_LOADER_FEATURE_TYPE1_UKI`
+  - `EFI_LOADER_FEATURE_TYPE1_UKI_URL` (macro, line 29) `#define EFI_LOADER_FEATURE_TYPE1_UKI_URL`
+  - `EFI_LOADER_FEATURE_TPM2_ACTIVE_PCR_BANKS` (macro, line 30) `#define EFI_LOADER_FEATURE_TPM2_ACTIVE_PCR_BANKS`
+  - `EFI_LOADER_FEATURE_ENTRY_PREFERRED` (macro, line 31) `#define EFI_LOADER_FEATURE_ENTRY_PREFERRED`
+  - `EFI_STUB_FEATURE_REPORT_BOOT_PARTITION` (macro, line 34) `#define EFI_STUB_FEATURE_REPORT_BOOT_PARTITION`
+  - `EFI_STUB_FEATURE_PICK_UP_CREDENTIALS` (macro, line 35) `#define EFI_STUB_FEATURE_PICK_UP_CREDENTIALS`
+  - `EFI_STUB_FEATURE_PICK_UP_SYSEXTS` (macro, line 36) `#define EFI_STUB_FEATURE_PICK_UP_SYSEXTS`
+  - `EFI_STUB_FEATURE_THREE_PCRS` (macro, line 37) `#define EFI_STUB_FEATURE_THREE_PCRS`
+  - `EFI_STUB_FEATURE_RANDOM_SEED` (macro, line 38) `#define EFI_STUB_FEATURE_RANDOM_SEED`
+  - `EFI_STUB_FEATURE_CMDLINE_ADDONS` (macro, line 39) `#define EFI_STUB_FEATURE_CMDLINE_ADDONS`
+  - `EFI_STUB_FEATURE_CMDLINE_SMBIOS` (macro, line 40) `#define EFI_STUB_FEATURE_CMDLINE_SMBIOS`
+  - `EFI_STUB_FEATURE_DEVICETREE_ADDONS` (macro, line 41) `#define EFI_STUB_FEATURE_DEVICETREE_ADDONS`
+  - `EFI_STUB_FEATURE_PICK_UP_CONFEXTS` (macro, line 42) `#define EFI_STUB_FEATURE_PICK_UP_CONFEXTS`
+  - `EFI_STUB_FEATURE_MULTI_PROFILE_UKI` (macro, line 43) `#define EFI_STUB_FEATURE_MULTI_PROFILE_UKI`
+  - `EFI_STUB_FEATURE_REPORT_STUB_PARTITION` (macro, line 44) `#define EFI_STUB_FEATURE_REPORT_STUB_PARTITION`
+  - `EFI_STUB_FEATURE_REPORT_URL` (macro, line 45) `#define EFI_STUB_FEATURE_REPORT_URL`
+- Depends on: `src/fundamental/string-util-fundamental.h`
+- Imported by: `src/basic/efivars.h`, `src/boot/boot.c`, `src/boot/efi-efivars.h`, `src/boot/secure-boot.h`, `src/fundamental/edid-fundamental.c`, `src/fundamental/efivars-fundamental.c`
+
+## src/fundamental/iovec-util-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `iovec` (struct, line 13)
+  - `iovec_done` (function, line 26) `static inline void iovec_done(struct iovec *iovec)`
+  - `iovec_done_many_and_free` (function, line 34) `static inline void iovec_done_many_and_free(struct iovec *iovec, size_t n)`
+  - `iovec_is_set` (function, line 43) `static inline bool iovec_is_set(const struct iovec *iovec)`
+  - `iovec_is_valid` (function, line 48) `static inline bool iovec_is_valid(const struct iovec *iovec)`
+  - `IOVEC_MAKE` (macro, line 20) `#define IOVEC_MAKE(base, len)`
+- Depends on: `src/fundamental/assert-fundamental.h`, `src/fundamental/macro-fundamental.h`
+- Imported by: `src/basic/iovec-util.h`, `src/boot/boot.c`, `src/boot/cpio.c`, `src/boot/initrd.c`, `src/boot/linux.h`, `src/boot/stub.c`
+
+## src/fundamental/logarithm.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `log2u64` (function, line 15) `static inline unsigned log2u64(uint64_t x)`
+  - `u32ctz` (function, line 23) `static inline unsigned u32ctz(uint32_t n)`
+  - `log2i` (function, line 46) `static inline unsigned log2i(int x)`
+  - `log2u` (function, line 50) `static inline unsigned log2u(unsigned x)`
+  - `log2u_round_up` (function, line 54) `static inline unsigned log2u_round_up(unsigned x)`
+  - `CONST_LOG2ULL` (macro, line 8) `#define CONST_LOG2ULL(x)`
+  - `NONCONST_LOG2ULL` (macro, line 9) `#define NONCONST_LOG2ULL(x)`
+  - `LOG2ULL` (macro, line 13) `#define LOG2ULL(x)`
+  - `popcount` (macro, line 31) `#define popcount(n)`
+  - `CONST_LOG2U` (macro, line 39) `#define CONST_LOG2U(x)`
+  - `NONCONST_LOG2U` (macro, line 40) `#define NONCONST_LOG2U(x)`
+  - `LOG2U` (macro, line 44) `#define LOG2U(x)`
+- Imported by: `src/basic/hashmap.c`, `src/basic/in-addr-util.c`, `src/boot/splash.c`, `src/busctl/busctl.c`, `src/core/unit.c`, `src/journal/journald-rate-limit.c`, `src/libsystemd/sd-event/sd-event.c`, `src/network/networkd-address.c`, `src/network/networkd-link.c`, `src/network/networkd-route-util.c`, `src/network/networkd-util.c`, `src/network/tc/fq.c`, `src/shared/image-policy.c`, `src/shared/tpm2-util.c`, `src/test/test-logarithm.c`, `src/timesync/timesyncd-manager.c`
+
+## src/fundamental/macro-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `dummy_t` (struct, line 424)
+  - `_packed_` (union, line 211)
+  - `typeof` (function, line 172) `const typeof(a) UNIQ_T(A, aq) = (a);`
+  - `free` (function, line 408) `void free(void *p);`
+  - `DISABLE_WARNING_DEPRECATED_DECLARATIONS` (macro, line 10) `#define DISABLE_WARNING_DEPRECATED_DECLARATIONS`
+  - `DISABLE_WARNING_FORMAT_NONLITERAL` (macro, line 14) `#define DISABLE_WARNING_FORMAT_NONLITERAL`
+  - `DISABLE_WARNING_MISSING_PROTOTYPES` (macro, line 18) `#define DISABLE_WARNING_MISSING_PROTOTYPES`
+  - `DISABLE_WARNING_NONNULL` (macro, line 22) `#define DISABLE_WARNING_NONNULL`
+  - `DISABLE_WARNING_SHADOW` (macro, line 26) `#define DISABLE_WARNING_SHADOW`
+  - `DISABLE_WARNING_STRINGOP_OVERREAD` (macro, line 30) `#define DISABLE_WARNING_STRINGOP_OVERREAD`
+  - `DISABLE_WARNING_INCOMPATIBLE_POINTER_TYPES` (macro, line 34) `#define DISABLE_WARNING_INCOMPATIBLE_POINTER_TYPES`
+  - `DISABLE_WARNING_TYPE_LIMITS` (macro, line 38) `#define DISABLE_WARNING_TYPE_LIMITS`
+  - `DISABLE_WARNING_ADDRESS` (macro, line 42) `#define DISABLE_WARNING_ADDRESS`
+  - `DISABLE_WARNING_STRINGOP_TRUNCATION` (macro, line 46) `#define DISABLE_WARNING_STRINGOP_TRUNCATION`
+  - `DISABLE_WARNING_REDUNDANT_DECLS` (macro, line 50) `#define DISABLE_WARNING_REDUNDANT_DECLS`
+  - `DISABLE_WARNING_ZERO_LENGTH_BOUNDS` (macro, line 55) `#  define DISABLE_WARNING_ZERO_LENGTH_BOUNDS`
+  - `DISABLE_WARNING_ZERO_LENGTH_BOUNDS` (macro, line 59) `#  define DISABLE_WARNING_ZERO_LENGTH_BOUNDS`
+  - `DISABLE_WARNING_ZERO_AS_NULL_POINTER_CONSTANT` (macro, line 64) `#  define DISABLE_WARNING_ZERO_AS_NULL_POINTER_CONSTANT`
+  - `DISABLE_WARNING_ZERO_AS_NULL_POINTER_CONSTANT` (macro, line 68) `#  define DISABLE_WARNING_ZERO_AS_NULL_POINTER_CONSTANT`
+  - `REENABLE_WARNING` (macro, line 72) `#define REENABLE_WARNING`
+  - `_align_` (macro, line 75) `#define _align_(x)`
+  - `_alignas_` (macro, line 76) `#define _alignas_(x)`
+  - `_alignptr_` (macro, line 77) `#define _alignptr_`
+  - `_cleanup_` (macro, line 78) `#define _cleanup_(x)`
+  - `_const_` (macro, line 79) `#define _const_`
+  - `_deprecated_` (macro, line 80) `#define _deprecated_`
+  - `_destructor_` (macro, line 81) `#define _destructor_`
+  - `_hidden_` (macro, line 82) `#define _hidden_`
+  - `_likely_` (macro, line 83) `#define _likely_(x)`
+  - `_malloc_` (macro, line 84) `#define _malloc_`
+  - `_noinline_` (macro, line 85) `#define _noinline_`
+  - `_noreturn_` (macro, line 86) `#define _noreturn_`
+  - `_packed_` (macro, line 87) `#define _packed_`
+  - `_printf_` (macro, line 88) `#define _printf_(a, b)`
+  - `_public_` (macro, line 89) `#define _public_`
+  - `_pure_` (macro, line 90) `#define _pure_`
+  - `_returns_nonnull_` (macro, line 91) `#define _returns_nonnull_`
+  - `_section_` (macro, line 92) `#define _section_(x)`
+  - `_sentinel_` (macro, line 93) `#define _sentinel_`
+  - `_unlikely_` (macro, line 94) `#define _unlikely_(x)`
+  - `_unused_` (macro, line 95) `#define _unused_`
+  - `_used_` (macro, line 96) `#define _used_`
+  - `_warn_unused_result_` (macro, line 97) `#define _warn_unused_result_`
+  - `_weak_` (macro, line 98) `#define _weak_`
+  - `_weakref_` (macro, line 99) `#define _weakref_(x)`
+  - `_alloc_` (macro, line 102) `#  define _alloc_(...)`
+  - `_alloc_` (macro, line 104) `#  define _alloc_(...)`
+  - `_fallthrough_` (macro, line 108) `#  define _fallthrough_`
+  - `_fallthrough_` (macro, line 110) `#  define _fallthrough_`
+  - `_retain_` (macro, line 114) `#  define _retain_`
+  - `_retain_` (macro, line 116) `#  define _retain_`
+  - `_nonnull_if_nonzero_` (macro, line 120) `#  define _nonnull_if_nonzero_(p, n)`
+  - `_nonnull_if_nonzero_` (macro, line 122) `#  define _nonnull_if_nonzero_(p, n)`
+  - `XSTRINGIFY` (macro, line 125) `#define XSTRINGIFY(x)`
+  - `STRINGIFY` (macro, line 126) `#define STRINGIFY(x)`
+  - `UTF8` (macro, line 130) `#define UTF8(s)`
+  - `VOID_0` (macro, line 133) `#  define VOID_0`
+  - `VOID_0` (macro, line 135) `#  define VOID_0`
+  - `ELEMENTSOF` (macro, line 138) `#define ELEMENTSOF(x)`
+  - `XCONCATENATE` (macro, line 144) `#define XCONCATENATE(x, y)`
+  - `CONCATENATE` (macro, line 145) `#define CONCATENATE(x, y)`
+  - `CONCATENATE3` (macro, line 146) `#define CONCATENATE3(x, y, z)`
+  - `assert_cc` (macro, line 148) `#define assert_cc(expr)`
+  - `UNIQ_T` (macro, line 150) `#define UNIQ_T(x, uniq)`
+  - `UNIQ` (macro, line 151) `#define UNIQ`
+  - `ONCE` (macro, line 157) `#define ONCE`
+  - `__ONCE` (macro, line 158) `#define __ONCE(o)`
+  - `U64_KB` (macro, line 164) `#define U64_KB`
+  - `U64_MB` (macro, line 165) `#define U64_MB`
+  - `U64_GB` (macro, line 166) `#define U64_GB`
+  - `MAX` (macro, line 169) `#define MAX(a, b)`
+  - `__MAX` (macro, line 170) `#define __MAX(aq, a, bq, b)`
+  - `ABS` (macro, line 178) `#  define ABS(a)`
+  - `ABS` (macro, line 180) `#  define ABS(a)`
+  - `IS_UNSIGNED_INTEGER_TYPE` (macro, line 184) `#define IS_UNSIGNED_INTEGER_TYPE(type)`
+  - `IS_SIGNED_INTEGER_TYPE` (macro, line 191) `#define IS_SIGNED_INTEGER_TYPE(type)`
+  - `CONST_MAX` (macro, line 200) `#define CONST_MAX(_A, _B)`
+  - `MAXSIZE` (macro, line 211) `#define MAXSIZE(A, B)`
+  - `MAX3` (macro, line 213) `#define MAX3(x, y, z)`
+  - `MAX4` (macro, line 219) `#define MAX4(x, y, z, a)`
+  - `MIN` (macro, line 226) `#define MIN(a, b)`
+  - `__MIN` (macro, line 227) `#define __MIN(aq, a, bq, b)`
+  - `CONST_MIN` (macro, line 235) `#define CONST_MIN(_A, _B)`
+  - `MIN3` (macro, line 243) `#define MIN3(x, y, z)`
+  - `CONST_ISPOWEROF2` (macro, line 250) `#define CONST_ISPOWEROF2(x)`
+  - `ISPOWEROF2` (macro, line 253) `#define ISPOWEROF2(x)`
+  - `ADD_SAFE` (macro, line 262) `#define ADD_SAFE(ret, a, b)`
+  - `INC_SAFE` (macro, line 263) `#define INC_SAFE(a, b)`
+  - `__INC_SAFE` (macro, line 264) `#define __INC_SAFE(q, a, b)`
+  - `SUB_SAFE` (macro, line 270) `#define SUB_SAFE(ret, a, b)`
+  - `DEC_SAFE` (macro, line 271) `#define DEC_SAFE(a, b)`
+  - `__DEC_SAFE` (macro, line 272) `#define __DEC_SAFE(q, a, b)`
+  - `MUL_SAFE` (macro, line 278) `#define MUL_SAFE(ret, a, b)`
+  - `MUL_ASSIGN_SAFE` (macro, line 279) `#define MUL_ASSIGN_SAFE(a, b)`
+  - `__MUL_ASSIGN_SAFE` (macro, line 280) `#define __MUL_ASSIGN_SAFE(q, a, b)`
+  - `LESS_BY` (macro, line 286) `#define LESS_BY(a, b)`
+  - `__LESS_BY` (macro, line 287) `#define __LESS_BY(aq, a, bq, b)`
+  - `CMP` (macro, line 294) `#define CMP(a, b)`
+  - `__CMP` (macro, line 295) `#define __CMP(aq, a, bq, b)`
+  - `CLAMP` (macro, line 304) `#define CLAMP(x, low, high)`
+  - `__CLAMP` (macro, line 305) `#define __CLAMP(xq, x, lowq, low, highq, high)`
+  - `DIV_ROUND_UP` (macro, line 321) `#define DIV_ROUND_UP(x, y)`
+  - `__DIV_ROUND_UP` (macro, line 322) `#define __DIV_ROUND_UP(xq, x, yq, y)`
+  - `__ROUND_UP` (macro, line 330) `#define __ROUND_UP(q, x, y)`
+  - `ROUND_UP` (macro, line 337) `#define ROUND_UP(x, y)`
+  - `CASE_F_1` (macro, line 339) `#define  CASE_F_1(X)`
+  - `CASE_F_2` (macro, line 340) `#define  CASE_F_2(X, ...)`
+  - `CASE_F_3` (macro, line 341) `#define  CASE_F_3(X, ...)`
+  - `CASE_F_4` (macro, line 342) `#define  CASE_F_4(X, ...)`
+  - `CASE_F_5` (macro, line 343) `#define  CASE_F_5(X, ...)`
+  - `CASE_F_6` (macro, line 344) `#define  CASE_F_6(X, ...)`
+  - `CASE_F_7` (macro, line 345) `#define  CASE_F_7(X, ...)`
+  - `CASE_F_8` (macro, line 346) `#define  CASE_F_8(X, ...)`
+  - `CASE_F_9` (macro, line 347) `#define  CASE_F_9(X, ...)`
+  - `CASE_F_10` (macro, line 348) `#define CASE_F_10(X, ...)`
+  - `CASE_F_11` (macro, line 349) `#define CASE_F_11(X, ...)`
+  - `CASE_F_12` (macro, line 350) `#define CASE_F_12(X, ...)`
+  - `CASE_F_13` (macro, line 351) `#define CASE_F_13(X, ...)`
+  - `CASE_F_14` (macro, line 352) `#define CASE_F_14(X, ...)`
+  - `CASE_F_15` (macro, line 353) `#define CASE_F_15(X, ...)`
+  - `CASE_F_16` (macro, line 354) `#define CASE_F_16(X, ...)`
+  - `CASE_F_17` (macro, line 355) `#define CASE_F_17(X, ...)`
+  - `CASE_F_18` (macro, line 356) `#define CASE_F_18(X, ...)`
+  - `CASE_F_19` (macro, line 357) `#define CASE_F_19(X, ...)`
+  - `CASE_F_20` (macro, line 358) `#define CASE_F_20(X, ...)`
+  - `CASE_F_21` (macro, line 359) `#define CASE_F_21(X, ...)`
+  - `CASE_F_22` (macro, line 360) `#define CASE_F_22(X, ...)`
+  - `GET_CASE_F` (macro, line 362) `#define GET_CASE_F(_1,_2,_3,_4,_5,_6,_7,_8,_9,_10,_11,_12,_13,_14,_15,_16,_17,_18,_19,_20,_21,_22,NAME,...)`
+  - `FOR_EACH_MAKE_CASE` (macro, line 363) `#define FOR_EACH_MAKE_CASE(...)`
+  - `IN_SET` (macro, line 368) `#define IN_SET(x, first, ...)`
+  - `TAKE_GENERIC` (macro, line 387) `#define TAKE_GENERIC(var, type, nullvalue)`
+  - `TAKE_PTR_TYPE` (macro, line 395) `#define TAKE_PTR_TYPE(ptr, type)`
+  - `TAKE_PTR` (macro, line 396) `#define TAKE_PTR(ptr)`
+  - `TAKE_STRUCT_TYPE` (macro, line 397) `#define TAKE_STRUCT_TYPE(s, type)`
+  - `TAKE_STRUCT` (macro, line 398) `#define TAKE_STRUCT(s)`
+  - `STRLEN` (macro, line 405) `#define STRLEN(x)`
+  - `mfree` (macro, line 411) `#define mfree(memory)`
+  - `UPDATE_FLAG` (macro, line 417) `#define UPDATE_FLAG(orig, flag, b)`
+  - `SET_FLAG` (macro, line 419) `#define SET_FLAG(v, flag, b)`
+  - `FLAGS_SET` (macro, line 421) `#define FLAGS_SET(v, flags)`
+  - `DECLARE_FLEX_ARRAY` (macro, line 432) `#  define DECLARE_FLEX_ARRAY(type, name)`
+  - `DECLARE_FLEX_ARRAY` (macro, line 440) `#define DECLARE_FLEX_ARRAY(type, name)`
+  - `DECLARE_NOALLOC_SECTION` (macro, line 448) `#define DECLARE_NOALLOC_SECTION(name, text)`
+  - `DECLARE_NOALLOC_SECTION_PADDED` (macro, line 456) `#define DECLARE_NOALLOC_SECTION_PADDED(name, text)`
+  - `typeof_field` (macro, line 464) `#define typeof_field(struct_type, member)`
+  - `sizeof_field` (macro, line 465) `#define sizeof_field(struct_type, member)`
+  - `endoffsetof_field` (macro, line 466) `#define endoffsetof_field(struct_type, member)`
+  - `voffsetof` (macro, line 467) `#define voffsetof(v, member)`
+  - `_FOREACH_ARRAY` (macro, line 469) `#define _FOREACH_ARRAY(i, array, num, m, end)`
+  - `FOREACH_ARRAY` (macro, line 475) `#define FOREACH_ARRAY(i, array, num)`
+  - `FOREACH_ELEMENT` (macro, line 478) `#define FOREACH_ELEMENT(i, array)`
+  - `PTR_TO_SIZE` (macro, line 481) `#define PTR_TO_SIZE(p)`
+  - `SIZE_TO_PTR` (macro, line 482) `#define SIZE_TO_PTR(u)`
+  - `PROJECT_FILE` (macro, line 485) `#define PROJECT_FILE`
+  - `ENUM_TYPE_S64` (macro, line 489) `#  define ENUM_TYPE_S64(id)`
+  - `ENUM_TYPE_S64` (macro, line 491) `#  define ENUM_TYPE_S64(id)`
+  - `const_generic` (macro, line 496) `#define const_generic(ptr, call)`
+- Depends on: `src/include/uapi/linux/stddef.h`
+- Imported by: `src/basic/macro.h`, `src/boot/efi-string-table.h`, `src/boot/efi.h`, `src/boot/linux_x86.c`, `src/fundamental/assert-fundamental.h`, `src/fundamental/chid-fundamental.c`, `src/fundamental/edid-fundamental.h`, `src/fundamental/iovec-util-fundamental.h`, `src/fundamental/memory-util-fundamental.h`, `src/fundamental/string-table-fundamental.h`, `src/fundamental/string-util-fundamental.c`, `src/fundamental/string-util-fundamental.h`, `src/fundamental/strv-fundamental.h`, `src/libsystemd/sd-bus/test-bus-marshal.c`, `src/shared/ethtool-util.c`
+
+## src/fundamental/memory-util-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `memeqbyte` (function, line 5) `bool memeqbyte(uint8_t byte, const void *data, size_t length)`
+- Depends on: `src/fundamental/memory-util-fundamental.h`
+
+## src/fundamental/memory-util-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `VarEraser` (struct, line 38)
+  - `explicit_bzero_safe` (function, line 22) `static inline void *explicit_bzero_safe(void *p, size_t l)`
+  - `explicit_bzero_safe` (function, line 29) `static inline void *explicit_bzero_safe(void *p, size_t l)`
+  - `erase_var` (function, line 45) `static inline void erase_var(struct VarEraser *e)`
+  - `erase_varp` (function, line 56) `static inline void erase_varp(struct VarEraser *e)`
+  - `ALIGN_TO` (function, line 75) `static inline size_t ALIGN_TO(size_t l, size_t ali)`
+  - `ALIGN_TO_U64` (function, line 84) `static inline uint64_t ALIGN_TO_U64(uint64_t l, uint64_t ali)`
+  - `ALIGN_DOWN` (function, line 93) `static inline size_t ALIGN_DOWN(size_t l, size_t ali)`
+  - `ALIGN_DOWN_U64` (function, line 99) `static inline uint64_t ALIGN_DOWN_U64(uint64_t l, uint64_t ali)`
+  - `ALIGN_OFFSET` (function, line 105) `static inline size_t ALIGN_OFFSET(size_t l, size_t ali)`
+  - `ALIGN_OFFSET_U64` (function, line 111) `static inline uint64_t ALIGN_OFFSET_U64(uint64_t l, uint64_t ali)`
+  - `memeqbyte` (function, line 151) `bool memeqbyte(uint8_t byte, const void *data, size_t length) _nonnull_if_nonzero_(2, 3);`
+  - `memzero` (macro, line 15) `#define memzero(x, l)`
+  - `CLEANUP_ERASE` (macro, line 50) `#define CLEANUP_ERASE(var)`
+  - `CLEANUP_ERASE_PTR` (macro, line 69) `#define CLEANUP_ERASE_PTR(ptr, sz)`
+  - `ALIGN2` (macro, line 117) `#define ALIGN2(l)`
+  - `ALIGN4` (macro, line 118) `#define ALIGN4(l)`
+  - `ALIGN8` (macro, line 119) `#define ALIGN8(l)`
+  - `ALIGN2_PTR` (macro, line 120) `#define ALIGN2_PTR(p)`
+  - `ALIGN4_PTR` (macro, line 121) `#define ALIGN4_PTR(p)`
+  - `ALIGN8_PTR` (macro, line 122) `#define ALIGN8_PTR(p)`
+  - `ALIGN` (macro, line 123) `#define ALIGN(l)`
+  - `ALIGN_PTR` (macro, line 124) `#define ALIGN_PTR(p)`
+  - `IS_ALIGNED16` (macro, line 127) `#define IS_ALIGNED16(p)`
+  - `IS_ALIGNED32` (macro, line 128) `#define IS_ALIGNED32(p)`
+  - `IS_ALIGNED64` (macro, line 129) `#define IS_ALIGNED64(p)`
+  - `CONST_ALIGN_TO` (macro, line 132) `#define CONST_ALIGN_TO(l, ali)`
+  - `CAST_ALIGN_PTR` (macro, line 144) `#define CAST_ALIGN_PTR(t, p)`
+  - `memeqzero` (macro, line 152) `#define memeqzero(data, length)`
+  - `eqzero` (macro, line 153) `#define eqzero(x)`
+- Depends on: `src/boot/efi-string.h`, `src/fundamental/assert-fundamental.h`, `src/fundamental/macro-fundamental.h`, `src/include/musl/string.h`, `src/include/uapi/linux/stddef.h`
+- Imported by: `src/basic/memory-util.h`, `src/boot/boot.c`, `src/boot/linux_x86.c`, `src/boot/random-seed.c`, `src/boot/stub.c`, `src/boot/util.c`, `src/boot/util.h`, `src/fundamental/chid-fundamental.c`, `src/fundamental/memory-util-fundamental.c`, `src/fundamental/sha1-fundamental.c`, `src/fundamental/sha256-fundamental.c`
+
+## src/fundamental/sbat.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `SBAT_MAGIC` (macro, line 6) `#  define SBAT_MAGIC`
+  - `SBAT_BOOT_SECTION_TEXT` (macro, line 7) `#  define SBAT_BOOT_SECTION_TEXT`
+  - `SBAT_STUB_SECTION_TEXT` (macro, line 11) `#  define SBAT_STUB_SECTION_TEXT`
+  - `DECLARE_SBAT` (macro, line 18) `#  define DECLARE_SBAT(text)`
+  - `DECLARE_SBAT_PADDED` (macro, line 19) `#  define DECLARE_SBAT_PADDED(text)`
+  - `DECLARE_SBAT` (macro, line 21) `#  define DECLARE_SBAT(text)`
+  - `DECLARE_SBAT_PADDED` (macro, line 22) `#  define DECLARE_SBAT_PADDED(text)`
+- Imported by: `src/boot/boot.c`, `src/boot/stub.c`, `src/test/test-sbat.c`
+
+## src/fundamental/sha1-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LicenseRef-alg-sha1-public-domain
+- Language: c
+- Symbols:
+  - `sha1_do_transform` (function, line 124) `static void sha1_do_transform(uint32_t state[5], const uint8_t buffer[64])`
+  - `sha1_init_ctx` (function, line 235) `void sha1_init_ctx(struct sha1_ctx *ctx)`
+  - `sha1_process_bytes` (function, line 246) `void sha1_process_bytes(const void *buffer, size_t size, struct sha1_ctx *ctx)`
+  - `sha1_finish_ctx` (function, line 267) `void *sha1_finish_ctx(struct sha1_ctx *ctx, uint8_t result[static SHA1_DIGEST_SIZE])`
+  - `SHA1Update` (function, line 15) `Corrected a problem which generated improper hash values on 16 bit machines Routine SHA1Update changed from void SHA1Update(SHA1_CTX* context, unsigned char* data, unsigned int len) to void SHA1Update`
+  - `SHA1_DIGEST_SIZE` (macro, line 88) `#define SHA1_DIGEST_SIZE`
+  - `rol` (macro, line 90) `#define rol(value, bits)`
+  - `blk0` (macro, line 96) `#        define blk0(i)`
+  - `blk0` (macro, line 98) `#        define blk0(i)`
+  - `blk` (macro, line 100) `#define blk(i)`
+  - `R0` (macro, line 107) `#define R0(v, w, x, y, z, i)`
+  - `R1` (macro, line 110) `#define R1(v, w, x, y, z, i)`
+  - `R2` (macro, line 113) `#define R2(v, w, x, y, z, i)`
+  - `R3` (macro, line 116) `#define R3(v, w, x, y, z, i)`
+  - `R4` (macro, line 119) `#define R4(v, w, x, y, z, i)`
+- Depends on: `src/boot/efi-string.h`, `src/fundamental/memory-util-fundamental.h`, `src/fundamental/sha1-fundamental.h`, `src/include/musl/string.h`
+
+## src/fundamental/sha1-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LicenseRef-alg-sha1-public-domain
+- Language: h
+- Symbols:
+  - `sha1_ctx` (struct, line 18)
+  - `sha1_init_ctx` (function, line 26) `void sha1_init_ctx(struct sha1_ctx *ctx);`
+  - `sha1_process_bytes` (function, line 31) `void sha1_process_bytes(const void *buffer, size_t size, struct sha1_ctx *ctx);`
+  - `sha1_finish_ctx` (function, line 36) `void *sha1_finish_ctx(struct sha1_ctx *ctx, uint8_t result[static SHA1_DIGEST_SIZE]);`
+  - `SHA1_DIGEST_SIZE` (macro, line 15) `#define SHA1_DIGEST_SIZE`
+- Depends on: `src/include/uapi/linux/stddef.h`
+- Imported by: `src/fundamental/chid-fundamental.c`, `src/fundamental/sha1-fundamental.c`, `src/test/test-sha1.c`
+
+## src/fundamental/sha256-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `sha256_init_ctx` (function, line 75) `void sha256_init_ctx(struct sha256_ctx *ctx)`
+  - `sha256_finish_ctx` (function, line 93) `uint8_t *sha256_finish_ctx(struct sha256_ctx *ctx, uint8_t resbuf[static SHA256_DIGEST_SIZE])`
+  - `sha256_process_bytes` (function, line 121) `void sha256_process_bytes(const void *buffer, size_t len, struct sha256_ctx *ctx)`
+  - `sha256_process_block` (function, line 180) `static void sha256_process_block(const void *buffer, size_t len, struct sha256_ctx *ctx)`
+  - `sha256_direct` (function, line 273) `uint8_t* sha256_direct(const void *buffer, size_t sz, uint8_t result[static SHA256_DIGEST_SIZE])`
+  - `SWAP` (macro, line 36) `# define SWAP(n)`
+  - `SWAP64` (macro, line 38) `# define SWAP64(n)`
+  - `SWAP` (macro, line 41) `# define SWAP(n)`
+  - `SWAP64` (macro, line 42) `# define SWAP64(n)`
+  - `Ch` (macro, line 214) `#define Ch(x, y, z)`
+  - `Maj` (macro, line 215) `#define Maj(x, y, z)`
+  - `S0` (macro, line 216) `#define S0(x)`
+  - `S1` (macro, line 217) `#define S1(x)`
+  - `R0` (macro, line 218) `#define R0(x)`
+  - `R1` (macro, line 219) `#define R1(x)`
+  - `CYCLIC` (macro, line 223) `#define CYCLIC(w, s)`
+- Depends on: `src/boot/efi-string.h`, `src/fundamental/assert-fundamental.h`, `src/fundamental/memory-util-fundamental.h`, `src/fundamental/sha256-fundamental.h`, `src/fundamental/unaligned-fundamental.h`, `src/include/musl/string.h`
+
+## src/fundamental/sha256-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sha256_ctx` (struct, line 9)
+  - `sha256_process_bytes_and_size` (function, line 32) `static inline void sha256_process_bytes_and_size(const void *buffer, size_t len, struct sha256_ct...`
+  - `sha256_init_ctx` (function, line 28) `void sha256_init_ctx(struct sha256_ctx *ctx);`
+  - `sha256_finish_ctx` (function, line 29) `uint8_t *sha256_finish_ctx(struct sha256_ctx *ctx, uint8_t resbuf[static SHA256_DIGEST_SIZE]);`
+  - `sha256_process_bytes` (function, line 30) `void sha256_process_bytes(const void *buffer, size_t len, struct sha256_ctx *ctx);`
+  - `sha256_direct` (function, line 37) `uint8_t* sha256_direct(const void *buffer, size_t sz, uint8_t result[static SHA256_DIGEST_SIZE]);`
+  - `SHA256_DIGEST_SIZE` (macro, line 7) `#define SHA256_DIGEST_SIZE`
+  - `TOTAL64_low` (macro, line 14) `#define TOTAL64_low`
+  - `TOTAL64_high` (macro, line 15) `#define TOTAL64_high`
+  - `SHA256_DIRECT` (macro, line 39) `#define SHA256_DIRECT(buffer, sz)`
+- Depends on: `src/include/uapi/linux/stddef.h`
+- Imported by: `src/basic/sha256.h`, `src/boot/boot-secret.c`, `src/boot/random-seed.c`, `src/fundamental/sha256-fundamental.c`
+
+## src/fundamental/string-table-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `DECLARE_STRING_TABLE_LOOKUP_TO_STRING` (macro, line 6) `#define DECLARE_STRING_TABLE_LOOKUP_TO_STRING(name, type)`
+  - `DECLARE_STRING_TABLE_LOOKUP_FROM_STRING` (macro, line 9) `#define DECLARE_STRING_TABLE_LOOKUP_FROM_STRING(name, type)`
+  - `DECLARE_STRING_TABLE_LOOKUP` (macro, line 12) `#define DECLARE_STRING_TABLE_LOOKUP(name, type)`
+  - `DECLARE_STRING_TABLE_LOOKUP_TO_STRING_FALLBACK` (macro, line 16) `#define DECLARE_STRING_TABLE_LOOKUP_TO_STRING_FALLBACK(name, type)`
+  - `DECLARE_STRING_TABLE_LOOKUP_WITH_FALLBACK` (macro, line 19) `#define DECLARE_STRING_TABLE_LOOKUP_WITH_FALLBACK(name, type)`
+- Depends on: `src/fundamental/macro-fundamental.h`
+- Imported by: `src/basic/basic-forward.h`, `src/boot/efi.h`
+
+## src/fundamental/string-util-fundamental.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `startswith_internal` (function, line 6) `sd_char *startswith_internal(const sd_char *s, const sd_char *prefix)`
+  - `startswith_no_case_internal` (function, line 19) `sd_char *startswith_no_case_internal(const sd_char *s, const sd_char *prefix)`
+  - `endswith_internal` (function, line 32) `sd_char* endswith_internal(const sd_char *s, const sd_char *suffix)`
+  - `endswith_no_case_internal` (function, line 53) `sd_char* endswith_no_case_internal(const sd_char *s, const sd_char *suffix)`
+  - `is_valid_version_char` (function, line 74) `static bool is_valid_version_char(sd_char a)`
+  - `strverscmp_improved` (function, line 78) `int strverscmp_improved(const sd_char *a, const sd_char *b)`
+- Depends on: `src/fundamental/macro-fundamental.h`, `src/fundamental/string-util-fundamental.h`
+
+## src/fundamental/string-util-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_char` (type_alias, line 41) `typedef char16_t sd_char;`
+  - `sd_char` (type_alias, line 44) `typedef char sd_char;`
+  - `strcmp_ptr` (function, line 52) `static inline int strcmp_ptr(const sd_char *a, const sd_char *b)`
+  - `strncmp_ptr` (function, line 59) `static inline int strncmp_ptr(const sd_char *a, const sd_char *b, size_t n)`
+  - `strcasecmp_ptr` (function, line 66) `static inline int strcasecmp_ptr(const sd_char *a, const sd_char *b)`
+  - `streq_ptr` (function, line 73) `static inline bool streq_ptr(const sd_char *a, const sd_char *b)`
+  - `strneq_ptr` (function, line 77) `static inline bool strneq_ptr(const sd_char *a, const sd_char *b, size_t n)`
+  - `strcaseeq_ptr` (function, line 81) `static inline bool strcaseeq_ptr(const sd_char *a, const sd_char *b)`
+  - `strlen_ptr` (function, line 85) `static inline size_t strlen_ptr(const sd_char *s)`
+  - `isempty` (function, line 104) `static inline bool isempty(const sd_char *a)`
+  - `strempty` (function, line 108) `static inline const sd_char *strempty(const sd_char *s)`
+  - `yes_no` (function, line 112) `static inline const sd_char *yes_no(bool b)`
+  - `on_off` (function, line 116) `static inline const sd_char *on_off(bool b)`
+  - `comparison_operator` (function, line 120) `static inline const sd_char* comparison_operator(int result)`
+  - `memory_startswith` (function, line 127) `static inline void *memory_startswith(const void *p, size_t sz, const sd_char *token)`
+  - `ascii_isdigit` (function, line 142) `static inline bool ascii_isdigit(sd_char a)`
+  - `ascii_ishex` (function, line 147) `static inline bool ascii_ishex(sd_char a)`
+  - `ascii_isalpha` (function, line 151) `static inline bool ascii_isalpha(sd_char a)`
+  - `strverscmp_improved` (function, line 124) `int strverscmp_improved(const sd_char *a, const sd_char *b);`
+  - `WHITESPACE` (macro, line 15) `#define WHITESPACE`
+  - `NEWLINE` (macro, line 16) `#define NEWLINE`
+  - `QUOTES` (macro, line 17) `#define QUOTES`
+  - `COMMENTS` (macro, line 18) `#define COMMENTS`
+  - `GLOB_CHARS` (macro, line 19) `#define GLOB_CHARS`
+  - `DIGITS` (macro, line 20) `#define DIGITS`
+  - `LOWERCASE_LETTERS` (macro, line 21) `#define LOWERCASE_LETTERS`
+  - `UPPERCASE_LETTERS` (macro, line 22) `#define UPPERCASE_LETTERS`
+  - `LETTERS` (macro, line 23) `#define LETTERS`
+  - `ALPHANUMERICAL` (macro, line 24) `#define ALPHANUMERICAL`
+  - `HEXDIGITS` (macro, line 25) `#define HEXDIGITS`
+  - `LOWERCASE_HEXDIGITS` (macro, line 26) `#define LOWERCASE_HEXDIGITS`
+  - `UPPERCASE_HEXDIGITS` (macro, line 27) `#define UPPERCASE_HEXDIGITS`
+  - `URI_RESERVED` (macro, line 28) `#define URI_RESERVED`
+  - `URI_UNRESERVED` (macro, line 29) `#define URI_UNRESERVED`
+  - `URI_VALID` (macro, line 30) `#define URI_VALID`
+  - `strlen` (macro, line 33) `#  define strlen`
+  - `strcmp` (macro, line 34) `#  define strcmp`
+  - `strncmp` (macro, line 35) `#  define strncmp`
+  - `strcasecmp` (macro, line 36) `#  define strcasecmp`
+  - `strncasecmp` (macro, line 37) `#  define strncasecmp`
+  - `strspn` (macro, line 38) `#  define strspn`
+  - `strcspn` (macro, line 39) `#  define strcspn`
+  - `STR_C` (macro, line 40) `#  define STR_C(str)`
+  - `STR_C` (macro, line 43) `#  define STR_C(str)`
+  - `streq` (macro, line 47) `#define streq(a,b)`
+  - `strneq` (macro, line 48) `#define strneq(a, b, n)`
+  - `strcaseeq` (macro, line 49) `#define strcaseeq(a,b)`
+  - `strncaseeq` (macro, line 50) `#define strncaseeq(a, b, n)`
+  - `startswith` (macro, line 93) `#define startswith(s, prefix)`
+  - `startswith_no_case` (macro, line 96) `#define startswith_no_case(s, prefix)`
+  - `endswith` (macro, line 99) `#define endswith(s, suffix)`
+  - `endswith_no_case` (macro, line 102) `#define endswith_no_case(s, suffix)`
+- Depends on: `src/boot/efi-string.h`, `src/boot/efi.h`, `src/fundamental/assert-fundamental.h`, `src/fundamental/macro-fundamental.h`, `src/include/musl/string.h`
+- Imported by: `src/basic/string-util.h`, `src/boot/cpio.c`, `src/boot/device-path-util.c`, `src/boot/drivers.c`, `src/boot/efi-string.c`, `src/boot/line-edit.c`, `src/boot/util.c`, `src/fundamental/bootspec-fundamental.h`, `src/fundamental/efivars-fundamental.h`, `src/fundamental/string-util-fundamental.c`, `src/shared/resize-fs.c`
+
+## src/fundamental/strv-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `_STRV_FOREACH` (macro, line 6) `#define _STRV_FOREACH(s, l, i)`
+  - `STRV_FOREACH` (macro, line 9) `#define STRV_FOREACH(s, l)`
+- Depends on: `src/fundamental/macro-fundamental.h`
+- Imported by: `src/basic/strv.h`, `src/boot/boot.c`, `src/systemctl/systemctl-enable.c`
+
+## src/fundamental/tpm2-pcr.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `LOADER_CONF_EVENT_TAG_ID` (macro, line 46) `#define LOADER_CONF_EVENT_TAG_ID`
+  - `DEVICETREE_ADDON_EVENT_TAG_ID` (macro, line 49) `#define DEVICETREE_ADDON_EVENT_TAG_ID`
+  - `INITRD_ADDON_EVENT_TAG_ID` (macro, line 52) `#define INITRD_ADDON_EVENT_TAG_ID`
+  - `UCODE_ADDON_EVENT_TAG_ID` (macro, line 55) `#define UCODE_ADDON_EVENT_TAG_ID`
+  - `UKI_PROFILE_EVENT_TAG_ID` (macro, line 58) `#define UKI_PROFILE_EVENT_TAG_ID`
+- Imported by: `src/boot/boot.c`, `src/boot/measure.c`, `src/boot/stub.c`, `src/creds/creds.c`, `src/cryptenroll/cryptenroll.c`, `src/cryptsetup/cryptsetup.c`, `src/measure/measure-tool.c`, `src/pcrextend/pcrextend.c`, `src/pcrlock/pcrlock.c`, `src/repart/repart.c`, `src/shared/creds-util.c`, `src/shared/efi-loader.c`, `src/shared/tpm2-util.c`
+
+## src/fundamental/uki.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Depends on: `src/fundamental/uki.h`, `src/include/uapi/linux/stddef.h`
+
+## src/fundamental/uki.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `UnifiedSection` (enum, line 8)
+  - `unified_section_measure` (function, line 29) `static inline bool unified_section_measure(UnifiedSection section)`
+  - `unified_sections` (variable, line 27) `extern const char* const unified_sections[_UNIFIED_SECTION_MAX + 1];`
+  - `UNIFIED_PROFILES_MAX` (macro, line 36) `#define UNIFIED_PROFILES_MAX`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 42) `#    define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 44) `#    define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 46) `#    define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 48) `#    define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 50) `#    define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 53) `#      define _IMAGE_FILE_MACHINE_NATIVE`
+  - `_IMAGE_FILE_MACHINE_NATIVE` (macro, line 55) `#      define _IMAGE_FILE_MACHINE_NATIVE`
+- Imported by: `src/boot/boot.c`, `src/boot/stub.c`, `src/fundamental/uki.c`, `src/measure/measure-tool.c`, `src/shared/bootspec.c`, `src/shared/pe-binary.h`
+
+## src/fundamental/unaligned-fundamental.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `unaligned_read_ne16` (function, line 6) `static inline uint16_t unaligned_read_ne16(const void *_u)`
+  - `__attribute__` (function, line 7) `const struct __attribute__((__packed__, __may_alias__))`
+  - `unaligned_read_ne32` (function, line 12) `static inline uint32_t unaligned_read_ne32(const void *_u)`
+  - `__attribute__` (function, line 13) `const struct __attribute__((__packed__, __may_alias__))`
+  - `unaligned_read_ne64` (function, line 18) `static inline uint64_t unaligned_read_ne64(const void *_u)`
+  - `__attribute__` (function, line 19) `const struct __attribute__((__packed__, __may_alias__))`
+  - `unaligned_write_ne16` (function, line 24) `static inline void unaligned_write_ne16(void *_u, uint16_t a)`
+  - `__attribute__` (function, line 25) `struct __attribute__((__packed__, __may_alias__))`
+  - `unaligned_write_ne32` (function, line 30) `static inline void unaligned_write_ne32(void *_u, uint32_t a)`
+  - `__attribute__` (function, line 31) `struct __attribute__((__packed__, __may_alias__))`
+  - `unaligned_write_ne64` (function, line 36) `static inline void unaligned_write_ne64(void *_u, uint64_t a)`
+  - `__attribute__` (function, line 37) `struct __attribute__((__packed__, __may_alias__))`
+- Imported by: `src/basic/unaligned.h`, `src/boot/splash.c`, `src/fundamental/sha256-fundamental.c`
