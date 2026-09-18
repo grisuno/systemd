@@ -1,0 +1,108 @@
+# Subsystem: sd-login
+
+## src/libsystemd/sd-login/sd-login.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `sd_pid_get_session` (function, line 39) `_public_ int sd_pid_get_session(pid_t pid, char **ret_session)`
+  - `sd_pid_get_unit` (function, line 48) `_public_ int sd_pid_get_unit(pid_t pid, char **ret_unit)`
+  - `sd_pid_get_user_unit` (function, line 57) `_public_ int sd_pid_get_user_unit(pid_t pid, char **ret_unit)`
+  - `sd_pid_get_machine_name` (function, line 66) `_public_ int sd_pid_get_machine_name(pid_t pid, char **ret_machine)`
+  - `sd_pid_get_slice` (function, line 75) `_public_ int sd_pid_get_slice(pid_t pid, char **ret_slice)`
+  - `sd_pid_get_user_slice` (function, line 84) `_public_ int sd_pid_get_user_slice(pid_t pid, char **ret_slice)`
+  - `sd_pid_get_owner_uid` (function, line 93) `_public_ int sd_pid_get_owner_uid(pid_t pid, uid_t *ret_uid)`
+  - `sd_pid_get_cgroup` (function, line 102) `_public_ int sd_pid_get_cgroup(pid_t pid, char **ret_cgroup)`
+  - `sd_pidfd_get_session` (function, line 127) `_public_ int sd_pidfd_get_session(int pidfd, char **ret_session)`
+  - `sd_pidfd_get_unit` (function, line 151) `_public_ int sd_pidfd_get_unit(int pidfd, char **ret_unit)`
+  - `sd_pidfd_get_user_unit` (function, line 175) `_public_ int sd_pidfd_get_user_unit(int pidfd, char **ret_unit)`
+  - `sd_pidfd_get_machine_name` (function, line 199) `_public_ int sd_pidfd_get_machine_name(int pidfd, char **ret_machine)`
+  - `sd_pidfd_get_slice` (function, line 223) `_public_ int sd_pidfd_get_slice(int pidfd, char **ret_slice)`
+  - `sd_pidfd_get_user_slice` (function, line 247) `_public_ int sd_pidfd_get_user_slice(int pidfd, char **ret_slice)`
+  - `sd_pidfd_get_owner_uid` (function, line 271) `_public_ int sd_pidfd_get_owner_uid(int pidfd, uid_t *ret_uid)`
+  - `sd_pidfd_get_cgroup` (function, line 295) `_public_ int sd_pidfd_get_cgroup(int pidfd, char **ret_cgroup)`
+  - `sd_peer_get_session` (function, line 319) `_public_ int sd_peer_get_session(int fd, char **ret_session)`
+  - `sd_peer_get_owner_uid` (function, line 332) `_public_ int sd_peer_get_owner_uid(int fd, uid_t *ret_uid)`
+  - `sd_peer_get_unit` (function, line 345) `_public_ int sd_peer_get_unit(int fd, char **ret_unit)`
+  - `sd_peer_get_user_unit` (function, line 358) `_public_ int sd_peer_get_user_unit(int fd, char **ret_unit)`
+  - `sd_peer_get_machine_name` (function, line 371) `_public_ int sd_peer_get_machine_name(int fd, char **ret_machine)`
+  - `sd_peer_get_slice` (function, line 384) `_public_ int sd_peer_get_slice(int fd, char **ret_slice)`
+  - `sd_peer_get_user_slice` (function, line 397) `_public_ int sd_peer_get_user_slice(int fd, char **ret_slice)`
+  - `sd_peer_get_cgroup` (function, line 410) `_public_ int sd_peer_get_cgroup(int fd, char **ret_cgroup)`
+  - `file_of_uid` (function, line 440) `static int file_of_uid(uid_t uid, char **ret)`
+  - `sd_uid_get_state` (function, line 451) `_public_ int sd_uid_get_state(uid_t uid, char **ret_state)`
+  - `sd_uid_get_display` (function, line 472) `_public_ int sd_uid_get_display(uid_t uid, char **ret_display)`
+  - `sd_uid_get_login_time` (function, line 493) `_public_ int sd_uid_get_login_time(uid_t uid, uint64_t *ret_usec)`
+  - `file_of_seat` (function, line 515) `static int file_of_seat(const char *seat, char **ret)`
+  - `sd_uid_is_on_seat` (function, line 542) `_public_ int sd_uid_is_on_seat(uid_t uid, int require_active, const char *seat)`
+  - `uid_get_array` (function, line 565) `static int uid_get_array(uid_t uid, const char *variable, char ***ret_array)`
+  - `sd_uid_get_sessions` (function, line 597) `_public_ int sd_uid_get_sessions(uid_t uid, int require_active, char ***ret_sessions)`
+  - `sd_uid_get_seats` (function, line 606) `_public_ int sd_uid_get_seats(uid_t uid, int require_active, char ***ret_seats)`
+  - `file_of_session` (function, line 615) `static int file_of_session(const char *session, char **ret)`
+  - `sd_session_is_active` (function, line 642) `_public_ int sd_session_is_active(const char *session)`
+  - `sd_session_is_remote` (function, line 661) `_public_ int sd_session_is_remote(const char *session)`
+  - `sd_session_get_extra_device_access` (function, line 680) `_public_ int sd_session_get_extra_device_access(const char *session, char ***ret_ids)`
+  - `sd_session_get_state` (function, line 710) `_public_ int sd_session_get_state(const char *session, char **ret_state)`
+  - `sd_session_get_uid` (function, line 731) `_public_ int sd_session_get_uid(const char *session, uid_t *ret_uid)`
+  - `session_get_string` (function, line 750) `static int session_get_string(const char *session, const char *field, char **ret_value)`
+  - `sd_session_get_username` (function, line 773) `_public_ int sd_session_get_username(const char *session, char **ret_username)`
+  - `sd_session_get_seat` (function, line 777) `_public_ int sd_session_get_seat(const char *session, char **ret_seat)`
+  - `sd_session_get_start_time` (function, line 781) `_public_ int sd_session_get_start_time(const char *session, uint64_t *ret_usec)`
+  - `sd_session_get_tty` (function, line 800) `_public_ int sd_session_get_tty(const char *session, char **ret_tty)`
+  - `sd_session_get_vt` (function, line 804) `_public_ int sd_session_get_vt(const char *session, unsigned *ret_vtnr)`
+  - `sd_session_get_service` (function, line 815) `_public_ int sd_session_get_service(const char *session, char **ret_service)`
+  - `sd_session_get_type` (function, line 819) `_public_ int sd_session_get_type(const char *session, char **ret_type)`
+  - `sd_session_get_class` (function, line 823) `_public_ int sd_session_get_class(const char *session, char **ret_clazz)`
+  - `sd_session_get_desktop` (function, line 827) `_public_ int sd_session_get_desktop(const char *session, char **ret_desktop)`
+  - `sd_session_get_display` (function, line 831) `_public_ int sd_session_get_display(const char *session, char **ret_display)`
+  - `sd_session_get_remote_user` (function, line 835) `_public_ int sd_session_get_remote_user(const char *session, char **ret_remote_user)`
+  - `sd_session_get_remote_host` (function, line 839) `_public_ int sd_session_get_remote_host(const char *session, char **ret_remote_host)`
+  - `sd_session_get_leader` (function, line 843) `_public_ int sd_session_get_leader(const char *session, pid_t *ret_leader)`
+  - `sd_seat_get_active` (function, line 854) `_public_ int sd_seat_get_active(const char *seat, char **ret_session, uid_t *ret_uid)`
+  - `sd_seat_get_sessions` (function, line 888) `_public_ int sd_seat_get_sessions(
+                const char *seat,
+                char ***ret_...`
+  - `seat_get_can` (function, line 954) `static int seat_get_can(const char *seat, const char *variable)`
+  - `sd_seat_can_multi_session` (function, line 976) `_public_ int sd_seat_can_multi_session(const char *seat)`
+  - `sd_seat_can_tty` (function, line 980) `_public_ int sd_seat_can_tty(const char *seat)`
+  - `sd_seat_can_graphical` (function, line 984) `_public_ int sd_seat_can_graphical(const char *seat)`
+  - `sd_get_seats` (function, line 988) `_public_ int sd_get_seats(char ***ret_seats)`
+  - `sd_get_sessions` (function, line 1000) `_public_ int sd_get_sessions(char ***ret_sessions)`
+  - `sd_get_uids` (function, line 1012) `_public_ int sd_get_uids(uid_t **ret_users)`
+  - `FOREACH_DIRENT_ALL` (function, line 1027) `FOREACH_DIRENT_ALL(de, d, return -errno)`
+  - `sd_get_machine_names` (function, line 1055) `_public_ int sd_get_machine_names(char ***ret_machines)`
+  - `sd_machine_get_class` (function, line 1092) `_public_ int sd_machine_get_class(const char *machine, char **ret_clazz)`
+  - `sd_machine_get_ifindices` (function, line 1123) `_public_ int sd_machine_get_ifindices(const char *machine, int **ret_ifindices)`
+  - `MONITOR_TO_FD` (function, line 1175) `static int MONITOR_TO_FD(sd_login_monitor *m)`
+  - `FD_TO_MONITOR` (function, line 1179) `static sd_login_monitor* FD_TO_MONITOR(int fd)`
+  - `sd_login_monitor_new` (function, line 1183) `_public_ int sd_login_monitor_new(const char *category, sd_login_monitor **ret)`
+  - `FOREACH_ELEMENT` (function, line 1203) `FOREACH_ELEMENT(c, categories)`
+  - `sd_login_monitor_unref` (function, line 1220) `_public_ sd_login_monitor* sd_login_monitor_unref(sd_login_monitor *m)`
+  - `sd_login_monitor_flush` (function, line 1227) `_public_ int sd_login_monitor_flush(sd_login_monitor *m)`
+  - `sd_login_monitor_get_fd` (function, line 1239) `_public_ int sd_login_monitor_get_fd(sd_login_monitor *m)`
+  - `sd_login_monitor_get_events` (function, line 1246) `_public_ int sd_login_monitor_get_events(sd_login_monitor *m)`
+  - `sd_login_monitor_get_timeout` (function, line 1257) `_public_ int sd_login_monitor_get_timeout(sd_login_monitor *m, uint64_t *ret_timeout_usec)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/cgroup-util.h`, `src/basic/dirent-util.h`, `src/basic/env-file.h`, `src/basic/extract-word.h`, `src/basic/fd-util.h`, `src/basic/format-util.h`, `src/basic/fs-util.h`, `src/basic/hostname-util.h`, `src/basic/io-util.h`, `src/basic/login-util.h`, `src/basic/parse-util.h`, `src/basic/path-util.h`, `src/basic/pidfd-util.h`, `src/basic/pidref.h`, `src/basic/socket-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/user-util.h`, `src/systemd/sd-login.h`
+
+## src/libsystemd/sd-login/test-login.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `format_uids` (function, line 22) `static char* format_uids(char **buf, uid_t* uids, int count)`
+  - `TEST` (function, line 41) `TEST(login)`
+  - `TEST` (function, line 298) `TEST(monitor)`
+  - `intro` (function, line 332) `static int intro(void)`
+  - `e` (macro, line 39) `#define e(r)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/argv-util.h`, `src/basic/errno-list.h`, `src/basic/fd-util.h`, `src/basic/format-util.h`, `src/basic/log.h`, `src/basic/pidfd-util.h`, `src/basic/process-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/time-util.h`, `src/basic/user-util.h`, `src/include/override/sys/socket.h`, `src/shared/tests.h`, `src/systemd/sd-login.h`
+
+## src/libsystemd/sd-login/test-sd-login.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `print_info` (function, line 17) `static int print_info(void)`
+  - `STRV_FOREACH` (function, line 30) `STRV_FOREACH(verb, verbs)`
+  - `parse_argv` (function, line 69) `static int parse_argv(int argc, char *argv[])`
+  - `run` (function, line 87) `static int run(int argc, char *argv[])`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/errno-util.h`, `src/basic/format-util.h`, `src/basic/log.h`, `src/basic/parse-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/shared/main-func.h`, `src/systemd/sd-login.h`

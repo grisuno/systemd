@@ -1,0 +1,620 @@
+# Subsystem: sd-device
+
+## src/libsystemd/sd-device/device-enumerator-private.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `MatchInitializedType` (enum, line 6)
+  - `device_enumerator_scan_devices` (function, line 15) `int device_enumerator_scan_devices(sd_device_enumerator *enumerator);`
+  - `device_enumerator_scan_subsystems` (function, line 16) `int device_enumerator_scan_subsystems(sd_device_enumerator *enumerator);`
+  - `device_enumerator_scan_devices_and_subsystems` (function, line 17) `int device_enumerator_scan_devices_and_subsystems(sd_device_enumerator *enumerator);`
+  - `device_enumerator_add_device` (function, line 18) `int device_enumerator_add_device(sd_device_enumerator *enumerator, sd_device *device);`
+  - `device_enumerator_add_parent_devices` (function, line 19) `int device_enumerator_add_parent_devices(sd_device_enumerator *enumerator, sd_device *device);`
+  - `device_enumerator_add_match_is_initialized` (function, line 20) `int device_enumerator_add_match_is_initialized(sd_device_enumerator *enumerator, MatchInitializedType type);`
+  - `device_enumerator_add_match_parent_incremental` (function, line 21) `int device_enumerator_add_match_parent_incremental(sd_device_enumerator *enumerator, sd_device *parent);`
+  - `device_enumerator_add_prioritized_subsystem` (function, line 22) `int device_enumerator_add_prioritized_subsystem(sd_device_enumerator *enumerator, const char *subsystem);`
+  - `device_enumerator_get_first` (function, line 23) `sd_device* device_enumerator_get_first(sd_device_enumerator *enumerator);`
+  - `device_enumerator_get_next` (function, line 24) `sd_device* device_enumerator_get_next(sd_device_enumerator *enumerator);`
+  - `device_enumerator_get_devices` (function, line 25) `sd_device** device_enumerator_get_devices(sd_device_enumerator *enumerator, size_t *ret_n_devices);`
+  - `FOREACH_DEVICE_AND_SUBSYSTEM` (macro, line 27) `#define FOREACH_DEVICE_AND_SUBSYSTEM(enumerator, device)`
+- Depends on: `src/libsystemd/sd-common/sd-forward.h`
+- Imported by: `src/libsystemd/sd-device/device-enumerator.c`, `src/libudev/libudev-enumerate.c`, `src/login/sysfs-show.c`, `src/udev/udevadm-info.c`, `src/udev/udevadm-trigger.c`
+
+## src/libsystemd/sd-device/device-enumerator.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `sd_device_enumerator` (struct, line 39)
+  - `DeviceEnumerationType` (enum, line 20)
+  - `MatchFlag` (enum, line 28)
+  - `sd_device_enumerator_new` (function, line 64) `_public_ int sd_device_enumerator_new(sd_device_enumerator **ret)`
+  - `device_unref_many` (function, line 85) `static void device_unref_many(sd_device **devices, size_t n)`
+  - `device_enumerator_unref_devices` (function, line 92) `static void device_enumerator_unref_devices(sd_device_enumerator *enumerator)`
+  - `device_enumerator_free` (function, line 101) `static sd_device_enumerator* device_enumerator_free(sd_device_enumerator *enumerator)`
+  - `device_enumerator_add_prioritized_subsystem` (function, line 124) `int device_enumerator_add_prioritized_subsystem(sd_device_enumerator *enumerator, const char *sub...`
+  - `sd_device_enumerator_add_match_subsystem` (function, line 142) `_public_ int sd_device_enumerator_add_match_subsystem(sd_device_enumerator *enumerator, const cha...`
+  - `sd_device_enumerator_add_match_sysattr` (function, line 163) `_public_ int sd_device_enumerator_add_match_sysattr(sd_device_enumerator *enumerator, const char ...`
+  - `sd_device_enumerator_add_match_property` (function, line 184) `_public_ int sd_device_enumerator_add_match_property(sd_device_enumerator *enumerator, const char...`
+  - `sd_device_enumerator_add_match_property_required` (function, line 199) `_public_ int sd_device_enumerator_add_match_property_required(sd_device_enumerator *enumerator, c...`
+  - `device_enumerator_add_match_sysname` (function, line 214) `static int device_enumerator_add_match_sysname(sd_device_enumerator *enumerator, const char *sysn...`
+  - `sd_device_enumerator_add_match_sysname` (function, line 229) `_public_ int sd_device_enumerator_add_match_sysname(sd_device_enumerator *enumerator, const char ...`
+  - `sd_device_enumerator_add_nomatch_sysname` (function, line 233) `_public_ int sd_device_enumerator_add_nomatch_sysname(sd_device_enumerator *enumerator, const cha...`
+  - `sd_device_enumerator_add_match_tag` (function, line 237) `_public_ int sd_device_enumerator_add_match_tag(sd_device_enumerator *enumerator, const char *tag)`
+  - `device_enumerator_add_match_parent_incremental` (function, line 252) `int device_enumerator_add_match_parent_incremental(sd_device_enumerator *enumerator, sd_device *p...`
+  - `sd_device_enumerator_add_match_parent` (function, line 272) `_public_ int sd_device_enumerator_add_match_parent(sd_device_enumerator *enumerator, sd_device *p...`
+  - `sd_device_enumerator_allow_uninitialized` (function, line 281) `_public_ int sd_device_enumerator_allow_uninitialized(sd_device_enumerator *enumerator)`
+  - `sd_device_enumerator_add_all_parents` (function, line 290) `_public_ int sd_device_enumerator_add_all_parents(sd_device_enumerator *enumerator)`
+  - `device_enumerator_add_match_is_initialized` (function, line 300) `int device_enumerator_add_match_is_initialized(sd_device_enumerator *enumerator, MatchInitialized...`
+  - `sound_device_compare` (function, line 311) `static int sound_device_compare(const char *devpath_a, const char *devpath_b)`
+  - `devpath_is_late_block` (function, line 343) `static bool devpath_is_late_block(const char *devpath)`
+  - `device_compare` (function, line 349) `static int device_compare(sd_device * const *a, sd_device * const *b)`
+  - `enumerator_sort_devices` (function, line 373) `static int enumerator_sort_devices(sd_device_enumerator *enumerator)`
+  - `STRV_FOREACH` (function, line 388) `STRV_FOREACH(prioritized_subsystem, enumerator->prioritized_subsystems)`
+  - `HASHMAP_FOREACH_KEY` (function, line 394) `HASHMAP_FOREACH_KEY(device, syspath, enumerator->devices_by_syspath)`
+  - `device_enumerator_add_device` (function, line 483) `int device_enumerator_add_device(sd_device_enumerator *enumerator, sd_device *device)`
+  - `match_property` (function, line 506) `static bool match_property(Hashmap *properties, sd_device *device, bool match_all)`
+  - `HASHMAP_FOREACH_KEY` (function, line 517) `HASHMAP_FOREACH_KEY(value_patterns, property_pattern, properties)`
+  - `FOREACH_DEVICE_PROPERTY` (function, line 520) `FOREACH_DEVICE_PROPERTY(device, property, value)`
+  - `match_tag` (function, line 540) `static bool match_tag(sd_device_enumerator *enumerator, sd_device *device)`
+  - `match_sysname` (function, line 553) `static bool match_sysname(sd_device_enumerator *enumerator, const char *sysname)`
+  - `match_initialized` (function, line 560) `static int match_initialized(sd_device_enumerator *enumerator, sd_device *device)`
+  - `match_subsystem` (function, line 592) `static bool match_subsystem(sd_device_enumerator *enumerator, const char *subsystem)`
+  - `test_matches` (function, line 601) `static int test_matches(
+                sd_device_enumerator *enumerator,
+                sd_dev...`
+  - `enumerator_add_parent_devices` (function, line 661) `static int enumerator_add_parent_devices(
+                sd_device_enumerator *enumerator,
+     ...`
+  - `device_enumerator_add_parent_devices` (function, line 690) `int device_enumerator_add_parent_devices(sd_device_enumerator *enumerator, sd_device *device)`
+  - `relevant_sysfs_subdir` (function, line 694) `static bool relevant_sysfs_subdir(const struct dirent *de)`
+  - `enumerator_scan_dir_and_add_devices` (function, line 705) `static int enumerator_scan_dir_and_add_devices(
+                sd_device_enumerator *enumerator,...`
+  - `FOREACH_DIRENT_ALL` (function, line 735) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `enumerator_scan_dir` (function, line 778) `static int enumerator_scan_dir(
+                sd_device_enumerator *enumerator,
+               ...`
+  - `FOREACH_DIRENT_ALL` (function, line 798) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `enumerator_scan_devices_tag` (function, line 815) `static int enumerator_scan_devices_tag(sd_device_enumerator *enumerator, const char *tag)`
+  - `FOREACH_DIRENT_ALL` (function, line 835) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `enumerator_scan_devices_tags` (function, line 868) `static int enumerator_scan_devices_tags(sd_device_enumerator *enumerator)`
+  - `SET_FOREACH` (function, line 874) `SET_FOREACH(tag, enumerator->match_tag)`
+  - `parent_add_child` (function, line 885) `static int parent_add_child(sd_device_enumerator *enumerator, const char *path, MatchFlag flags)`
+  - `parent_crawl_children` (function, line 903) `static int parent_crawl_children(sd_device_enumerator *enumerator, const char *path, Set **stack)`
+  - `FOREACH_DIRENT_ALL` (function, line 919) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `enumerator_scan_devices_children` (function, line 949) `static int enumerator_scan_devices_children(sd_device_enumerator *enumerator)`
+  - `SET_FOREACH` (function, line 956) `SET_FOREACH(path, enumerator->match_parent)`
+  - `enumerator_scan_devices_all` (function, line 979) `static int enumerator_scan_devices_all(sd_device_enumerator *enumerator)`
+  - `device_enumerator_scan_devices` (function, line 993) `int device_enumerator_scan_devices(sd_device_enumerator *enumerator)`
+  - `sd_device_enumerator_get_device_first` (function, line 1024) `_public_ sd_device* sd_device_enumerator_get_device_first(sd_device_enumerator *enumerator)`
+  - `sd_device_enumerator_get_device_next` (function, line 1041) `_public_ sd_device* sd_device_enumerator_get_device_next(sd_device_enumerator *enumerator)`
+  - `device_enumerator_scan_subsystems` (function, line 1053) `int device_enumerator_scan_subsystems(sd_device_enumerator *enumerator)`
+  - `sd_device_enumerator_get_subsystem_first` (function, line 1091) `_public_ sd_device* sd_device_enumerator_get_subsystem_first(sd_device_enumerator *enumerator)`
+  - `sd_device_enumerator_get_subsystem_next` (function, line 1108) `_public_ sd_device* sd_device_enumerator_get_subsystem_next(sd_device_enumerator *enumerator)`
+  - `device_enumerator_scan_devices_and_subsystems` (function, line 1120) `int device_enumerator_scan_devices_and_subsystems(sd_device_enumerator *enumerator)`
+  - `device_enumerator_get_first` (function, line 1164) `sd_device* device_enumerator_get_first(sd_device_enumerator *enumerator)`
+  - `device_enumerator_get_next` (function, line 1181) `sd_device* device_enumerator_get_next(sd_device_enumerator *enumerator)`
+  - `device_enumerator_get_devices` (function, line 1192) `sd_device** device_enumerator_get_devices(sd_device_enumerator *enumerator, size_t *ret_n_devices)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/dirent-util.h`, `src/basic/fd-util.h`, `src/basic/log.h`, `src/basic/path-util.h`, `src/basic/set.h`, `src/basic/sort-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/libsystemd/sd-device/device-enumerator-private.h`, `src/libsystemd/sd-device/device-filter.h`, `src/libsystemd/sd-device/device-util.h`, `src/systemd/sd-device.h`
+
+## src/libsystemd/sd-device/device-filter.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `update_match_strv` (function, line 12) `int update_match_strv(Hashmap **match_strv, const char *key, const char *value, bool clear_on_null)`
+  - `device_match_sysattr_value` (function, line 70) `static bool device_match_sysattr_value(sd_device *device, const char *sysattr, char * const *patt...`
+  - `device_match_sysattr` (function, line 82) `bool device_match_sysattr(sd_device *device, Hashmap *match_sysattr, Hashmap *nomatch_sysattr)`
+  - `device_match_parent` (function, line 99) `bool device_match_parent(sd_device *device, Set *match_parent, Set *nomatch_parent)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/hashmap.h`, `src/basic/path-util.h`, `src/basic/set.h`, `src/basic/strv.h`, `src/libsystemd/sd-device/device-filter.h`, `src/systemd/sd-device.h`
+
+## src/libsystemd/sd-device/device-filter.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `update_match_strv` (function, line 6) `int update_match_strv(Hashmap **match_strv, const char *key, const char *value, bool clear_on_null);`
+  - `device_match_sysattr` (function, line 7) `bool device_match_sysattr(sd_device *device, Hashmap *match_sysattr, Hashmap *nomatch_sysattr);`
+  - `device_match_parent` (function, line 8) `bool device_match_parent(sd_device *device, Set *match_parent, Set *nomatch_parent);`
+- Depends on: `src/libsystemd/sd-common/sd-forward.h`
+- Imported by: `src/libsystemd/sd-device/device-enumerator.c`, `src/libsystemd/sd-device/device-filter.c`, `src/libsystemd/sd-device/device-monitor.c`
+
+## src/libsystemd/sd-device/device-internal.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `sd_device` (struct, line 11)
+  - `device_add_property_internal` (function, line 107) `static inline int device_add_property_internal(sd_device *device, const char *key, const char *va...`
+  - `device_new_aux` (function, line 105) `int device_new_aux(sd_device **ret);`
+  - `device_add_property_aux` (function, line 106) `int device_add_property_aux(sd_device *device, const char *key, const char *value, bool db);`
+  - `device_set_syspath` (function, line 111) `int device_set_syspath(sd_device *device, const char *_syspath, bool verify);`
+  - `device_set_ifindex` (function, line 112) `int device_set_ifindex(sd_device *device, const char *name);`
+  - `device_set_devuid` (function, line 113) `int device_set_devuid(sd_device *device, const char *uid);`
+  - `device_set_devgid` (function, line 114) `int device_set_devgid(sd_device *device, const char *gid);`
+  - `device_set_devmode` (function, line 115) `int device_set_devmode(sd_device *device, const char *devmode);`
+  - `device_set_devname` (function, line 116) `int device_set_devname(sd_device *device, const char *devname);`
+  - `device_set_devtype` (function, line 117) `int device_set_devtype(sd_device *device, const char *devtype);`
+  - `device_set_devnum` (function, line 118) `int device_set_devnum(sd_device *device, const char *major, const char *minor);`
+  - `device_set_subsystem` (function, line 119) `int device_set_subsystem(sd_device *device, const char *subsystem);`
+  - `device_set_diskseq` (function, line 120) `int device_set_diskseq(sd_device *device, const char *str);`
+  - `device_set_drivers_subsystem` (function, line 121) `int device_set_drivers_subsystem(sd_device *device);`
+  - `device_set_driver` (function, line 122) `int device_set_driver(sd_device *device, const char *driver);`
+  - `device_set_usec_initialized` (function, line 123) `int device_set_usec_initialized(sd_device *device, usec_t when);`
+  - `LATEST_UDEV_DATABASE_VERSION` (macro, line 9) `#define LATEST_UDEV_DATABASE_VERSION`
+- Depends on: `src/basic/iterator.h`, `src/libsystemd/sd-common/sd-forward.h`, `src/systemd/sd-device.h`
+- Imported by: `src/fuzz/fuzz-udev-database.c`, `src/libsystemd/sd-device/device-private.c`, `src/libsystemd/sd-device/sd-device.c`, `src/libsystemd/sd-device/test-sd-device.c`, `src/udev/udev-event.c`
+
+## src/libsystemd/sd-device/device-monitor-private.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `MonitorNetlinkGroup` (enum, line 6)
+  - `device_monitor_new_full` (function, line 14) `int device_monitor_new_full(sd_device_monitor **ret, MonitorNetlinkGroup group, int fd);`
+  - `device_monitor_get_address` (function, line 15) `int device_monitor_get_address(sd_device_monitor *m, union sockaddr_union *ret);`
+  - `device_monitor_allow_unicast_sender` (function, line 16) `int device_monitor_allow_unicast_sender(sd_device_monitor *m, sd_device_monitor *sender);`
+  - `device_monitor_send` (function, line 17) `int device_monitor_send(sd_device_monitor *m, const union sockaddr_union *destination, sd_device *device);`
+- Depends on: `src/libsystemd/sd-common/sd-forward.h`
+- Imported by: `src/libsystemd/sd-device/device-monitor.c`, `src/libsystemd/sd-device/test-sd-device-monitor.c`, `src/libudev/libudev-monitor.c`, `src/udev/udev-error.c`, `src/udev/udev-manager.c`, `src/udev/udev-worker.c`, `src/udev/udevadm-monitor.c`, `src/udev/udevadm-wait.c`
+
+## src/libsystemd/sd-device/device-monitor.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `sd_device_monitor` (struct, line 42)
+  - `monitor_netlink_header` (struct, line 72)
+  - `prefix` (type_alias, line 71) `typedef struct monitor_netlink_header { /* "libudev" prefix to distinguish libudev and kernel messages */ char prefix[8];`
+  - `monitor_set_nl_address` (function, line 91) `static int monitor_set_nl_address(sd_device_monitor *m)`
+  - `device_monitor_get_address` (function, line 107) `int device_monitor_get_address(sd_device_monitor *m, union sockaddr_union *ret)`
+  - `device_monitor_allow_unicast_sender` (function, line 115) `int device_monitor_allow_unicast_sender(sd_device_monitor *m, sd_device_monitor *sender)`
+  - `sd_device_monitor_set_receive_buffer_size` (function, line 122) `_public_ int sd_device_monitor_set_receive_buffer_size(sd_device_monitor *m, size_t size)`
+  - `sd_device_monitor_get_fd` (function, line 128) `_public_ int sd_device_monitor_get_fd(sd_device_monitor *m)`
+  - `sd_device_monitor_get_events` (function, line 134) `_public_ int sd_device_monitor_get_events(sd_device_monitor *m)`
+  - `sd_device_monitor_get_timeout` (function, line 141) `_public_ int sd_device_monitor_get_timeout(sd_device_monitor *m, uint64_t *ret)`
+  - `device_monitor_new_full` (function, line 150) `int device_monitor_new_full(sd_device_monitor **ret, MonitorNetlinkGroup group, int fd)`
+  - `sd_device_monitor_new` (function, line 265) `_public_ int sd_device_monitor_new(sd_device_monitor **ret)`
+  - `sd_device_monitor_is_running` (function, line 269) `_public_ int sd_device_monitor_is_running(sd_device_monitor *m)`
+  - `device_monitor_update_multicast_groups` (function, line 276) `static int device_monitor_update_multicast_groups(sd_device_monitor *m, bool add)`
+  - `sd_device_monitor_stop` (function, line 296) `_public_ int sd_device_monitor_stop(sd_device_monitor *m)`
+  - `device_monitor_event_handler` (function, line 322) `static int device_monitor_event_handler(sd_event_source *s, int fd, uint32_t revents, void *userd...`
+  - `sd_device_monitor_start` (function, line 339) `_public_ int sd_device_monitor_start(sd_device_monitor *m, sd_device_monitor_handler_t callback, ...`
+  - `sd_device_monitor_detach_event` (function, line 389) `_public_ int sd_device_monitor_detach_event(sd_device_monitor *m)`
+  - `sd_device_monitor_attach_event` (function, line 398) `_public_ int sd_device_monitor_attach_event(sd_device_monitor *m, sd_event *event)`
+  - `sd_device_monitor_get_event` (function, line 415) `_public_ sd_event* sd_device_monitor_get_event(sd_device_monitor *m)`
+  - `sd_device_monitor_get_event_source` (function, line 421) `_public_ sd_event_source* sd_device_monitor_get_event_source(sd_device_monitor *m)`
+  - `sd_device_monitor_set_description` (function, line 427) `_public_ int sd_device_monitor_set_description(sd_device_monitor *m, const char *description)`
+  - `sd_device_monitor_get_description` (function, line 442) `_public_ int sd_device_monitor_get_description(sd_device_monitor *m, const char **ret)`
+  - `device_monitor_free` (function, line 450) `static sd_device_monitor* device_monitor_free(sd_device_monitor *m)`
+  - `check_subsystem_filter` (function, line 471) `static int check_subsystem_filter(sd_device_monitor *m, sd_device *device)`
+  - `HASHMAP_FOREACH_KEY` (function, line 481) `HASHMAP_FOREACH_KEY(d, s, m->subsystem_filter)`
+  - `check_tag_filter` (function, line 490) `static bool check_tag_filter(sd_device_monitor *m, sd_device *device)`
+  - `passes_filter` (function, line 506) `static int passes_filter(sd_device_monitor *m, sd_device *device)`
+  - `check_sender_uid` (function, line 525) `static bool check_sender_uid(sd_device_monitor *m, uid_t uid)`
+  - `sd_device_monitor_receive` (function, line 553) `_public_ int sd_device_monitor_receive(sd_device_monitor *m, sd_device **ret)`
+  - `string_hash32` (function, line 685) `static uint32_t string_hash32(const char *str)`
+  - `string_bloom64` (function, line 690) `static uint64_t string_bloom64(const char *str)`
+  - `device_monitor_send` (function, line 701) `int device_monitor_send(
+                sd_device_monitor *m,
+                const union sockad...`
+  - `bpf_stmt` (function, line 784) `static void bpf_stmt(struct sock_filter *ins, unsigned *i,
+                     unsigned short co...`
+  - `bpf_jmp` (function, line 792) `static void bpf_jmp(struct sock_filter *ins, unsigned *i,
+                    unsigned short code...`
+  - `sd_device_monitor_filter_update` (function, line 803) `_public_ int sd_device_monitor_filter_update(sd_device_monitor *m)`
+  - `SET_FOREACH` (function, line 832) `SET_FOREACH(tag, m->tag_filter)`
+  - `HASHMAP_FOREACH_KEY` (function, line 859) `HASHMAP_FOREACH_KEY(devtype, subsystem, m->subsystem_filter)`
+  - `sd_device_monitor_filter_add_match_subsystem_devtype` (function, line 903) `_public_ int sd_device_monitor_filter_add_match_subsystem_devtype(sd_device_monitor *m, const cha...`
+  - `sd_device_monitor_filter_add_match_tag` (function, line 919) `_public_ int sd_device_monitor_filter_add_match_tag(sd_device_monitor *m, const char *tag)`
+  - `sd_device_monitor_filter_add_match_sysattr` (function, line 933) `_public_ int sd_device_monitor_filter_add_match_sysattr(sd_device_monitor *m, const char *sysattr...`
+  - `sd_device_monitor_filter_add_match_parent` (function, line 948) `_public_ int sd_device_monitor_filter_add_match_parent(sd_device_monitor *m, sd_device *device, i...`
+  - `sd_device_monitor_filter_remove` (function, line 969) `_public_ int sd_device_monitor_filter_remove(sd_device_monitor *m)`
+  - `log_monitor` (macro, line 33) `#define log_monitor(m, format, ...)`
+  - `log_monitor_errno` (macro, line 35) `#define log_monitor_errno(m, r, format, ...)`
+  - `log_device_monitor` (macro, line 37) `#define log_device_monitor(d, m, format, ...)`
+  - `log_device_monitor_errno` (macro, line 39) `#define log_device_monitor_errno(d, m, r, format, ...)`
+  - `UDEV_MONITOR_MAGIC` (macro, line 70) `#define UDEV_MONITOR_MAGIC`
+- Depends on: `src/basic/MurmurHash2.h`, `src/basic/alloc-util.h`, `src/basic/errno-util.h`, `src/basic/fd-util.h`, `src/basic/format-util.h`, `src/basic/hashmap.h`, `src/basic/io-util.h`, `src/basic/iovec-util.h`, `src/basic/log-context.h`, `src/basic/log.h`, `src/basic/mountpoint-util.h`, `src/basic/set.h`, `src/basic/socket-util.h`, `src/basic/stat-util.h`, `src/basic/string-util.h`, `src/basic/uid-range.h`, `src/include/uapi/linux/filter.h`, `src/include/uapi/linux/hdlc/ioctl.h`, `src/include/uapi/linux/netlink.h`, `src/include/uapi/linux/sockios.h`, `src/libsystemd/sd-device/device-filter.h`, `src/libsystemd/sd-device/device-monitor-private.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/systemd/sd-device.h`, `src/systemd/sd-event.h`
+
+## src/libsystemd/sd-device/device-private.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `device_add_property` (function, line 32) `int device_add_property(sd_device *device, const char *key, const char *value)`
+  - `device_add_propertyf` (function, line 51) `int device_add_propertyf(sd_device *device, const char *key, const char *format, ...)`
+  - `device_set_devlink_priority` (function, line 72) `void device_set_devlink_priority(sd_device *device, int priority)`
+  - `device_set_is_initialized` (function, line 78) `void device_set_is_initialized(sd_device *device)`
+  - `device_ensure_usec_initialized` (function, line 84) `int device_ensure_usec_initialized(sd_device *device, sd_device *device_old)`
+  - `device_get_properties_generation` (function, line 97) `uint64_t device_get_properties_generation(sd_device *device)`
+  - `device_get_tags_generation` (function, line 103) `uint64_t device_get_tags_generation(sd_device *device)`
+  - `device_get_devlinks_generation` (function, line 109) `uint64_t device_get_devlinks_generation(sd_device *device)`
+  - `device_get_devnode_mode` (function, line 115) `int device_get_devnode_mode(sd_device *device, mode_t *ret)`
+  - `device_get_devnode_uid` (function, line 137) `int device_get_devnode_uid(sd_device *device, uid_t *ret)`
+  - `device_set_devuid` (function, line 159) `int device_set_devuid(sd_device *device, const char *uid)`
+  - `device_get_devnode_gid` (function, line 179) `int device_get_devnode_gid(sd_device *device, gid_t *ret)`
+  - `device_set_devgid` (function, line 201) `int device_set_devgid(sd_device *device, const char *gid)`
+  - `device_set_action` (function, line 221) `int device_set_action(sd_device *device, sd_device_action_t a)`
+  - `device_set_action_from_string` (function, line 236) `static int device_set_action_from_string(sd_device *device, const char *action)`
+  - `device_set_seqnum` (function, line 249) `static int device_set_seqnum(sd_device *device, const char *str)`
+  - `device_amend` (function, line 271) `static int device_amend(sd_device *device, const char *key, const char *value)`
+  - `device_append` (function, line 387) `static int device_append(
+                sd_device *device,
+                char *key,
+         ...`
+  - `device_seal` (function, line 430) `void device_seal(sd_device *device)`
+  - `device_verify` (function, line 436) `static int device_verify(sd_device *device)`
+  - `device_new_from_strv` (function, line 460) `int device_new_from_strv(sd_device **ret, char **strv)`
+  - `STRV_FOREACH` (function, line 472) `STRV_FOREACH(key, strv)`
+  - `device_new_from_nulstr` (function, line 493) `int device_new_from_nulstr(sd_device **ret, char *nulstr, size_t len)`
+  - `device_update_properties_bufs` (function, line 542) `static int device_update_properties_bufs(sd_device *device)`
+  - `FOREACH_DEVICE_PROPERTY` (function, line 560) `FOREACH_DEVICE_PROPERTY(device, prop, val)`
+  - `device_get_properties_nulstr` (function, line 592) `int device_get_properties_nulstr(sd_device *device, const char **ret_nulstr, size_t *ret_len)`
+  - `device_get_properties_strv` (function, line 609) `int device_get_properties_strv(sd_device *device, char ***ret)`
+  - `device_get_devlink_priority` (function, line 624) `int device_get_devlink_priority(sd_device *device, int *ret)`
+  - `device_clone_with_db` (function, line 639) `int device_clone_with_db(sd_device *device, sd_device **ret)`
+  - `device_copy_all_tags` (function, line 696) `int device_copy_all_tags(sd_device *dest, sd_device *src)`
+  - `FOREACH_DEVICE_TAG` (function, line 704) `FOREACH_DEVICE_TAG(src, tag)`
+  - `device_cleanup_tags` (function, line 713) `int device_cleanup_tags(sd_device *device, sd_device *original)`
+  - `device_cleanup_devlinks` (function, line 732) `void device_cleanup_devlinks(sd_device *device)`
+  - `device_remove_tag` (function, line 740) `void device_remove_tag(sd_device *device, const char *tag)`
+  - `device_tag` (function, line 749) `static int device_tag(sd_device *device, const char *tag, bool add)`
+  - `device_tag_index` (function, line 772) `int device_tag_index(sd_device *device, bool add)`
+  - `device_has_info` (function, line 781) `static bool device_has_info(sd_device *device)`
+  - `device_should_have_db` (function, line 802) `bool device_should_have_db(sd_device *device)`
+  - `device_set_db_persist` (function, line 817) `void device_set_db_persist(sd_device *device)`
+  - `device_get_db_path` (function, line 823) `static int device_get_db_path(sd_device *device, char **ret)`
+  - `device_has_db` (function, line 843) `int device_has_db(sd_device *device)`
+  - `device_update_db` (function, line 856) `int device_update_db(sd_device *device)`
+  - `device_delete_db` (function, line 938) `int device_delete_db(sd_device *device)`
+  - `device_read_db_internal` (function, line 954) `int device_read_db_internal(sd_device *device, bool force)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/errno-util.h`, `src/basic/extract-word.h`, `src/basic/fd-util.h`, `src/basic/fileio.h`, `src/basic/fs-util.h`, `src/basic/hashmap.h`, `src/basic/mkdir.h`, `src/basic/nulstr-util.h`, `src/basic/parse-util.h`, `src/basic/path-util.h`, `src/basic/set.h`, `src/basic/string-table.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/strxcpyx.h`, `src/basic/time-util.h`, `src/basic/tmpfile-util.h`, `src/basic/user-util.h`, `src/libsystemd/sd-device/device-internal.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/systemd/sd-device.h`
+
+## src/libsystemd/sd-device/device-private.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `device_get_sysattr_unsigned` (function, line 21) `static inline int device_get_sysattr_unsigned(sd_device *device, const char *sysattr, unsigned *r...`
+  - `device_read_db` (function, line 69) `static inline int device_read_db(sd_device *device)`
+  - `device_new_from_mode_and_devnum` (function, line 8) `int device_new_from_mode_and_devnum(sd_device **ret, mode_t mode, dev_t devnum);`
+  - `device_new_from_nulstr` (function, line 9) `int device_new_from_nulstr(sd_device **ret, char *nulstr, size_t len);`
+  - `device_new_from_strv` (function, line 10) `int device_new_from_strv(sd_device **ret, char **strv);`
+  - `device_opendir` (function, line 12) `int device_opendir(sd_device *device, const char *subdir, DIR **ret);`
+  - `device_get_sysnum_unsigned` (function, line 14) `int device_get_sysnum_unsigned(sd_device *device, unsigned *ret);`
+  - `device_get_property_bool` (function, line 15) `int device_get_property_bool(sd_device *device, const char *key);`
+  - `device_get_property_int` (function, line 16) `int device_get_property_int(sd_device *device, const char *key, int *ret);`
+  - `device_get_property_uint` (function, line 17) `int device_get_property_uint(sd_device *device, const char *key, unsigned *ret);`
+  - `device_get_ifname` (function, line 18) `int device_get_ifname(sd_device *device, const char **ret);`
+  - `device_get_sysattr_int` (function, line 19) `int device_get_sysattr_int(sd_device *device, const char *sysattr, int *ret_value);`
+  - `device_get_sysattr_unsigned_full` (function, line 20) `int device_get_sysattr_unsigned_full(sd_device *device, const char *sysattr, unsigned base, unsigned *ret_value);`
+  - `device_get_sysattr_u32` (function, line 24) `int device_get_sysattr_u32(sd_device *device, const char *sysattr, uint32_t *ret_value);`
+  - `device_get_sysattr_u64` (function, line 25) `int device_get_sysattr_u64(sd_device *device, const char *sysattr, uint64_t *ret_value);`
+  - `device_get_sysattr_bool` (function, line 26) `int device_get_sysattr_bool(sd_device *device, const char *sysattr);`
+  - `device_get_devlink_priority` (function, line 27) `int device_get_devlink_priority(sd_device *device, int *ret);`
+  - `device_get_devnode_mode` (function, line 28) `int device_get_devnode_mode(sd_device *device, mode_t *ret);`
+  - `device_get_devnode_uid` (function, line 29) `int device_get_devnode_uid(sd_device *device, uid_t *ret);`
+  - `device_get_devnode_gid` (function, line 30) `int device_get_devnode_gid(sd_device *device, gid_t *ret);`
+  - `device_chase` (function, line 32) `int device_chase(sd_device *device, const char *path, ChaseFlags flags, char **ret_resolved, int *ret_fd);`
+  - `device_clear_sysattr_cache` (function, line 33) `void device_clear_sysattr_cache(sd_device *device);`
+  - `device_cache_sysattr_value` (function, line 34) `int device_cache_sysattr_value(sd_device *device, char *key, char *value, int error);`
+  - `device_seal` (function, line 36) `void device_seal(sd_device *device);`
+  - `device_set_is_initialized` (function, line 37) `void device_set_is_initialized(sd_device *device);`
+  - `device_set_db_persist` (function, line 38) `void device_set_db_persist(sd_device *device);`
+  - `device_set_devlink_priority` (function, line 39) `void device_set_devlink_priority(sd_device *device, int priority);`
+  - `device_ensure_usec_initialized` (function, line 40) `int device_ensure_usec_initialized(sd_device *device, sd_device *device_old);`
+  - `device_add_devlink` (function, line 41) `int device_add_devlink(sd_device *device, const char *devlink);`
+  - `device_remove_devlink` (function, line 42) `int device_remove_devlink(sd_device *device, const char *devlink);`
+  - `device_has_devlink` (function, line 43) `bool device_has_devlink(sd_device *device, const char *devlink);`
+  - `device_add_property` (function, line 44) `int device_add_property(sd_device *device, const char *key, const char *value);`
+  - `device_add_propertyf` (function, line 45) `int device_add_propertyf(sd_device *device, const char *key, const char *format, ...) _printf_(3, 4);`
+  - `device_add_tag` (function, line 46) `int device_add_tag(sd_device *device, const char *tag, bool both);`
+  - `device_remove_tag` (function, line 47) `void device_remove_tag(sd_device *device, const char *tag);`
+  - `device_copy_all_tags` (function, line 48) `int device_copy_all_tags(sd_device *dest, sd_device *src);`
+  - `device_cleanup_tags` (function, line 49) `int device_cleanup_tags(sd_device *device, sd_device *original);`
+  - `device_cleanup_devlinks` (function, line 50) `void device_cleanup_devlinks(sd_device *device);`
+  - `device_get_properties_generation` (function, line 52) `uint64_t device_get_properties_generation(sd_device *device);`
+  - `device_get_tags_generation` (function, line 53) `uint64_t device_get_tags_generation(sd_device *device);`
+  - `device_get_devlinks_generation` (function, line 54) `uint64_t device_get_devlinks_generation(sd_device *device);`
+  - `device_properties_prepare` (function, line 56) `int device_properties_prepare(sd_device *device);`
+  - `device_get_properties_nulstr` (function, line 57) `int device_get_properties_nulstr(sd_device *device, const char **ret_nulstr, size_t *ret_len);`
+  - `device_get_properties_strv` (function, line 58) `int device_get_properties_strv(sd_device *device, char ***ret);`
+  - `device_clone_with_db` (function, line 60) `int device_clone_with_db(sd_device *device, sd_device **ret);`
+  - `device_tag_index` (function, line 62) `int device_tag_index(sd_device *device, bool add);`
+  - `device_should_have_db` (function, line 63) `bool device_should_have_db(sd_device *device);`
+  - `device_has_db` (function, line 64) `int device_has_db(sd_device *device);`
+  - `device_update_db` (function, line 65) `int device_update_db(sd_device *device);`
+  - `device_delete_db` (function, line 66) `int device_delete_db(sd_device *device);`
+  - `device_read_db_internal_filename` (function, line 67) `int device_read_db_internal_filename(sd_device *device, const char *filename);`
+  - `device_read_db_internal` (function, line 68) `int device_read_db_internal(sd_device *device, bool force);`
+  - `device_read_uevent_file` (function, line 73) `int device_read_uevent_file(sd_device *device);`
+  - `device_set_action` (function, line 75) `int device_set_action(sd_device *device, sd_device_action_t a);`
+- Depends on: `src/libsystemd/sd-common/sd-forward.h`, `src/systemd/sd-device.h`
+- Imported by: `src/backlight/backlight.c`, `src/core/device.c`, `src/fuzz/fuzz-udev-database.c`, `src/hostname/hostnamed.c`, `src/libsystemd/sd-device/device-monitor.c`, `src/libsystemd/sd-device/device-private.c`, `src/libsystemd/sd-device/device-util.c`, `src/libsystemd/sd-device/sd-device.c`, `src/libsystemd/sd-device/test-sd-device-monitor.c`, `src/libsystemd/sd-device/test-sd-device.c`, `src/libudev/libudev-device.c`, `src/network/networkd-dhcp4.c`, `src/network/networkd-manager.c`, `src/network/networkd-setlink.c`, `src/network/networkd-wiphy.c`, `src/nspawn/nspawn-network.c`, `src/shared/battery-util.c`, `src/shared/blockdev-list.c`, `src/shared/blockdev-util.c`, `src/shared/dissect-image.c`, `src/shared/netif-naming-scheme.c`, `src/shared/reread-partition-table.c`, `src/shared/tpm2-util.c`, `src/shared/udev-util.c`, `src/test/test-tables.c`, `src/udev/fido_id/fido_id.c`, `src/udev/net/link-config.c`, `src/udev/test-udev-rule-runner.c`, `src/udev/udev-builtin-net_driver.c`, `src/udev/udev-builtin-net_id.c`, `src/udev/udev-builtin-net_setup_link.c`, `src/udev/udev-builtin-path_id.c`, `src/udev/udev-builtin.c`, `src/udev/udev-dump.c`, `src/udev/udev-error.c`, `src/udev/udev-event.c`, `src/udev/udev-manager.c`, `src/udev/udev-node.c`, `src/udev/udev-rules.c`, `src/udev/udev-spawn.c`, `src/udev/udev-trace.h`, `src/udev/udev-worker.c`, `src/udev/udevadm-info.c`, `src/udev/udevadm-monitor.c`, `src/udev/udevadm-test-builtin.c`, `src/udev/udevadm-test.c`, `src/udev/udevadm-trigger.c`, `src/udev/udevadm-util.c`
+
+## src/libsystemd/sd-device/device-util.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `devname_from_devnum` (function, line 10) `int devname_from_devnum(mode_t mode, dev_t devnum, char **ret)`
+  - `devname_from_stat_rdev` (function, line 31) `int devname_from_stat_rdev(const struct stat *st, char **ret)`
+  - `device_open_from_devnum` (function, line 36) `int device_open_from_devnum(mode_t mode, dev_t devnum, int flags, char **ret_devname)`
+  - `add_string_field` (function, line 64) `static int add_string_field(
+                sd_device *device,
+                const char *field...`
+  - `device_make_log_fields` (function, line 87) `char** device_make_log_fields(sd_device *device)`
+  - `device_in_subsystem_strv` (function, line 139) `int device_in_subsystem_strv(sd_device *device, char * const *subsystems)`
+  - `device_is_devtype` (function, line 153) `int device_is_devtype(sd_device *device, const char *devtype)`
+  - `device_is_subsystem_devtype` (function, line 167) `int device_is_subsystem_devtype(sd_device *device, const char *subsystem, const char *devtype)`
+  - `device_sysname_startswith_strv` (function, line 182) `int device_sysname_startswith_strv(sd_device *device, char * const *prefixes, const char **ret_su...`
+  - `device_get_seat` (function, line 198) `int device_get_seat(sd_device *device, const char **ret)`
+  - `device_property_can_set` (function, line 213) `bool device_property_can_set(const char *property)`
+- Depends on: `src/basic/devnum-util.h`, `src/basic/fd-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`
+
+## src/libsystemd/sd-device/device-util.h
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: h
+- Symbols:
+  - `devname_from_devnum` (function, line 92) `int devname_from_devnum(mode_t mode, dev_t devnum, char **ret);`
+  - `devname_from_stat_rdev` (function, line 93) `int devname_from_stat_rdev(const struct stat *st, char **ret);`
+  - `device_open_from_devnum` (function, line 94) `int device_open_from_devnum(mode_t mode, dev_t devnum, int flags, char **ret_devname);`
+  - `device_make_log_fields` (function, line 96) `char** device_make_log_fields(sd_device *device);`
+  - `device_in_subsystem_strv` (function, line 98) `int device_in_subsystem_strv(sd_device *device, char * const *subsystems);`
+  - `device_is_subsystem_devtype` (function, line 104) `int device_is_subsystem_devtype(sd_device *device, const char *subsystem, const char *devtype);`
+  - `device_get_seat` (function, line 106) `int device_get_seat(sd_device *device, const char **ret);`
+  - `device_sysname_startswith_strv` (function, line 108) `int device_sysname_startswith_strv(sd_device *device, char * const *prefixes, const char **ret_suffix);`
+  - `device_unref_and_replace` (macro, line 9) `#define device_unref_and_replace(a, b)`
+  - `FOREACH_DEVICE_PROPERTY` (macro, line 12) `#define FOREACH_DEVICE_PROPERTY(device, key, value)`
+  - `FOREACH_DEVICE_TAG` (macro, line 17) `#define FOREACH_DEVICE_TAG(device, tag)`
+  - `FOREACH_DEVICE_CURRENT_TAG` (macro, line 22) `#define FOREACH_DEVICE_CURRENT_TAG(device, tag)`
+  - `FOREACH_DEVICE_SYSATTR` (macro, line 27) `#define FOREACH_DEVICE_SYSATTR(device, attr)`
+  - `FOREACH_DEVICE_DEVLINK` (macro, line 32) `#define FOREACH_DEVICE_DEVLINK(device, devlink)`
+  - `_FOREACH_DEVICE_CHILD` (macro, line 37) `#define _FOREACH_DEVICE_CHILD(device, child, suffix_ptr)`
+  - `FOREACH_DEVICE_CHILD` (macro, line 42) `#define FOREACH_DEVICE_CHILD(device, child)`
+  - `FOREACH_DEVICE_CHILD_WITH_SUFFIX` (macro, line 45) `#define FOREACH_DEVICE_CHILD_WITH_SUFFIX(device, child, suffix)`
+  - `FOREACH_DEVICE` (macro, line 48) `#define FOREACH_DEVICE(enumerator, device)`
+  - `FOREACH_SUBSYSTEM` (macro, line 53) `#define FOREACH_SUBSYSTEM(enumerator, device)`
+  - `log_device_full_errno_zerook` (macro, line 58) `#define log_device_full_errno_zerook(device, level, error, ...)`
+  - `log_device_full_errno` (macro, line 71) `#define log_device_full_errno(device, level, error, ...)`
+  - `log_device_full` (macro, line 78) `#define log_device_full(device, level, ...)`
+  - `log_device_debug` (macro, line 80) `#define log_device_debug(device, ...)`
+  - `log_device_info` (macro, line 81) `#define log_device_info(device, ...)`
+  - `log_device_notice` (macro, line 82) `#define log_device_notice(device, ...)`
+  - `log_device_warning` (macro, line 83) `#define log_device_warning(device, ...)`
+  - `log_device_error` (macro, line 84) `#define log_device_error(device, ...)`
+  - `log_device_debug_errno` (macro, line 86) `#define log_device_debug_errno(device, error, ...)`
+  - `log_device_info_errno` (macro, line 87) `#define log_device_info_errno(device, error, ...)`
+  - `log_device_notice_errno` (macro, line 88) `#define log_device_notice_errno(device, error, ...)`
+  - `log_device_warning_errno` (macro, line 89) `#define log_device_warning_errno(device, error, ...)`
+  - `log_device_error_errno` (macro, line 90) `#define log_device_error_errno(device, error, ...)`
+  - `device_in_subsystem` (macro, line 99) `#define device_in_subsystem(device, ...)`
+  - `device_sysname_startswith` (macro, line 109) `#define device_sysname_startswith(device, ...)`
+- Depends on: `src/basic/log.h`, `src/libsystemd/sd-common/sd-forward.h`, `src/systemd/sd-device.h`
+- Imported by: `src/analyze/analyze-chid.c`, `src/backlight/backlight.c`, `src/core/device.c`, `src/core/swap.c`, `src/dissect/dissect.c`, `src/factory-reset/factory-reset-tool.c`, `src/fsck/fsck.c`, `src/gpt-auto-generator/gpt-auto-generator.c`, `src/growfs/growfs.c`, `src/home/homed-home.c`, `src/home/homed-manager.c`, `src/home/homework-luks.c`, `src/journal/journald-kmsg.c`, `src/libsystemd-network/sd-dhcp-client.c`, `src/libsystemd-network/sd-dhcp6-client.c`, `src/libsystemd/sd-device/device-enumerator.c`, `src/libsystemd/sd-device/device-monitor.c`, `src/libsystemd/sd-device/device-private.c`, `src/libsystemd/sd-device/device-util.c`, `src/libsystemd/sd-device/sd-device.c`, `src/libsystemd/sd-device/test-device-util.c`, `src/libsystemd/sd-device/test-sd-device-monitor.c`, `src/libsystemd/sd-device/test-sd-device-thread.c`, `src/libsystemd/sd-device/test-sd-device.c`, `src/libudev/libudev-device.c`, `src/login/logind-brightness.c`, `src/login/logind-core.c`, `src/login/logind-dbus.c`, `src/login/logind-seat.c`, `src/login/logind-session-dbus.c`, `src/login/logind-session-device.c`, `src/login/logind-session.c`, `src/login/logind.c`, `src/login/sysfs-show.c`, `src/mount/mount-tool.c`, `src/network/networkctl-link-info.c`, `src/network/networkd-link.c`, `src/network/networkd-manager.c`, `src/network/networkd-sriov.c`, `src/network/networkd-wiphy.c`, `src/nspawn/nspawn-network.c`, `src/nspawn/nspawn-oci.c`, `src/repart/repart.c`, `src/rfkill/rfkill.c`, `src/shared/battery-util.c`, `src/shared/blockdev-list.c`, `src/shared/blockdev-util.c`, `src/shared/find-esp.c`, `src/shared/loop-util.c`, `src/shared/netif-sriov.c`, `src/shared/netif-util.c`, `src/shared/quota-util.c`, `src/shared/reread-partition-table.c`, `src/shared/tpm2-util.c`, `src/shared/udev-util.c`, `src/shutdown/detach-dm.c`, `src/shutdown/detach-loopback.c`, `src/shutdown/detach-md.c`, `src/sleep/battery-capacity.c`, `src/storagetm/storagetm.c`, `src/sysupdate/sysupdate-resource.c`, `src/test/test-blockdev-util.c`, `src/udev/fido_id/fido_id.c`, `src/udev/iocost/iocost.c`, `src/udev/net/link-config.c`, `src/udev/test-udev-rule-runner.c`, `src/udev/udev-builtin-blkid.c`, `src/udev/udev-builtin-btrfs.c`, `src/udev/udev-builtin-dissect_image.c`, `src/udev/udev-builtin-factory_reset.c`, `src/udev/udev-builtin-hwdb.c`, `src/udev/udev-builtin-input_id.c`, `src/udev/udev-builtin-keyboard.c`, `src/udev/udev-builtin-kmod.c`, `src/udev/udev-builtin-net_driver.c`, `src/udev/udev-builtin-net_id.c`, `src/udev/udev-builtin-net_setup_link.c`, `src/udev/udev-builtin-path_id.c`, `src/udev/udev-builtin-tpm2_id.c`, `src/udev/udev-builtin-uaccess.c`, `src/udev/udev-builtin-usb_id.c`, `src/udev/udev-builtin.c`, `src/udev/udev-dump.c`, `src/udev/udev-error.c`, `src/udev/udev-event.c`, `src/udev/udev-format.c`, `src/udev/udev-manager.c`, `src/udev/udev-node.c`, `src/udev/udev-rules.c`, `src/udev/udev-spawn.c`, `src/udev/udev-trace.h`, `src/udev/udev-watch.c`, `src/udev/udev-worker.c`, `src/udev/udevadm-info.c`, `src/udev/udevadm-lock.c`, `src/udev/udevadm-monitor.c`, `src/udev/udevadm-test-builtin.c`, `src/udev/udevadm-trigger.c`, `src/udev/udevadm-wait.c`, `src/validatefs/validatefs.c`
+
+## src/libsystemd/sd-device/sd-device.c
+- Layer: utility
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `SysAttrCacheEntry` (struct, line 2391)
+  - `device_new_aux` (function, line 35) `int device_new_aux(sd_device **ret)`
+  - `device_free` (function, line 56) `static sd_device* device_free(sd_device *device)`
+  - `property_is_valid` (function, line 85) `static bool property_is_valid(const char *key, const char *value)`
+  - `device_add_property_aux` (function, line 104) `int device_add_property_aux(sd_device *device, const char *key, const char *value, bool db)`
+  - `device_set_syspath` (function, line 159) `int device_set_syspath(sd_device *device, const char *_syspath, bool verify)`
+  - `device_new_from_syspath` (function, line 277) `static int device_new_from_syspath(sd_device **ret, const char *syspath, bool strict)`
+  - `sd_device_new_from_syspath` (function, line 299) `_public_ int sd_device_new_from_syspath(sd_device **ret, const char *syspath)`
+  - `device_new_from_mode_and_devnum` (function, line 303) `int device_new_from_mode_and_devnum(sd_device **ret, mode_t mode, dev_t devnum)`
+  - `sd_device_new_from_devnum` (function, line 347) `_public_ int sd_device_new_from_devnum(sd_device **ret, char type, dev_t devnum)`
+  - `device_new_from_main_ifname` (function, line 354) `static int device_new_from_main_ifname(sd_device **ret, const char *ifname)`
+  - `sd_device_new_from_ifname` (function, line 364) `_public_ int sd_device_new_from_ifname(sd_device **ret, const char *ifname)`
+  - `sd_device_new_from_ifindex` (function, line 384) `_public_ int sd_device_new_from_ifindex(sd_device **ret, int ifindex)`
+  - `device_new_from_path_join` (function, line 412) `static int device_new_from_path_join(
+                sd_device **device,
+                const c...`
+  - `sd_device_new_from_subsystem_sysname` (function, line 488) `_public_ int sd_device_new_from_subsystem_sysname(
+                sd_device **ret,
+             ...`
+  - `FOREACH_STRING` (function, line 511) `FOREACH_STRING(s, "/sys/bus/", "/sys/class/")`
+  - `sd_device_new_from_stat_rdev` (function, line 561) `_public_ int sd_device_new_from_stat_rdev(sd_device **ret, const struct stat *st)`
+  - `device_new_from_devname` (function, line 568) `static int device_new_from_devname(sd_device **ret, const char *devname, bool strict)`
+  - `sd_device_new_from_devname` (function, line 602) `_public_ int sd_device_new_from_devname(sd_device **ret, const char *devname)`
+  - `sd_device_new_from_path` (function, line 606) `_public_ int sd_device_new_from_path(sd_device **ret, const char *path)`
+  - `device_set_devtype` (function, line 616) `int device_set_devtype(sd_device *device, const char *devtype)`
+  - `device_set_ifindex` (function, line 634) `int device_set_ifindex(sd_device *device, const char *name)`
+  - `mangle_devname` (function, line 653) `static int mangle_devname(const char *p, char **ret)`
+  - `device_set_devname` (function, line 679) `int device_set_devname(sd_device *device, const char *devname)`
+  - `device_set_devmode` (function, line 697) `int device_set_devmode(sd_device *device, const char *_devmode)`
+  - `device_set_devnum` (function, line 720) `int device_set_devnum(sd_device *device, const char *major, const char *minor)`
+  - `device_set_diskseq` (function, line 758) `int device_set_diskseq(sd_device *device, const char *str)`
+  - `handle_uevent_line` (function, line 780) `static int handle_uevent_line(
+                sd_device *device,
+                const char *key...`
+  - `device_read_uevent_file` (function, line 821) `int device_read_uevent_file(sd_device *device)`
+  - `STRV_FOREACH` (function, line 846) `STRV_FOREACH(s, v)`
+  - `sd_device_get_ifindex` (function, line 883) `_public_ int sd_device_get_ifindex(sd_device *device, int *ifindex)`
+  - `device_get_ifname` (function, line 901) `int device_get_ifname(sd_device *device, const char **ret)`
+  - `sd_device_new_from_device_id` (function, line 916) `_public_ int sd_device_new_from_device_id(sd_device **ret, const char *id)`
+  - `sd_device_get_syspath` (function, line 973) `_public_ int sd_device_get_syspath(sd_device *device, const char **ret)`
+  - `device_enumerate_children_internal` (function, line 989) `static int device_enumerate_children_internal(sd_device *device, const char *subdir, Set **stack,...`
+  - `FOREACH_DIRENT_ALL` (function, line 1001) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `device_enumerate_children` (function, line 1046) `static int device_enumerate_children(sd_device *device)`
+  - `sd_device_get_child_first` (function, line 1077) `_public_ sd_device* sd_device_get_child_first(sd_device *device, const char **ret_suffix)`
+  - `sd_device_get_child_next` (function, line 1095) `_public_ sd_device* sd_device_get_child_next(sd_device *device, const char **ret_suffix)`
+  - `sd_device_new_child` (function, line 1104) `_public_ int sd_device_new_child(sd_device **ret, sd_device *device, const char *suffix)`
+  - `device_new_from_child` (function, line 1135) `static int device_new_from_child(sd_device **ret, sd_device *child)`
+  - `sd_device_get_parent` (function, line 1165) `_public_ int sd_device_get_parent(sd_device *device, sd_device **ret)`
+  - `device_set_subsystem` (function, line 1186) `int device_set_subsystem(sd_device *device, const char *subsystem)`
+  - `device_set_drivers_subsystem` (function, line 1206) `int device_set_drivers_subsystem(sd_device *device)`
+  - `sd_device_get_subsystem` (function, line 1241) `_public_ int sd_device_get_subsystem(sd_device *device, const char **ret)`
+  - `sd_device_get_driver_subsystem` (function, line 1283) `_public_ int sd_device_get_driver_subsystem(sd_device *device, const char **ret)`
+  - `sd_device_get_devtype` (function, line 1302) `_public_ int sd_device_get_devtype(sd_device *device, const char **ret)`
+  - `sd_device_get_parent_with_subsystem_devtype` (function, line 1320) `_public_ int sd_device_get_parent_with_subsystem_devtype(sd_device *device, const char *subsystem...`
+  - `sd_device_get_devnum` (function, line 1343) `_public_ int sd_device_get_devnum(sd_device *device, dev_t *devnum)`
+  - `device_set_driver` (function, line 1361) `int device_set_driver(sd_device *device, const char *driver)`
+  - `sd_device_get_driver` (function, line 1381) `_public_ int sd_device_get_driver(sd_device *device, const char **ret)`
+  - `sd_device_get_devpath` (function, line 1412) `_public_ int sd_device_get_devpath(sd_device *device, const char **ret)`
+  - `sd_device_get_devname` (function, line 1424) `_public_ int sd_device_get_devname(sd_device *device, const char **ret)`
+  - `device_set_sysname_and_sysnum` (function, line 1443) `static int device_set_sysname_and_sysnum(sd_device *device)`
+  - `sd_device_get_sysname` (function, line 1469) `_public_ int sd_device_get_sysname(sd_device *device, const char **ret)`
+  - `sd_device_get_sysnum` (function, line 1485) `_public_ int sd_device_get_sysnum(sd_device *device, const char **ret)`
+  - `device_get_sysnum_unsigned` (function, line 1504) `int device_get_sysnum_unsigned(sd_device *device, unsigned *ret)`
+  - `sd_device_get_action` (function, line 1524) `_public_ int sd_device_get_action(sd_device *device, sd_device_action_t *ret)`
+  - `sd_device_get_seqnum` (function, line 1536) `_public_ int sd_device_get_seqnum(sd_device *device, uint64_t *ret)`
+  - `sd_device_get_diskseq` (function, line 1548) `_public_ int sd_device_get_diskseq(sd_device *device, uint64_t *ret)`
+  - `is_valid_tag` (function, line 1566) `static bool is_valid_tag(const char *tag)`
+  - `device_add_tag` (function, line 1572) `int device_add_tag(sd_device *device, const char *tag, bool both)`
+  - `device_add_devlink` (function, line 1603) `int device_add_devlink(sd_device *device, const char *devlink)`
+  - `device_remove_devlink` (function, line 1624) `int device_remove_devlink(sd_device *device, const char *devlink)`
+  - `device_has_devlink` (function, line 1644) `bool device_has_devlink(sd_device *device, const char *devlink)`
+  - `device_add_property_internal_from_string` (function, line 1651) `static int device_add_property_internal_from_string(sd_device *device, const char *str)`
+  - `device_set_usec_initialized` (function, line 1676) `int device_set_usec_initialized(sd_device *device, usec_t when)`
+  - `handle_db_line` (function, line 1692) `static int handle_db_line(sd_device *device, char key, const char *value)`
+  - `sd_device_get_device_id` (function, line 1740) `_public_ int sd_device_get_device_id(sd_device *device, const char **ret)`
+  - `device_read_db_internal_filename` (function, line 1804) `int device_read_db_internal_filename(sd_device *device, const char *filename)`
+  - `sd_device_get_is_initialized` (function, line 1885) `_public_ int sd_device_get_is_initialized(sd_device *device)`
+  - `sd_device_get_usec_initialized` (function, line 1900) `_public_ int sd_device_get_usec_initialized(sd_device *device, uint64_t *ret)`
+  - `sd_device_get_usec_since_initialized` (function, line 1920) `_public_ int sd_device_get_usec_since_initialized(sd_device *device, uint64_t *ret)`
+  - `sd_device_get_tag_first` (function, line 1941) `_public_ const char* sd_device_get_tag_first(sd_device *device)`
+  - `sd_device_get_tag_next` (function, line 1955) `_public_ const char* sd_device_get_tag_next(sd_device *device)`
+  - `device_database_supports_current_tags` (function, line 1969) `static bool device_database_supports_current_tags(sd_device *device)`
+  - `sd_device_get_current_tag_first` (function, line 1981) `_public_ const char* sd_device_get_current_tag_first(sd_device *device)`
+  - `sd_device_get_current_tag_next` (function, line 1998) `_public_ const char* sd_device_get_current_tag_next(sd_device *device)`
+  - `sd_device_get_devlink_first` (function, line 2015) `_public_ const char* sd_device_get_devlink_first(sd_device *device)`
+  - `sd_device_get_devlink_next` (function, line 2029) `_public_ const char* sd_device_get_devlink_next(sd_device *device)`
+  - `device_properties_prepare` (function, line 2043) `int device_properties_prepare(sd_device *device)`
+  - `sd_device_get_property_first` (function, line 2102) `_public_ const char* sd_device_get_property_first(sd_device *device, const char **_value)`
+  - `sd_device_get_property_next` (function, line 2119) `_public_ const char* sd_device_get_property_next(sd_device *device, const char **_value)`
+  - `device_sysattrs_read_all_internal` (function, line 2136) `static int device_sysattrs_read_all_internal(sd_device *device, const char *subdir, Set **stack)`
+  - `FOREACH_DIRENT_ALL` (function, line 2160) `FOREACH_DIRENT_ALL(de, dir, return -errno)`
+  - `device_sysattrs_read_all` (function, line 2206) `static int device_sysattrs_read_all(sd_device *device)`
+  - `sd_device_get_sysattr_first` (function, line 2236) `_public_ const char* sd_device_get_sysattr_first(sd_device *device)`
+  - `sd_device_get_sysattr_next` (function, line 2251) `_public_ const char* sd_device_get_sysattr_next(sd_device *device)`
+  - `sd_device_has_tag` (function, line 2263) `_public_ int sd_device_has_tag(sd_device *device, const char *tag)`
+  - `sd_device_has_current_tag` (function, line 2272) `_public_ int sd_device_has_current_tag(sd_device *device, const char *tag)`
+  - `sd_device_get_property_value` (function, line 2284) `_public_ int sd_device_get_property_value(sd_device *device, const char *key, const char **ret_va...`
+  - `device_get_property_bool` (function, line 2304) `int device_get_property_bool(sd_device *device, const char *key)`
+  - `device_get_property_int` (function, line 2318) `int device_get_property_int(sd_device *device, const char *key, int *ret)`
+  - `device_get_property_uint` (function, line 2338) `int device_get_property_uint(sd_device *device, const char *key, unsigned *ret)`
+  - `sd_device_get_trigger_uuid` (function, line 2359) `_public_ int sd_device_get_trigger_uuid(sd_device *device, sd_id128_t *ret)`
+  - `device_clear_sysattr_cache` (function, line 2387) `void device_clear_sysattr_cache(sd_device *device)`
+  - `sysattr_cache_entry_free` (function, line 2399) `static SysAttrCacheEntry* sysattr_cache_entry_free(SysAttrCacheEntry *p)`
+  - `device_cache_sysattr_value_full` (function, line 2414) `static int device_cache_sysattr_value_full(sd_device *device, char *key, char *value, size_t size...`
+  - `device_cache_sysattr_value` (function, line 2465) `int device_cache_sysattr_value(sd_device *device, char *key, char *value, int error)`
+  - `device_get_cached_sysattr_value` (function, line 2469) `static int device_get_cached_sysattr_value(sd_device *device, const char *key, const char **ret_v...`
+  - `device_chase` (function, line 2490) `int device_chase(sd_device *device, const char *path, ChaseFlags flags, char **ret_resolved, int ...`
+  - `sd_device_get_sysattr_value_with_size` (function, line 2537) `_public_ int sd_device_get_sysattr_value_with_size(sd_device *device, const char *sysattr, const ...`
+  - `sd_device_get_sysattr_value` (function, line 2631) `_public_ int sd_device_get_sysattr_value(sd_device *device, const char *sysattr, const char **ret...`
+  - `device_get_sysattr_int` (function, line 2635) `int device_get_sysattr_int(sd_device *device, const char *sysattr, int *ret_value)`
+  - `device_get_sysattr_unsigned_full` (function, line 2654) `int device_get_sysattr_unsigned_full(sd_device *device, const char *sysattr, unsigned base, unsig...`
+  - `device_get_sysattr_u32` (function, line 2673) `int device_get_sysattr_u32(sd_device *device, const char *sysattr, uint32_t *ret_value)`
+  - `device_get_sysattr_u64` (function, line 2692) `int device_get_sysattr_u64(sd_device *device, const char *sysattr, uint64_t *ret_value)`
+  - `device_get_sysattr_bool` (function, line 2711) `int device_get_sysattr_bool(sd_device *device, const char *sysattr)`
+  - `device_remove_cached_sysattr_value` (function, line 2725) `static int device_remove_cached_sysattr_value(sd_device *device, const char *sysattr)`
+  - `sd_device_set_sysattr_value` (function, line 2740) `_public_ int sd_device_set_sysattr_value(sd_device *device, const char *sysattr, const char *value)`
+  - `sd_device_set_sysattr_valuef` (function, line 2789) `_public_ int sd_device_set_sysattr_valuef(sd_device *device, const char *sysattr, const char *for...`
+  - `sd_device_trigger` (function, line 2810) `_public_ int sd_device_trigger(sd_device *device, sd_device_action_t action)`
+  - `sd_device_trigger_with_uuid` (function, line 2814) `_public_ int sd_device_trigger_with_uuid(
+                sd_device *device,
+                sd_d...`
+  - `sd_device_open` (function, line 2844) `_public_ int sd_device_open(sd_device *device, int flags)`
+  - `device_opendir` (function, line 2920) `int device_opendir(sd_device *device, const char *subdir, DIR **ret)`
+- Depends on: `src/basic/alloc-util.h`, `src/basic/chase.h`, `src/basic/devnum-util.h`, `src/basic/dirent-util.h`, `src/basic/env-util.h`, `src/basic/errno-util.h`, `src/basic/extract-word.h`, `src/basic/fd-util.h`, `src/basic/fileio.h`, `src/basic/fs-util.h`, `src/basic/hashmap.h`, `src/basic/parse-util.h`, `src/basic/path-util.h`, `src/basic/set.h`, `src/basic/socket-util.h`, `src/basic/stat-util.h`, `src/basic/stdio-util.h`, `src/basic/string-util.h`, `src/basic/strv.h`, `src/basic/time-util.h`, `src/basic/utf8.h`, `src/libsystemd/sd-device/device-internal.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/libsystemd/sd-netlink/netlink-util.h`, `src/systemd/sd-device.h`, `src/systemd/sd-id128.h`
+
+## src/libsystemd/sd-device/test-device-util.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `TEST` (function, line 9) `TEST(log_device_full)`
+  - `TEST` (function, line 23) `TEST(device_in_subsystem_devtype_sysname_startswith)`
+  - `FOREACH_DEVICE` (function, line 30) `FOREACH_DEVICE(e, d)`
+  - `intro` (function, line 210) `static int intro(void)`
+- Depends on: `src/basic/mountpoint-util.h`, `src/libsystemd/sd-device/device-util.h`, `src/shared/tests.h`, `src/systemd/sd-device.h`
+
+## src/libsystemd/sd-device/test-sd-device-monitor.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `prepare_loopback` (function, line 20) `static void prepare_loopback(sd_device **ret)`
+  - `prepare_sda` (function, line 31) `static int prepare_sda(sd_device **ret)`
+  - `monitor_handler` (function, line 46) `static int monitor_handler(sd_device_monitor *m, sd_device *d, void *userdata)`
+  - `prepare_monitor` (function, line 55) `static void prepare_monitor(sd_device_monitor **ret_server, sd_device_monitor **ret_client, union...`
+  - `send_by_enumerator` (function, line 71) `static void send_by_enumerator(
+                sd_device_monitor *monitor_server,
+              ...`
+  - `FOREACH_DEVICE` (function, line 80) `FOREACH_DEVICE(e, d)`
+  - `TEST` (function, line 103) `TEST(sd_device_monitor_is_running)`
+  - `TEST` (function, line 116) `TEST(sd_device_monitor_start_stop)`
+  - `TEST` (function, line 153) `TEST(refuse_invalid_device)`
+  - `test_send_receive_one` (function, line 172) `static void test_send_receive_one(sd_device *device, bool subsystem_filter, bool tag_filter, bool...`
+  - `TEST` (function, line 202) `TEST(sd_device_monitor_send_receive)`
+  - `TEST` (function, line 228) `TEST(sd_device_monitor_filter_add_match_subsystem_devtype)`
+  - `TEST` (function, line 254) `TEST(sd_device_monitor_filter_add_match_tag)`
+  - `TEST` (function, line 278) `TEST(sd_device_monitor_filter_add_match_sysattr)`
+  - `TEST` (function, line 305) `TEST(sd_device_monitor_add_match_parent)`
+  - `TEST` (function, line 339) `TEST(sd_device_monitor_filter_remove)`
+  - `TEST` (function, line 363) `TEST(sd_device_monitor_receive)`
+  - `intro` (function, line 404) `static int intro(void)`
+- Depends on: `src/basic/io-util.h`, `src/basic/mountpoint-util.h`, `src/basic/path-util.h`, `src/basic/socket-util.h`, `src/basic/stat-util.h`, `src/basic/string-util.h`, `src/basic/time-util.h`, `src/libsystemd/sd-device/device-monitor-private.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/shared/tests.h`, `src/systemd/sd-device.h`, `src/systemd/sd-event.h`
+
+## src/libsystemd/sd-device/test-sd-device-thread.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `thread` (function, line 17) `static void* thread(void *p)`
+  - `main` (function, line 25) `int main(int argc, char *argv[])`
+  - `handle_error_errno` (macro, line 10) `#define handle_error_errno(error, msg)`
+- Depends on: `src/libsystemd/sd-device/device-util.h`, `src/shared/tests.h`, `src/systemd/sd-device.h`
+
+## src/libsystemd/sd-device/test-sd-device.c
+- Layer: testing
+- Doc: SPDX-License-Identifier: LGPL-2.1-or-later
+- Language: c
+- Symbols:
+  - `TEST` (function, line 33) `TEST(mdio_bus)`
+  - `FOREACH_ELEMENT` (function, line 78) `FOREACH_ELEMENT(t, table)`
+  - `FOREACH_ELEMENT` (function, line 88) `FOREACH_ELEMENT(t, table)`
+  - `test_sd_device_one` (function, line 99) `static void test_sd_device_one(sd_device *d)`
+  - `exclude_problematic_devices` (function, line 310) `static void exclude_problematic_devices(sd_device_enumerator *e)`
+  - `TEST` (function, line 324) `TEST(sd_device_enumerator_devices)`
+  - `TEST` (function, line 335) `TEST(sd_device_enumerator_subsystems)`
+  - `test_sd_device_enumerator_filter_subsystem_one` (function, line 344) `static void test_sd_device_enumerator_filter_subsystem_one(
+                const char *subsystem...`
+  - `FOREACH_DEVICE` (function, line 358) `FOREACH_DEVICE(e, d)`
+  - `HASHMAP_FOREACH` (function, line 373) `HASHMAP_FOREACH(dev, h)`
+  - `test_sd_device_enumerator_filter_subsystem_trial` (function, line 389) `static bool test_sd_device_enumerator_filter_subsystem_trial(void)`
+  - `FOREACH_DEVICE` (function, line 400) `FOREACH_DEVICE(e, d)`
+  - `test_sd_device_enumerator_filter_subsystem_trial_many` (function, line 444) `static bool test_sd_device_enumerator_filter_subsystem_trial_many(void)`
+  - `on_inotify` (function, line 454) `static int on_inotify(sd_event_source *s, const struct inotify_event *event, void *userdata)`
+  - `TEST` (function, line 461) `TEST(sd_device_enumerator_filter_subsystem)`
+  - `TEST` (function, line 485) `TEST(sd_device_enumerator_add_match_sysattr)`
+  - `TEST` (function, line 506) `TEST(sd_device_enumerator_add_match_property)`
+  - `TEST` (function, line 526) `TEST(sd_device_enumerator_add_match_property_required)`
+  - `check_parent_match` (function, line 551) `static void check_parent_match(sd_device_enumerator *e, sd_device *dev)`
+  - `FOREACH_DEVICE` (function, line 557) `FOREACH_DEVICE(e, d)`
+  - `TEST` (function, line 575) `TEST(sd_device_enumerator_add_match_parent)`
+  - `FOREACH_DEVICE` (function, line 588) `FOREACH_DEVICE(e, dev)`
+  - `TEST` (function, line 622) `TEST(sd_device_enumerator_add_all_parents)`
+  - `FOREACH_DEVICE` (function, line 637) `FOREACH_DEVICE(e, dev)`
+  - `FOREACH_DEVICE` (function, line 648) `FOREACH_DEVICE(e, dev)`
+  - `TEST` (function, line 660) `TEST(sd_device_get_child)`
+  - `FOREACH_DEVICE` (function, line 673) `FOREACH_DEVICE(e, dev)`
+  - `FOREACH_DEVICE_CHILD_WITH_SUFFIX` (function, line 691) `FOREACH_DEVICE_CHILD_WITH_SUFFIX(parent, child, suffix)`
+  - `TEST` (function, line 712) `TEST(sd_device_new_from_nulstr)`
+  - `NULSTR_FOREACH` (function, line 730) `NULSTR_FOREACH(devlink, devlinks)`
+  - `NULSTR_FOREACH` (function, line 759) `NULSTR_FOREACH(devlink, devlinks)`
+  - `TEST` (function, line 765) `TEST(sd_device_new_from_path)`
+  - `FOREACH_DEVICE` (function, line 779) `FOREACH_DEVICE(e, dev)`
+  - `test_devname_from_devnum_one` (function, line 812) `static void test_devname_from_devnum_one(const char *path)`
+  - `TEST` (function, line 830) `TEST(devname_from_devnum)`
+  - `TEST` (function, line 844) `TEST(device_add_property)`
+  - `intro` (function, line 892) `static int intro(void)`
+- Depends on: `src/basic/capability-util.h`, `src/basic/errno-util.h`, `src/basic/fd-util.h`, `src/basic/fs-util.h`, `src/basic/hashmap.h`, `src/basic/mkdir.h`, `src/basic/mountpoint-util.h`, `src/basic/nulstr-util.h`, `src/basic/path-util.h`, `src/basic/process-util.h`, `src/basic/set.h`, `src/basic/stat-util.h`, `src/basic/string-util.h`, `src/basic/tmpfile-util.h`, `src/basic/virt.h`, `src/include/override/fcntl.h`, `src/libsystemd/sd-device/device-internal.h`, `src/libsystemd/sd-device/device-private.h`, `src/libsystemd/sd-device/device-util.h`, `src/shared/libmount-util.h`, `src/shared/mount-util.h`, `src/shared/rm-rf.h`, `src/shared/tests.h`, `src/shared/udev-util.h`, `src/systemd/sd-daemon.h`, `src/systemd/sd-event.h`
